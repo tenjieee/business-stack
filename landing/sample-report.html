@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revenue Leak Audit — SAMPLE — UrbanNest Store</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',system-ui,sans-serif; }
+  body { background:#f4f6f8; color:#1a2233; line-height:1.55; }
+  .page { max-width:840px; margin:0 auto; background:#fff; padding:44px 48px; margin-bottom:18px; }
+  .watermark { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%) rotate(-30deg); font-size:90px; color:rgba(220,40,40,.06); font-weight:900; pointer-events:none; z-index:99; letter-spacing:8px; }
+  .tag { display:inline-block; background:#1a2233; color:#fff; font-size:11px; padding:4px 12px; border-radius:4px; letter-spacing:2px; }
+  h1 { font-size:34px; margin:14px 0 6px; }
+  .muted { color:#6b7787; font-size:14px; }
+  .rule { height:3px; background:linear-gradient(90deg,#e63946,#ffa94d,#2a9d8f); margin:22px 0; }
+  .score-row { display:flex; gap:12px; margin:22px 0; flex-wrap:wrap; }
+  .score { flex:1; min-width:130px; background:#f8fafc; border:1px solid #e3e8ef; border-radius:12px; padding:16px; text-align:center; }
+  .score b { display:block; font-size:32px; }
+  .score small { color:#6b7787; font-size:11px; text-transform:uppercase; letter-spacing:1px; }
+  .red { color:#e63946; } .amber { color:#e09f3e; } .green { color:#2a9d8f; }
+  .leak-banner { background:#fff1f0; border:1px solid #ffccc7; border-left:5px solid #e63946; border-radius:8px; padding:20px 24px; margin:24px 0; }
+  .leak-banner .big { font-size:38px; font-weight:800; color:#e63946; }
+  h2 { font-size:20px; margin:30px 0 12px; padding-bottom:8px; border-bottom:2px solid #eef1f5; }
+  h3 { font-size:16px; margin:18px 0 8px; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; margin:12px 0; }
+  th { background:#1a2233; color:#fff; text-align:left; padding:10px 12px; font-size:12px; }
+  td { padding:11px 12px; border-bottom:1px solid #eef1f5; vertical-align:top; }
+  .sev { display:inline-block; padding:2px 9px; border-radius:4px; font-size:11px; font-weight:700; }
+  .sev-h { background:#ffe3e0; color:#c1121f; } .sev-m { background:#fff3d6; color:#b07d1a; } .sev-l { background:#e2f4f1; color:#1f7a6e; }
+  .fix { background:#f0f9ff; border:1px solid #cfe8fb; border-radius:8px; padding:14px 18px; margin:10px 0; font-size:13.5px; }
+  .fix b { color:#0b63a8; }
+  .kpi { display:flex; gap:14px; margin:16px 0; flex-wrap:wrap; }
+  .kpi div { flex:1; min-width:150px; background:#f8fafc; border:1px solid #e3e8ef; border-radius:10px; padding:14px; }
+  .kpi b { display:block; font-size:22px; color:#2a9d8f; }
+  .roadmap td:first-child { font-weight:700; white-space:nowrap; }
+  .footer { font-size:12px; color:#98a2b3; margin-top:36px; padding-top:16px; border-top:1px solid #eef1f5; }
+  .watermark-note { background:#fffbe6; border:1px solid #ffe58f; border-radius:8px; padding:12px 16px; font-size:13px; margin:18px 0; }
+  @media print { .watermark { position:absolute; } .page { margin:0; box-shadow:none; } }
+</style>
+</head>
+<body>
+<div class="watermark">SAMPLE</div>
+
+<!-- PAGE 1 -->
+<div class="page">
+  <span class="tag">CONFIDENTIAL — REVENUE LEAK AUDIT</span>
+  <h1>UrbanNest Living (Shopify)</h1>
+  <div class="muted">Report ID: RLA-2026-0847 &nbsp;•&nbsp; Audit Date: 30 Dec 2026 &nbsp;•&nbsp; Method: 25-point store review</div>
+  <div class="rule"></div>
+
+  <div class="watermark-note">📄 <b>This is a SAMPLE report</b> — findings below use a demo store. Your report shows YOUR store's exact data, screenshots and numbers.</div>
+
+  <div class="score-row">
+    <div class="score"><b class="red">54/100</b><small>Revenue Health</small></div>
+    <div class="score"><b class="red">38%</b><small>Mobile CR Score</small></div>
+    <div class="score"><b class="amber">4.9s</b><small>Load Time</small></div>
+    <div class="score"><b class="red">0/5</b><small>Recovery Flows</small></div>
+    <div class="score"><b class="amber">76%</b><small>Cart Abandon</small></div>
+  </div>
+
+  <div class="leak-banner">
+    <div class="muted">ESTIMATED ANNUAL REVENUE LEAK</div>
+    <div class="big">₹18,40,000 / year</div>
+    <div style="font-size:14px;">Based on 42,000 monthly visitors × ₹680 avg order value × current conversion of 1.1% vs achievable 2.3%</div>
+  </div>
+
+  <h2>Executive Summary — Top 3 Money Drains</h2>
+  <table>
+    <tr><th>#</th><th>Problem</th><th>Severity</th><th>Annual Impact</th></tr>
+    <tr><td>1</td><td><b>Cart recovery completely OFF</b> — no abandoned-cart email/SMS exists</td><td><span class="sev sev-h">CRITICAL</span></td><td><b>₹9,60,000</b></td></tr>
+    <tr><td>2</td><td><b>Facebook pixel firing 0 purchase events</b> — ad optimization blind + attribution broken</td><td><span class="sev sev-h">CRITICAL</span></td><td><b>₹4,10,000</b></td></tr>
+    <tr><td>3</td><td><b>Mobile checkout has 6 steps + surprise shipping cost at last screen</b></td><td><span class="sev sev-m">HIGH</span></td><td><b>₹3,20,000</b></td></tr>
+  </table>
+
+  <h2>How this number was calculated</h2>
+  <div class="kpi">
+    <div><b>42,000</b>monthly visitors (Shopify analytics)</div>
+    <div><b>76%</b>cart abandonment (benchmark: 70%)</div>
+    <div><b>1,180</b>carts abandoned/month</div>
+    <div><b>₹680</b>average order value</div>
+  </div>
+  <div class="muted">Recovery at conservative 20% (industry standard for first 90 days) = ₹1,60,000/month recoverable.</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <h2>Full Findings — 25-Point Review</h2>
+  <table>
+    <tr><th style="width:30px">#</th><th>Finding</th><th style="width:80px">Severity</th><th style="width:110px">Est. Impact</th></tr>
+    <tr><td>1</td><td>No abandoned cart automation (Klaviyo/Shopify Email not configured)</td><td><span class="sev sev-h">CRITICAL</span></td><td>₹9.6L/yr</td></tr>
+    <tr><td>2</td><td>Meta pixel: PageView ✓, AddToCart ✓, <b>Purchase ✗ (0 events in 30 days)</b></td><td><span class="sev sev-h">CRITICAL</span></td><td>₹4.1L/yr</td></tr>
+    <tr><td>3</td><td>Checkout: 6 steps (Shopify default = 3); guest checkout buried</td><td><span class="sev sev-h">CRITICAL</span></td><td>₹3.2L/yr</td></tr>
+    <tr><td>4</td><td>Shipping cost revealed only at final step (+₹99 surprise)</td><td><span class="sev sev-h">CRITICAL</span></td><td>₹2.4L/yr</td></tr>
+    <tr><td>5</td><td>Mobile LCP: 4.9s (Google's "good" = &lt;2.5s) — 53% mobile visitors leave &gt;3s</td><td><span class="sev sev-h">CRITICAL</span></td><td>₹2.1L/yr</td></tr>
+    <tr><td>6</td><td>No exit-intent offer (benchmark: 3-5% email capture)</td><td><span class="sev sev-m">HIGH</span></td><td>₹1.8L/yr</td></tr>
+    <tr><td>7</td><td>Product page: no reviews below fold; trust badges missing near CTA</td><td><span class="sev sev-m">HIGH</span></td><td>₹1.5L/yr</td></tr>
+    <tr><td>8</td><td>7 apps loaded but 3 unused — render-blocking scripts (+0.8s)</td><td><span class="sev sev-m">HIGH</span></td><td>₹90K/yr</td></tr>
+    <tr><td>9</td><td>No Google Merchant schema (Product/Offer) — free Shopping traffic lost</td><td><span class="sev sev-m">MEDIUM</span></td><td>₹70K/yr</td></tr>
+    <tr><td>10</td><td>Search: no synonym rules ("sofa cover" returns 0 for "cushion cover")</td><td><span class="sev sev-l">MEDIUM</span></td><td>₹45K/yr</td></tr>
+    <tr><td colspan="4" class="muted">+ 15 more findings (P11–P25) — page speed waterfall, SEO index map, app conflict list, accessibility checks → included in full report</td></tr>
+  </table>
+
+  <h2>Fix Instructions — #1 (Do this first, 45 minutes, ₹0)</h2>
+  <div class="fix">
+    <b>Setup abandoned-cart recovery via Shopify Email (free up to 10,000 sends):</b><br>
+    1. Shopify Admin → Marketing → Automations → Create → "Abandoned checkout"<br>
+    2. Trigger: checkout abandoned &gt; 1 hour &nbsp;|&nbsp; Audience: all carts &gt; ₹499<br>
+    3. Email 1 (1h): "You left something behind" — include product image + direct checkout link<br>
+    4. Email 2 (24h): add social proof (review snippet + "12 people bought today")<br>
+    5. Email 3 (72h): gentle urgency — "cart reserved until midnight" (no fake scarcity)<br>
+    <b>Expected: 8-12% recovery = ₹1.3L-₹1.9L/month from Day 30.</b>
+  </div>
+  <div class="fix">
+    <b>Fix #2 — Repair Meta Purchase pixel (20 minutes):</b><br>
+    1. Shopify Admin → Preferences → "Facebook & Instagram" app → Settings → Data sharing → <b>Maximum</b><br>
+    2. Verify in Meta Events Manager → Test Events → place a test order → confirm <b>Purchase</b> fires with value<br>
+    3. Turn on Advantage+ campaign budget only AFTER 48h of clean Purchase data<br>
+    <b>Expected: CPA drops 15-30% within 2 weeks as Meta relearns.</b>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <h2>90-Day Recovery Roadmap</h2>
+  <table class="roadmap">
+    <tr><th>When</th><th>Action</th><th>Cost</th><th>Expected Recovered</th></tr>
+    <tr><td>Week 1</td><td>Cart recovery emails live + Purchase pixel fixed</td><td>₹0</td><td>₹1.3L/month ongoing</td></tr>
+    <tr><td>Week 2</td><td>Shipping shown upfront; checkout reduced to 3 steps (Shopify Checkout Extensibility)</td><td>₹0</td><td>+0.3% conversion</td></tr>
+    <tr><td>Week 3</td><td>Image optimization + remove 3 unused apps (TinyIMG manual pass)</td><td>₹0</td><td>LCP 4.9s → 2.8s</td></tr>
+    <tr><td>Week 4</td><td>Review widget below fold + trust badges at CTA (Loox free tier)</td><td>₹0</td><td>+0.2% conversion</td></tr>
+    <tr><td>Month 2</td><td>Exit-intent 10% offer → email list growth engine</td><td>₹0</td><td>+350 emails/month</td></tr>
+    <tr><td>Month 3</td><td>A/B test product page layout (Shopify Inbox / Google Optimize alt)</td><td>₹0</td><td>+0.2-0.5% conversion</td></tr>
+  </table>
+
+  <div class="kpi">
+    <div><b>₹18.4L</b>total identified leak</div>
+    <div><b>₹4.2L</b>conservative 90-day recovery</div>
+    <div><b>₹0</b>tool cost for all fixes above</div>
+  </div>
+
+  <h2>What happens next?</h2>
+  <div class="fix">
+    <b>Option A — DIY (₹0):</b> Follow the roadmap above. Every fix has exact steps.<br><br>
+    <b>Option B — We implement for you (₹25,000 one-time):</b> All 6 roadmap items done, tested and documented in 7 days. 90-day results guarantee: conversion doesn't improve → 50% refunded.<br><br>
+    <b>Option C — Full care (₹35,000/month):</b> We run, monitor and continuously optimize everything — weekly report, monthly strategy call.
+  </div>
+
+  <div class="footer">
+    Methodology: 25-point review covering checkout funnel, pixel/tag health, page speed (Core Web Vitals), recovery flows, trust signals, SEO schema, app conflicts and mobile UX.<br>
+    Data sources: public store inspection + Shopify analytics benchmarks (Baymard Institute, Littledata 2026). Impact figures are conservative estimates based on your traffic and industry conversion benchmarks — not guarantees.<br><br>
+    <b>Revenue Leak Audit</b> — Sample Report © 2026 &nbsp;|&nbsp; Report ID: RLA-2026-0847-SAMPLE
+  </div>
+</div>
+
+</body>
+</html>

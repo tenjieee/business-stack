@@ -1,0 +1,10 @@
+{
+  "name": "n8n-business-engine",
+  "build": { "dockerfile": "Dockerfile", "context": ".." },
+  "forwardPorts": [5678],
+  "postStartCommand": "nohup n8n start > /tmp/n8n.log 2>&1 & sleep 2 && echo 'n8n starting on port 5678...'",
+  "customizations": {
+    "vscode": { "extensions": ["svelteck.svelte-vscode"] }
+  },
+  "remoteUser": "node"
+}

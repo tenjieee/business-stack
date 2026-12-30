@@ -1,0 +1,24 @@
+# Daily: n8n codespace auto-start (free — no card needed)
+# Requirements: repo secret CODESPACES_PAT = GitHub PAT with 'codespace' scope
+name: Wake n8n Engine
+
+on:
+  schedule:
+    - cron: '0 0 * * *'   # 5:30 AM IST = 00:00 UTC
+  workflow_dispatch:       # manual trigger bhi chalega
+
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Start n8n codespace
+        env:
+          GH_TOKEN: ${{ secrets.CODESPACES_PAT }}
+          CODESPACE_NAME: ${{ vars.CODESPACE_NAME }}
+        run: |
+          echo "Starting $CODESPACE_NAME..."
+          STATUS=$(gh api -X POST "/user/codespaces/${CODESPACE_NAME}/start" \
+            --jq '.state' 2>/dev/null || echo "already-running")
+          echo "Codespace state: ${STATUS}"
+          # n8n boot hone mein ~60s lagta hai; webhook/poll workflow
+          # n8n ke apne schedule pe chalenge (6 AM IST scrape, 7 AM emails)
