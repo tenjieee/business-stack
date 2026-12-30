@@ -20,5 +20,15 @@ jobs:
           STATUS=$(gh api -X POST "/user/codespaces/${CODESPACE_NAME}/start" \
             --jq '.state' 2>/dev/null || echo "already-running")
           echo "Codespace state: ${STATUS}"
-          # n8n boot hone mein ~60s lagta hai; webhook/poll workflow
-          # n8n ke apne schedule pe chalenge (6 AM IST scrape, 7 AM emails)
+
+      # Hard quota cap: 35 min baad auto-stop (idle timeout 30 min hai,
+      # batch00:10-00:28 UTC chalta hai — isse zyada nahi chalega)
+      - name: Auto-stop after batch (quota protection)
+        env:
+          GH_TOKEN: ${{ secrets.CODESPACES_PAT }}
+          CODESPACE_NAME: ${{ vars.CODESPACE_NAME }}
+        run: |
+          sleep 2100   # 35 minutes
+          gh api -X POST "/user/codespaces/${CODESPACE_NAME}/stop" \
+            --jq '.state' 2>/dev/null || echo "already stopped"
+          echo "Codespace stopped — daily quota used: ~1.2 hrs"

@@ -1,0 +1,277 @@
+{
+  "name": "Daily Cold Outreach - Email 1 (Buildlab)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "10 0 * * *"
+            }
+          ]
+        }
+      },
+      "id": "sched-daily-0030",
+      "name": "Daily 6 AM IST",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "prospects",
+              "name": "prospects",
+              "value": "={{ [\n  { \"domain\": \"boatlifestyle.com\", \"store_name\": \"boAt\" },\n  { \"domain\": \"mcaffordable.in\", \"store_name\": \"MCAffordable\" }\n] }}",
+              "type": "array"
+            },
+            {
+              "id": "persona",
+              "name": "agencyPersona",
+              "value": "cro_conversion",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-prospects-1",
+      "name": "Prospect List (edit this)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [220, 0]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Pehle se bheje gaye domains hatao (static memory - active workflow mein persist hoti hai)\nconst sd = $getWorkflowStaticData('global');\nsd.sentDomains = sd.sentDomains || [];\nconst sent = new Set(sd.sentDomains.map(d => String(d).toLowerCase()));\nconst input = $input.all()[0].json.prospects || [];\nconst fresh = input\n  .filter(p => p && p.domain)\n  .filter(p => !sent.has(String(p.domain).toLowerCase()))\n  .slice(0, 10);\nreturn fresh.map(p => ({ json: { ...p, agencyPersona: $input.all()[0].json.agencyPersona || 'cro_conversion' } }));"
+      },
+      "id": "code-filter-sent",
+      "name": "Filter Already Sent + Daily Limit 10",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [440, 0]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const p = $input.item.json;\nreturn { json: { ...p, domains: [p.domain], agencyPersona: p.agencyPersona || 'cro_conversion' } };"
+      },
+      "id": "code-audit-input",
+      "name": "Build Audit Input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [660, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/bbird923~shopify-outreach-audit-engine/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"domains\": {{ JSON.stringify($json.domains) }},\n  \"agencyPersona\": \"{{ $json.agencyPersona }}\",\n  \"onlyShopifyStores\": true,\n  \"minIcpScore\": 0,\n  \"checkProductPage\": true,\n  \"checkContactPage\": true,\n  \"checkDnsEmailAuth\": true,\n  \"checkAiReadiness\": true\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "http-apify-audit",
+      "name": "Audit Store via Apify",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [880, 0],
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "9iXTD9DF15aanYFI",
+          "name": "Apify Token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "has-email",
+              "leftValue": "={{ $json.primaryEmail }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            },
+            {
+              "id": "not-error",
+              "leftValue": "={{ $json.error || $json.message || '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "isEmpty"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if-has-email",
+      "name": "Email Mila?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [1100, 0]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const j = $input.item.json;\nconst flags = (Array.isArray(j.leakFlags) && j.leakFlags.length) ? j.leakFlags.join('\\n- ') : 'cart recovery / abandoned-cart emails off hain';\nconst hook = j.outreachHook || 'checkout par revenue leak mil raha hai';\nconst domain = j.domain || '';\nconst text = `Hi,\\n\\nMaine ${domain} ka checkout quickly check kiya aur 2 cheezein mili jo directly aapki sales khatam kar rahi hain:\\n\\n- ${hook}\\n- ${flags}\\n\\nIndustry average: 70% carts abandon hote hain - aapke store ka exact number hamari report mein hai.\\n\\n2-minute mein: reply \"yes\" karo, main aapko personalized sample bhej dunga.\\n\\nSample report: https://tenjieee.github.io/business-stack/landing/sample-report.html\\n\\n- Buildlab\\ne-commerce auditor`;\nreturn { json: {\n  toEmail: j.primaryEmail,\n  subject: `${domain} - aapka checkout leak kar raha hai`,\n  text,\n  domain\n} };"
+      },
+      "id": "code-format-email",
+      "name": "Format Buildlab Email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1320, 120]
+    },
+    {
+      "parameters": {
+        "fromEmail": "tenjiekun@gmail.com",
+        "fromName": "Buildlab",
+        "toEmail": "={{ $json.toEmail }}",
+        "subject": "={{ $json.subject }}",
+        "text": "={{ $json.text }}",
+        "options": {
+          "replyTo": "tenjiekun@gmail.com"
+        }
+      },
+      "id": "email-send-1",
+      "name": "Send via Brevo",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [1540, 120],
+      "credentials": {
+        "smtp": {
+          "id": "pGQmmisRL1cN3fDQ",
+          "name": "Brevo SMTP"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const sd = $getWorkflowStaticData('global');\nsd.sentDomains = sd.sentDomains || [];\nconst d = $input.item.json.domain;\nif (d && !sd.sentDomains.includes(d)) sd.sentDomains.push(d);\nsd.sentCount = (sd.sentCount || 0) + 1;\nreturn { json: { logged: d, totalSent: sd.sentCount } };"
+      },
+      "id": "code-mark-sent",
+      "name": "Mark Sent (dedup memory)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1760, 120]
+    }
+  ],
+  "connections": {
+    "Daily 6 AM IST": {
+      "main": [
+        [
+          {
+            "node": "Prospect List (edit this)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prospect List (edit this)": {
+      "main": [
+        [
+          {
+            "node": "Filter Already Sent + Daily Limit 10",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Already Sent + Daily Limit 10": {
+      "main": [
+        [
+          {
+            "node": "Build Audit Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Audit Input": {
+      "main": [
+        [
+          {
+            "node": "Audit Store via Apify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Audit Store via Apify": {
+      "main": [
+        [
+          {
+            "node": "Email Mila?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Mila?": {
+      "main": [
+        [
+          {
+            "node": "Format Buildlab Email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Format Buildlab Email": {
+      "main": [
+        [
+          {
+            "node": "Send via Brevo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send via Brevo": {
+      "main": [
+        [
+          {
+            "node": "Mark Sent (dedup memory)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "meta": {
+    "instanceId": "codespace"
+  }
+}
