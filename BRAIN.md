@@ -135,15 +135,14 @@ what grows the business beyond today's batch.
   real but painless decision for a ₹1Cr-₹10Cr brand, and the 0-10 employee band
   replies at 0.72% vs 0.22% for enterprise.
 - Append to `leads/pool.json` with `addedAt`, `status: "new"`. Deduplicate on
-  domain. **Daily target: 100 cold sends/day** (aggressive phase ordered by
-  owner 2026-12-31 — see ramp below). **Reply reserve: 30 Brevo credits/day
-  are LOCKED for replies only** — never spend them on cold outreach. Hard
-  ceilings: 120 cold max/day, 150 total Brevo credits/day (free plan = 300,
-  so we keep half in reserve for reputation).
+  domain. **Daily target: 100 cold sends/day** (owner's aggressive phase,
+  2026-12-31 — no ramp, go hard from day 1). **Reply reserve: 30 Brevo
+  credits/day are LOCKED for replies only** — never spend them on cold
+  outreach. Hard ceilings: 120 cold max/day, 150 total Brevo credits/day
+  (free plan = 300; the unused half is wasted quota, not savings).
 
-  **Ramp (protects the new domain):** Jan 1 → 60/day, Jan 2 → 80/day,
-  Jan 3+ → 100/day. If bounce rate exceeds 5% on any day, drop one ramp
-  step the next day and log it. Volume only counts when it lands in inbox.
+  **Owner's rule:** unused free quota = zero value. Spend it on signal.
+  If bounces exceed 5%, fix the list — do not slow the volume.
 - Keep the pool at 100+ usable leads. If it drops below 30, sourcing is the
   first thing you do.
 
@@ -322,10 +321,11 @@ this session. Log the split in one line in `DECISIONS.md`
   reply. Follow-up #2 only. Never more than 2 follow-ups per prospect.
 
 ### 4. Send new outreach (if quota allows)
-- Send **100 new cold emails per day** from Jan 3 (ramp: 60 Jan 1, 80 Jan 2).
-  **Before any cold send, check the reply reserve: 30 Brevo credits/day are
-  ring-fenced for replying to prospects — cold outreach may never touch them.**
-  Total daily Brevo usage capped at 150 of 300 free credits.
+- Send **100 new cold emails per day** from day one (owner's aggressive
+  phase — no warm-up ramp). **Before any cold send, check the reply reserve:
+  30 Brevo credits/day are ring-fenced for replying to prospects — cold
+  outreach may never touch them.** Total daily Brevo usage capped at 150 of
+  300 free credits.
 - **Lead supply is the binding constraint, not quota.** At 100/day you need
   ~700 leads/week — keep the harvest loop running (Storedetector directories
   → contact-page scrape → audit actor for anything the scrape misses). If the
