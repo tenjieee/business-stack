@@ -135,11 +135,15 @@ what grows the business beyond today's batch.
   real but painless decision for a ₹1Cr-₹10Cr brand, and the 0-10 employee band
   replies at 0.72% vs 0.22% for enterprise.
 - Append to `leads/pool.json` with `addedAt`, `status: "new"`. Deduplicate on
-  domain. **Daily target: 40 cold sends/day** (raised 10→20→40 on 2026-12-31
-  per owner directive). **Reply reserve: 30 Brevo credits/day are LOCKED for
-  replies only** — never spend them on cold outreach. Hard ceilings: 50 cold
-  max/day, 80 total Brevo credits/day (free plan = 300, so we stay at 27% and
-  keep a large reputation buffer).
+  domain. **Daily target: 100 cold sends/day** (aggressive phase ordered by
+  owner 2026-12-31 — see ramp below). **Reply reserve: 30 Brevo credits/day
+  are LOCKED for replies only** — never spend them on cold outreach. Hard
+  ceilings: 120 cold max/day, 150 total Brevo credits/day (free plan = 300,
+  so we keep half in reserve for reputation).
+
+  **Ramp (protects the new domain):** Jan 1 → 60/day, Jan 2 → 80/day,
+  Jan 3+ → 100/day. If bounce rate exceeds 5% on any day, drop one ramp
+  step the next day and log it. Volume only counts when it lands in inbox.
 - Keep the pool at 100+ usable leads. If it drops below 30, sourcing is the
   first thing you do.
 
@@ -181,8 +185,9 @@ stalled day.
 | Situation | Do this |
 |-----------|---------|
 | Lead pool < 30 usable | Source from Apify `IN` immediately, this session |
-| Sends today < 40 and clock allows | Keep sending — volume is the current lever |
-| Sends today ≥ 40 | Stop at 50 max; log the rest as tomorrow's first batch |
+| Sends today < ramp target and clock allows | Keep sending — volume is the current lever |
+| Sends today ≥ ramp target | Stop at 120 max; log the rest as tomorrow's first batch |
+| Bounce rate > 5% yesterday | Drop one ramp step today, log in DECISIONS.md |
 | Brevo credits (non-reserve) low | Stop cold sends, the 30-credit reply reserve stays untouched |
 | A reply is waiting | Reply first, always — the reserve exists for exactly this |
 | A segment gives 0 replies after 3 sends | Change the **segment** (different size/vertical), keep the copy |
@@ -229,9 +234,15 @@ scarce resource; spend it where it produces money.
 ```
 REPORT    120s   (10%)  — non-negotiable floor
 REPLY     400s   (33%)  — revenue lives here; protected by 30-credit reserve
-OUTREACH  480s   (40%)  — pipeline (40 sends/day target since 2026-12-31)
+OUTREACH  480s   (40%)  — pipeline (ramp to 100/day from Jan 3)
 RESEARCH  200s   (17%)  — only if the above are healthy
 ```
+
+**Aggressive-phase override (Jan 1-14):** the owner has ordered a volume
+push until replies prove the message. During this window `OUTREACH` may take
+up to 600s by borrowing from `RESEARCH` (which drops to 80s). `REPORT` and
+pending `REPLY` floors are never touched. Revert to the default split after
+14 days or on the first close, whichever comes first.
 
 **Quota reserve rule (owner directive):** 30 of Brevo's 300 daily credits
 are reserved for replies. Cold outreach runs on the other 270 (we use ≤50 of
@@ -311,10 +322,14 @@ this session. Log the split in one line in `DECISIONS.md`
   reply. Follow-up #2 only. Never more than 2 follow-ups per prospect.
 
 ### 4. Send new outreach (if quota allows)
-- Send **40 new cold emails per day** (target; hard ceiling 50). **Before any
-  cold send, check the reply reserve: 30 Brevo credits/day are ring-fenced
-  for replying to prospects — cold outreach may never touch them.** Total
-  daily Brevo usage capped at 80 of 300 free credits (reputation buffer).
+- Send **100 new cold emails per day** from Jan 3 (ramp: 60 Jan 1, 80 Jan 2).
+  **Before any cold send, check the reply reserve: 30 Brevo credits/day are
+  ring-fenced for replying to prospects — cold outreach may never touch them.**
+  Total daily Brevo usage capped at 150 of 300 free credits.
+- **Lead supply is the binding constraint, not quota.** At 100/day you need
+  ~700 leads/week — keep the harvest loop running (Storedetector directories
+  → contact-page scrape → audit actor for anything the scrape misses). If the
+  pool cannot cover tomorrow's target, sourcing outranks sending.
 
 ### 5. Write the daily report
 - Append to `REPORT-LOG.md`: date, emails sent, replies, interested leads,
