@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Study — Renee Cosmetics: 3-channel ad spend with no attribution</title>
+<meta name="description" content="Real 25-point audit of reneecosmetics.in: multi-channel ads with no attribution, no email retention, weak DMARC. What each leak costs and the fix order.">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',system-ui,sans-serif; }
+  body { background:#0d1117; color:#e6edf3; line-height:1.65; }
+  .container { max-width:760px; margin:0 auto; padding:48px 20px; }
+  .badge { display:inline-block; background:#1f6feb33; color:#58a6ff; padding:6px 14px; border-radius:99px; font-size:13px; margin-bottom:18px; border:1px solid #1f6feb; }
+  h1 { font-size:34px; line-height:1.2; margin-bottom:14px; }
+  h2 { font-size:24px; margin:40px 0 16px; }
+  .sub { font-size:17px; color:#8b949e; margin-bottom:26px; }
+  .note { background:#161b22; border:1px solid #30363d; border-left:3px solid #58a6ff; border-radius:8px; padding:14px 18px; font-size:13px; color:#8b949e; margin-bottom:30px; }
+  table { width:100%; border-collapse:collapse; background:#161b22; border:1px solid #30363d; border-radius:12px; overflow:hidden; font-size:14.5px; }
+  th, td { padding:14px 16px; text-align:left; border-bottom:1px solid #30363d; vertical-align:top; }
+  th { background:#21262d; color:#e6edf3; font-size:13px; text-transform:uppercase; letter-spacing:.04em; }
+  tr:last-child td { border-bottom:none; }
+  td:first-child { color:#ffa657; font-weight:700; white-space:nowrap; }
+  .cost { background:#161b22; border:1px solid #30363d; border-radius:12px; padding:22px; margin-top:8px; }
+  .cost li { margin:10px 0 10px 20px; color:#c9d1d9; }
+  .cost b { color:#3fb950; }
+  ol.fix { counter-reset:f; list-style:none; margin-top:8px; }
+  ol.fix li { counter-increment:f; position:relative; padding:12px 16px 12px 52px; background:#161b22; border:1px solid #30363d; border-radius:10px; margin-bottom:10px; }
+  ol.fix li::before { content:counter(f); position:absolute; left:16px; top:12px; width:24px; height:24px; background:#238636; color:#fff; border-radius:50%; font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .cta-box { background:linear-gradient(135deg,#1f6feb22,#23863622); border:1px solid #30363d; border-radius:14px; padding:26px; margin-top:40px; text-align:center; }
+  .cta-box p { color:#8b949e; font-size:15px; margin-bottom:14px; }
+  .cta { display:inline-block; background:#238636; color:#fff; padding:14px 30px; font-size:16px; font-weight:700; border-radius:10px; text-decoration:none; }
+  .cta:hover { background:#2ea043; }
+  .fine { font-size:12.5px; color:#8b949e; margin-top:34px; padding-top:20px; border-top:1px solid #30363d; }
+  a { color:#58a6ff; }
+</style>
+</head>
+<body>
+<div class="container">
+  <span class="badge">🔍 Real audit · 25-point Revenue Leak Audit</span>
+  <h1>Renee Cosmetics: <span style="color:#ff7b72">3 channels spending, 0 attribution</span></h1>
+  <p class="sub">A Shopify cosmetics brand running Meta, Google and Snap ads together. The most expensive finding is the one no single ad dashboard shows.</p>
+
+  <div class="note">
+    <b>How this was built:</b> every finding below comes from an actual automated
+    25-point scan of the public storefront on 31 Dec 2026. No numbers are invented.
+    Where a range appears, it is a labelled industry-standard estimate, not a
+    claim about this store's private analytics.
+  </div>
+
+  <h2>What the audit found</h2>
+  <table>
+    <tr><th>#</th><th>Finding</th><th>Why it costs money</th></tr>
+    <tr>
+      <td>1</td>
+      <td><b>Multi-channel ads, no attribution</b></td>
+      <td>Three channels report revenue independently, so double-counting is guaranteed and the weakest channel keeps getting funded by habit.</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td><b>Paid ads, no email retention flow</b></td>
+      <td>Every new customer acquired through ads is left with no automated post-purchase or win-back sequence — so each repeat purchase has to be re-bought at full ad cost.</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td><b>Weak or missing DMARC</b></td>
+      <td>Outbound email is easier to spoof and more likely to be filtered — quietly capping the performance of every email that is sent.</td>
+    </tr>
+  </table>
+
+  <h2>What fixing it is worth</h2>
+  <div class="cost">
+    <ul>
+      <li><b>No attribution:</b> when three channels each claim the same sale, budget splits by habit rather than return. Reallocating even <b>20%</b> from an underperforming channel to the best one is a direct margin improvement.</li>
+      <li><b>No retention email:</b> acquiring a customer costs <b>5–7×</b> more than keeping one. With no post-purchase sequence, every repeat purchase is re-bought through ads at full price.</li>
+      <li><b>No DMARC:</b> deliverability problems silently cap the ROI of every email campaign already running.</li>
+    </ul>
+  </div>
+
+  <h2>The fix order</h2>
+  <ol class="fix">
+    <li>Implement unified attribution — or at minimum, one source of truth for spend vs. return.</li>
+    <li>Build a post-purchase and win-back email flow.</li>
+    <li>Publish a DMARC record in monitoring mode, then enforce.</li>
+  </ol>
+
+  <div class="cta-box">
+    <p>Want the same 25-point audit on your store — every leak ranked by rupee impact?</p>
+    <a class="cta" href="https://rzp.io/rzp/ojySydh">Get your audit — ₹15,000</a>
+    <p style="margin-top:12px;font-size:13px;">48-hour delivery · Full refund if it doesn't find ₹50,000+/year in leaks</p>
+  </div>
+
+  <div class="fine">
+    Audit run by <b>Buildlab</b> · 25-point Revenue Leak Audit · findings are from a real automated scan of the public storefront.
+    <a href="index.html">← Back to the audit page</a>
+  </div>
+</div>
+</body>
+</html>
