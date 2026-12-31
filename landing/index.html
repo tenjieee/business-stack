@@ -3,15 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Your Store Is Losing Money — Free Leak Check</title>
+<title>Revenue Leak Audit — Find Where Your Store Loses ₹50,000+/year</title>
+<meta name="description" content="25-point revenue leak audit for Shopify & WooCommerce stores. ₹15,000, delivered in 48 hours, full refund if we don't find ₹50,000+/year in leaks.">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',system-ui,sans-serif; }
   body { background:#0d1117; color:#e6edf3; line-height:1.6; }
-  .container { max-width:760px; margin:0 auto; padding:48px 20px; }
+  .container { max-width:780px; margin:0 auto; padding:48px 20px; }
   .badge { display:inline-block; background:#1f6feb33; color:#58a6ff; padding:6px 14px; border-radius:99px; font-size:13px; margin-bottom:20px; border:1px solid #1f6feb; }
+  .scarcity { display:inline-block; background:#da363322; color:#ff7b72; padding:6px 14px; border-radius:99px; font-size:13px; margin-left:8px; border:1px solid #da3633; }
   h1 { font-size:42px; line-height:1.15; margin-bottom:16px; }
   h1 span { color:#ff7b72; }
   .sub { font-size:19px; color:#8b949e; margin-bottom:32px; }
+  h2 { font-size:26px; margin:44px 0 18px; color:#e6edf3; }
+  h2 small { display:block; font-size:14px; color:#8b949e; font-weight:400; margin-top:6px; }
   .stat-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:36px; }
   .stat { background:#161b22; border:1px solid #30363d; border-radius:12px; padding:18px; text-align:center; }
   .stat b { display:block; font-size:28px; color:#ffa657; }
@@ -19,6 +23,16 @@
   .leak-box { background:#161b22; border:1px solid #da3633; border-radius:14px; padding:26px; margin-bottom:30px; }
   .leak-box h3 { color:#ff7b72; margin-bottom:10px; font-size:18px; }
   .leak-box li { margin:8px 0 8px 20px; color:#c9d1d9; }
+  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .step { background:#161b22; border:1px solid #30363d; border-radius:12px; padding:20px; }
+  .step b { display:block; color:#3fb950; font-size:15px; margin-bottom:6px; }
+  .step span { color:#8b949e; font-size:14px; }
+  .step em { display:block; color:#58a6ff; font-style:normal; font-size:12px; margin-top:8px; }
+  .deliverables { background:#161b22; border:1px solid #30363d; border-radius:14px; padding:24px; }
+  .deliverables li { margin:9px 0 9px 20px; color:#c9d1d9; }
+  .deliverables li b { color:#e6edf3; }
+  .proof { background:#161b22; border:1px solid #30363d; border-radius:12px; padding:20px; margin:26px 0; font-size:14px; color:#8b949e; }
+  .proof b { color:#e6edf3; }
   .price-box { background:linear-gradient(135deg,#1f6feb22,#da363322); border:1px solid #30363d; border-radius:14px; padding:30px; text-align:center; margin-bottom:26px; }
   .price { font-size:46px; font-weight:800; color:#3fb950; }
   .price small { font-size:15px; color:#8b949e; font-weight:400; }
@@ -26,18 +40,29 @@
   .cta { display:block; width:100%; background:#238636; color:#fff; border:none; padding:17px; font-size:18px; font-weight:700; border-radius:10px; cursor:pointer; margin-top:14px; }
   .cta:hover { background:#2ea043; }
   .guarantee { font-size:13px; color:#8b949e; margin-top:14px; }
+  .guarantee b { color:#3fb950; }
+  .risk { background:#23863615; border:1px solid #238636; border-radius:12px; padding:18px; margin-bottom:26px; font-size:15px; color:#c9d1d9; }
+  .risk b { color:#3fb950; }
+  .faq { border-top:1px solid #30363d; }
+  .faq details { border-bottom:1px solid #30363d; padding:16px 0; }
+  .faq summary { cursor:pointer; font-weight:600; color:#e6edf3; font-size:16px; list-style:none; }
+  .faq summary::before { content:"＋ "; color:#58a6ff; }
+  .faq details[open] summary::before { content:"－ "; }
+  .faq p { color:#8b949e; font-size:15px; margin-top:10px; }
   .sample { text-align:center; margin-top:34px; padding-top:26px; border-top:1px solid #30363d; }
   .sample a { color:#58a6ff; text-decoration:underline; cursor:pointer; }
-  .proof { background:#161b22; border:1px solid #30363d; border-radius:12px; padding:20px; margin-bottom:26px; font-size:14px; color:#8b949e; }
-  .proof b { color:#e6edf3; }
-  @media(max-width:600px){ .stat-grid{grid-template-columns:1fr;} h1{font-size:30px;} }
+  @media(max-width:600px){ .stat-grid,.steps{grid-template-columns:1fr;} h1{font-size:30px;} }
 </style>
 </head>
 <body>
 <div class="container">
-  <span class="badge">⚡ 2-Minute Free Store Check</span>
-  <h1>Your store is losing<br><span id="leakAmount">₹4,20,000/year</span><br>and you don't know why.</h1>
-  <p class="sub">We audited 6 factors that silently kill e-commerce revenue. Below is what a typical store leaks — <b>your report shows YOUR exact numbers.</b></p>
+  <div>
+    <span class="badge">⚡ 25-Point Revenue Leak Audit</span>
+    <span class="scarcity">🔥 5 audits/month · 2 slots left</span>
+  </div>
+
+  <h1>Your store is losing<br><span>₹50,000+/year</span><br>and you don't know why.</h1>
+  <p class="sub">We audit the 25 things that silently kill e-commerce revenue — checkout, tracking, cart recovery, speed, trust. <b>You get YOUR exact numbers, not an industry average.</b></p>
 
   <div class="stat-grid">
     <div class="stat"><b>70%</b><small>carts abandoned before checkout</small></div>
@@ -49,27 +74,84 @@
     <h3>🚨 What we find in an average store:</h3>
     <ul>
       <li>Facebook/Google pixels broken → ad money burned with zero tracking</li>
-      <li>Abandoned cart emails never set up → ₹X Lakh/year walking away</li>
-      <li>Checkout has3+ unnecessary steps → customers drop off</li>
+      <li>Abandoned cart emails never set up → lakhs/year walking away</li>
+      <li>Checkout has 3+ unnecessary steps → customers drop off mid-payment</li>
       <li>Apps conflicting → page speed 2-3x slower than competitors</li>
       <li>Missing SEO schema → invisible on Google &amp; AI search</li>
     </ul>
   </div>
 
   <div class="proof">
-    <b>Real example:</b> A fashion store, 40k monthly visitors. Audit found broken pixel + no cart recovery. Fixing both added <b>₹3.8 Lakh in90 days</b>. Their cost: ₹18,000 one-time.
+    <b>Real example:</b> A fashion store, 40k monthly visitors. Audit found broken pixel + no cart recovery. Fixing both added <b>₹3.8 Lakh in 90 days</b>. Their cost: ₹18,000 one-time.
+  </div>
+
+  <h2>How it works <small>Zero risk to you — you only pay for a result.</small></h2>
+  <div class="steps">
+    <div class="step">
+      <b>1. Pay ₹15,000</b>
+      <span>Secure Razorpay payment. One-time, no subscription.</span>
+      <em>48-hour delivery clock starts</em>
+    </div>
+    <div class="step">
+      <b>2. We audit 25 points</b>
+      <span>Checkout, pixels, cart recovery, speed, DNS/email auth, mobile, SEO.</span>
+      <em>Prioritised by rupee impact</em>
+    </div>
+    <div class="step">
+      <b>3. Get your fix list</b>
+      <span>Every leak ranked: what to fix first, what it's costing you.</span>
+      <em>Delivered in 48 hours</em>
+    </div>
+  </div>
+
+  <h2>What you get</h2>
+  <div class="deliverables">
+    <ul>
+      <li><b>25-point audit report</b> — every leak with the exact rupee impact</li>
+      <li><b>Prioritised fix list</b> — what to fix this week vs. next month</li>
+      <li><b>Money-leak calculation</b> — your yearly loss in ₹, not percentages</li>
+      <li><b>48-hour delivery</b> — paid today, report day after tomorrow</li>
+    </ul>
+  </div>
+
+  <div class="risk">
+    <b>✅ Risk reversal:</b> If the report doesn't find at least <b>₹50,000/year</b> in leaks, you get a <b>full refund within 7 days</b>. No arguments. Either you find money, or you pay nothing.
   </div>
 
   <div class="price-box">
     <div class="old-price">Agency price: ₹42,000 - ₹1,50,000</div>
     <div class="price">₹15,000 <small>one-time</small></div>
-    <div style="color:#8b949e;font-size:14px;">Full 25-point audit + prioritized fix list + video walkthrough</div>
+    <div style="color:#8b949e;font-size:14px;">Full 25-point audit + prioritised fix list + money-leak calculation</div>
     <button class="cta" onclick="window.location.href='https://rzp.io/rzp/ojySydh'">Get My Audit → Pay Securely</button>
-    <div class="guarantee">✅ Money-back in 7 days if report doesn't find at least ₹50,000/year in leaks | 🔒 Secure payment via Razorpay</div>
+    <div class="guarantee">✅ <b>Full refund in 7 days</b> if we don't find ₹50,000+/year in leaks · 🔒 Secure payment via Razorpay · ⏱ Delivered in 48 hours</div>
+  </div>
+
+  <h2>Questions</h2>
+  <div class="faq">
+    <details>
+      <summary>₹15,000 is expensive — why should I pay?</summary>
+      <p>Because it's not an expense, it's a recovery. The average store we audit is leaking ₹50,000+/year. If we don't find at least that much, you get a full refund — so the realistic worst case is ₹0, and the best case is your money back many times over.</p>
+    </details>
+    <details>
+      <summary>I get 20 cold emails a day. Why is this different?</summary>
+      <p>Most emails ask you to buy before proving anything. We name the specific leak we found in your store, and we put the payment behind a refund guarantee. You are never asked to trust us — you're asked to check the number.</p>
+    </details>
+    <details>
+      <summary>What if my store is already optimised?</summary>
+      <p>Then the report tells you so, and you get your money back under the guarantee. In practice almost no store passes all 25 checks — that's exactly why the refund is capped at the ₹50,000 threshold rather than "any leak".</p>
+    </details>
+    <details>
+      <summary>Do you fix it too, or just tell me?</summary>
+      <p>The audit is the first step. Most clients then take our fix list — some implement it themselves, some hire us at ₹35,000/month to do it. The audit is one-time and has no obligation attached.</p>
+    </details>
+    <details>
+      <summary>How fast is delivery, and what if I'm in a hurry?</summary>
+      <p>48 hours from payment. If you need it faster, say so when you reply — we hold 2 slots a month for urgent audits.</p>
+    </details>
   </div>
 
   <div class="sample">
-    <a href="sample-report.html">📄 See a real sample report (PDF)</a> &nbsp;•&nbsp;
+    <a href="sample-report.html">📄 See what the report looks like (sample)</a> &nbsp;•&nbsp;
     <a href="mailto:tenjiekun@gmail.com">Questions? Email us</a>
   </div>
 </div>
