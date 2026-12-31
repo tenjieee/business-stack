@@ -124,5 +124,509 @@
   "status": "new",
   "addedAt": "2026-12-31",
   "source": "apify-clearpath-IN"
+ },
+ {
+  "domain": "clinikally.com",
+  "email": "support@clinikally.com",
+  "name": "Clinikally",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "storedetector-scrape"
+ },
+ {
+  "domain": "home-run.co",
+  "email": "hello@home-run.co",
+  "name": "Home-Run",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "storedetector-scrape"
+ },
+ {
+  "domain": "mendeserve.com",
+  "email": "support@mendeserve.com",
+  "name": "Mendeserve",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "storedetector-scrape"
+ },
+ {
+  "domain": "myfrido.com",
+  "email": "grievancemanager@myfrido.com",
+  "name": "Myfrido",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "storedetector-scrape"
+ },
+ {
+  "domain": "palmonas.com",
+  "email": "grievance@palmonas.com",
+  "name": "Palmonas",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "storedetector-scrape"
+ },
+ {
+  "domain": "rotoris.com",
+  "email": "support@rotoris.com",
+  "name": "Rotoris",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "storedetector-scrape"
+ },
+ {
+  "domain": "salty.co",
+  "email": "hello@salty.co",
+  "name": "Salty",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "storedetector-scrape"
+ },
+ {
+  "domain": "shopyvision.com",
+  "email": "contact@shopyvision.com",
+  "name": "Shopyvision",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "storedetector-scrape"
+ },
+ {
+  "domain": "bombayshirts.com",
+  "email": "dsctkrt@v.tx",
+  "name": "Bombayshirts",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "storedetector-scrape"
+ },
+ {
+  "domain": "beminimalist.co",
+  "email": "help@beminimalist.co",
+  "name": "Beminimalist",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "overlaysnow.com",
+  "email": "support@overlaysclothing.com",
+  "name": "Overlaysnow",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "foxtale.in",
+  "email": "info@foxtale.in",
+  "name": "Foxtale",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "fuaark.com",
+  "email": "care@fuaark.com",
+  "name": "Fuaark",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "nobero.com",
+  "email": "care@nobero.com",
+  "name": "Nobero",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "genrage.com",
+  "email": "support@genrage.com",
+  "name": "Genrage",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "mywishcare.com",
+  "email": "hello@mywishcare.com",
+  "name": "Mywishcare",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "veirdo.in",
+  "email": "veirdo@yahoo.com",
+  "name": "Veirdo",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "mcaffeine.com",
+  "email": "woot@mcaffeine.com",
+  "name": "Mcaffeine",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "aqualogica.in",
+  "email": "care@aqualogica.in",
+  "name": "Aqualogica",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "innovist.com",
+  "email": "chat@innovist.com",
+  "name": "Innovist",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "hidesign.com",
+  "email": "corporatesales@hidesign.com",
+  "name": "Hidesign",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "littleboxindia.com",
+  "email": "operations@littleboxindia.com",
+  "name": "Littleboxindia",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "gharsoaps.shop",
+  "email": "support@gharsoaps.in",
+  "name": "Gharsoaps",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "warriorworld.in",
+  "email": "help@warriorworld.in",
+  "name": "Warriorworld",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "arata.in",
+  "email": "info@arata.in",
+  "name": "Arata",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "thebearhouse.com",
+  "email": "support@thebearhouse.com",
+  "name": "Thebearhouse",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "99wholesale.com",
+  "email": "support@99wholesale.com",
+  "name": "99Wholesale",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "aachho.com",
+  "email": "info@aachho.com",
+  "name": "Aachho",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "adorebypriyanka.com",
+  "email": "support@adorebypriyanka.com",
+  "name": "Adorebypriyanka",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "agarolifestyle.com",
+  "email": "contact@agarolifestyle.com",
+  "name": "Agarolifestyle",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "acwo.com",
+  "email": "help@acwo.com",
+  "name": "Acwo",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "ambraneindia.com",
+  "email": "care@ambraneindia.com",
+  "name": "Ambraneindia",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "arakucoffee.in",
+  "email": "customercare@arakuoriginals.com",
+  "name": "Arakucoffee",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "alpino.store",
+  "email": "support@alpinohealthfoods.com",
+  "name": "Alpino",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "amalfa.in",
+  "email": "care@amalfa.in",
+  "name": "Amalfa",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "amkette.com",
+  "email": "support@amkette.in",
+  "name": "Amkette",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "asitisnutrition.com",
+  "email": "info@asitisnutrition.com",
+  "name": "Asitisnutrition",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "argoswatch.in",
+  "email": "support@argoswatch.in",
+  "name": "Argoswatch",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "atomberg.com",
+  "email": "support@atomberg.com",
+  "name": "Atomberg",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "armafperfume.com",
+  "email": "contact@armafperfume.com",
+  "name": "Armafperfume",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "astrotalk.store",
+  "email": "support.store@astrotalk.com",
+  "name": "Astrotalk",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "atovio.in",
+  "email": "hello@atovio.in",
+  "name": "Atovio",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "babli.in",
+  "email": "support@babli.in",
+  "name": "Babli",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "aukerajewellery.com",
+  "email": "contact@aukerajewellery.com",
+  "name": "Aukerajewellery",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "axorhelmets.com",
+  "email": "customercare@axorhelmets.com",
+  "name": "Axorhelmets",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "baccabucci.com",
+  "email": "crm@baccabucci.com",
+  "name": "Baccabucci",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "avimeeherbal.com",
+  "email": "support@avimeeherbal.com",
+  "name": "Avimeeherbal",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "attrangi.in",
+  "email": "support@attrangi.in",
+  "name": "Attrangi",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "bajajelectricals.com",
+  "email": "consumercare@bajajelectricals.com",
+  "name": "Bajajelectricals",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "bananaclub.co.in",
+  "email": "hiring@bananaclub.co.in",
+  "name": "Bananaclub",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "baidyanathayurved.com",
+  "email": "support@baidyanathayurved.com",
+  "name": "Baidyanathayurved",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "bakeyy.com",
+  "email": "bakeyy.india@gmail.com",
+  "name": "Bakeyy",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "banjaaran.in",
+  "email": "support@banjaaran.in",
+  "name": "Banjaaran",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "bblunt.com",
+  "email": "care@bblunt.com",
+  "name": "Bblunt",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "beastlife.in",
+  "email": "care@beastlife.in",
+  "name": "Beastlife",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
+ },
+ {
+  "domain": "banarasee.in",
+  "email": "buyatbanarasee@gmail.com",
+  "name": "Banarasee",
+  "products": null,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "audit-actor-harvest"
  }
 ]
