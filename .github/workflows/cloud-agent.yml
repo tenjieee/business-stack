@@ -22,6 +22,11 @@ jobs:
     steps:
       - name: Checkout business stack
         uses: actions/checkout@v4
+        with:
+          # Don't persist the default GITHUB_TOKEN — the persist step below
+          # pushes with AGENT_PAT, and checkout's injected auth header would
+          # override it (causing "denied to github-actions[bot]" 403).
+          persist-credentials: false
 
       - name: Setup Node
         uses: actions/setup-node@v4
