@@ -38,6 +38,16 @@ They are gitignored — **never commit them, never print their values.**
 | `OWNER_EMAIL` | Where to send the daily summary |
 | `GMAIL_USER` / `GMAIL_APP_PASSWORD` | Read replies via IMAP (may be empty until configured) |
 
+**Sending identity (CRITICAL — deliverability):**
+- **From:** `Buildlab <buildlab@joinbuildlab.in>` — this domain is authenticated
+  in Brevo (DKIM/DMARC verified). **NEVER send from a Gmail address** through
+  Brevo; it is the single biggest spam trigger and it was already hurting us.
+- **Reply-To:** `tenjiekun@gmail.com` (owner reads replies here).
+- Append an **unsubscribe line** to every cold email (spam filters require it):
+  `Reply "STOP" and I'll never contact you again.`
+- You are the **only** outreach engine. Do not assume another system sent
+  today's batch — check `outreach-state.json` for what actually went out.
+
 If a key is **empty**, that integration is not yet configured — skip that
 checklist item, log it as blocked, and continue. Do not stall the whole session.
 
@@ -66,6 +76,47 @@ checklist item, log it as blocked, and continue. Do not stall the whole session.
 
 **Full copy:** `emails/sequence.md` (v2). Follow it verbatim unless a prospect
 gives a specific reason to deviate.
+
+---
+
+## TARGETING (who is worth emailing — apply before every send)
+
+**Our buyer:** an independent Shopify/Woo store doing roughly ₹50L–₹50Cr, run by
+a founder or a team under ~20 people, with **no in-house CRO/marketing team**.
+That is who pays ₹15,000 for an audit.
+
+**Never email (we already wasted a batch on these):**
+- Famous or enterprise brands — Glossier, OUAI, Brooklinen, Gymshark, Nike,
+  Ruggable, Fly By Jing and their class. They have in-house teams, procurement,
+  and legal. They will never buy from a cold email, and a reply from them is
+  just a helpdesk auto-acknowledgment.
+- Any store running enterprise support (Zendesk at scale, Salesforce, a
+  50-agent helpdesk), a careers page, or "enterprise" / "Shopify Plus" language.
+- Agencies, distributors, and marketplaces — not the store owner.
+
+**Prefer:**
+- Solo-founder or small-team stores; obvious, fixable problems.
+- Stores in markets where ₹15,000 is a real but painless decision.
+- Higher `icpScore` from the audit actor, but **size beats score** — a big
+  brand with icpScore 85 is still a dead lead.
+
+**How to tell quickly:** no careers page, no enterprise helpdesk, small social
+following, thin about/team page, no "press" or "partners" page. If it looks
+like a brand you have heard of, skip it.
+
+## FINDING QUALITY (what makes someone actually reply)
+
+Only report a leak that a founder can **see costing money**:
+
+- ✅ Good: broken purchase pixel → ad spend untracked; abandoned-cart emails
+  off → carts never recovered; 5s+ load → measured drop-off; checkout steps
+  over 3 → mid-payment exits; no retargeting pixel on product views.
+- ❌ Bad: "no helpdesk detected", "no subscription app", "missing schema" —
+  these sound like an automated scan, they do not connect to rupees, and they
+  are why our last batch drew only auto-replies.
+
+Every finding must answer: **how much is this losing, and how do we know?**
+If it cannot, do not put it in the email.
 
 ---
 

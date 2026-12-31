@@ -143,7 +143,7 @@
     },
     {
       "parameters": {
-        "fromEmail": "tenjiekun@gmail.com",
+        "fromEmail": "buildlab@joinbuildlab.in",
         "fromName": "Buildlab",
         "toEmail": "={{ $json.toEmail }}",
         "subject": "={{ $json.subject }}",
