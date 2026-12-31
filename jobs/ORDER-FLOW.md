@@ -1,6 +1,7 @@
 # Job Select — Order Flow + Marketing Automation
 
-**Product:** Personalized job report (₹149 private / ₹499 govt / ₹599 combo)
+**Product:** Personalized job report (₹599 private / ₹999 govt / ₹1,299 combo)
+— prices raised by owner 2026-12-31 (premium positioning).
 **Delivery:** 48h SLA, email par PDF/text report
 **Owner effort:** ZERO after order — agent researches on-demand
 

@@ -3,94 +3,295 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Job Select — Apni qualification ke liye perfect job report</title>
-<meta name="description" content="Apni qualification batao — aapke liye jobs dhoondhi jayengi, package, selection chance aur asli interview questions ke saath. Report 48 ghante mein.">
+<title>Job Select — Apni qualification ke liye personalized job report</title>
+<meta name="description" content="Qualification batao — eligible jobs, package, selection chance aur asli interview questions ek report mein. 48 ghante mein email par. ₹599 se.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#0d1117;--card:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#2ea043;--accent2:#1f6feb;--warn:#d29922}
+  :root{
+    --paper:#F5F3EE;
+    --paper-2:#EDEAE2;
+    --ink:#17171A;
+    --ink-soft:#4A4A50;
+    --line:#C9C4B8;
+    --red:#C1272D;
+    --blue:#1E4FD8;
+    --white:#FFFDF9;
+    --disp:"IBM Plex Sans Condensed",sans-serif;
+    --body:"IBM Plex Sans",sans-serif;
+    --mono:"IBM Plex Mono",monospace;
+  }
   *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-  .wrap{max-width:860px;margin:0 auto;padding:40px 20px}
-  .badge{display:inline-block;background:#1f6feb22;color:#58a6ff;border:1px solid #1f6feb66;padding:4px 14px;border-radius:99px;font-size:13px;margin-bottom:18px}
-  h1{font-size:2.4rem;line-height:1.2;margin-bottom:16px}
-  h1 span{color:var(--accent)}
-  .sub{font-size:1.15rem;color:var(--muted);margin-bottom:32px;max-width:640px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:36px}
-  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px}
-  .card h3{font-size:1rem;margin-bottom:8px;color:var(--accent)}
-  .card p{font-size:.92rem;color:var(--muted)}
-  .pricebox{background:linear-gradient(135deg,#161b22,#1c2530);border:1px solid var(--border);border-radius:14px;padding:30px;margin-bottom:30px}
-  .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:20px 0}
-  .plan{background:#0d1117;border:1px solid var(--border);border-radius:10px;padding:20px;text-align:center}
-  .plan.hot{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
-  .plan .p-name{font-size:.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
-  .plan .p-price{font-size:2rem;font-weight:700;margin:8px 0}
-  .plan .p-desc{font-size:.82rem;color:var(--muted)}
-  .plan .p-tag{display:inline-block;background:var(--accent);color:#fff;font-size:.7rem;padding:2px 10px;border-radius:99px;margin-bottom:8px}
-  .cta{display:block;width:100%;background:var(--accent);color:#fff;border:none;padding:17px;font-size:1.1rem;font-weight:700;border-radius:10px;cursor:pointer;text-align:center;text-decoration:none;transition:.15s}
-  .cta:hover{background:#2ea043cc;transform:translateY(-1px)}
-  .note{text-align:center;font-size:.85rem;color:var(--muted);margin-top:12px}
-  .how{margin-bottom:36px}
-  .how h2,.faq h2{font-size:1.5rem;margin-bottom:18px}
-  .step{display:flex;gap:16px;margin-bottom:16px;align-items:flex-start}
-  .step .n{background:var(--accent2);color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;font-size:.9rem}
-  .step div p{color:var(--muted);font-size:.93rem}
-  .step div strong{color:var(--text)}
-  .faq{margin-bottom:36px}
-  details{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin-bottom:10px}
-  summary{cursor:pointer;font-weight:600;font-size:.97rem}
-  details p{margin-top:10px;color:var(--muted);font-size:.92rem}
-  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 0;border-top:1px solid var(--border)}
-  footer a{color:#58a6ff}
-  @media(max-width:600px){h1{font-size:1.8rem}}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+
+  /* ---- form-style header ---- */
+  .formbar{border-bottom:2px solid var(--ink);background:var(--white)}
+  .formbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+  .brand{font-family:var(--disp);font-weight:700;font-size:1.1rem;letter-spacing:.06em;text-transform:uppercase}
+  .brand span{color:var(--red)}
+  .formmeta{font-family:var(--mono);font-size:.72rem;color:var(--ink-soft);letter-spacing:.04em}
+  .formmeta b{color:var(--ink);font-weight:600}
+
+  /* ---- hero ---- */
+  .hero{padding:56px 0 44px;border-bottom:1px solid var(--line)}
+  .hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:start}
+  .eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:600;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--blue)}
+  h1{font-family:var(--disp);font-weight:700;font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.04;text-transform:uppercase;letter-spacing:-.01em}
+  h1 em{font-style:normal;color:var(--red)}
+  .lede{margin-top:20px;font-size:1.06rem;color:var(--ink-soft);max-width:52ch}
+  .lede b{color:var(--ink);font-weight:600}
+  .herofacts{margin-top:26px;display:flex;gap:0;border:1px solid var(--line);background:var(--white)}
+  .fact{flex:1;padding:14px 16px;border-right:1px solid var(--line)}
+  .fact:last-child{border-right:0}
+  .fact .k{font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft)}
+  .fact .v{font-family:var(--disp);font-weight:700;font-size:1.25rem;margin-top:2px}
+
+  /* ---- sample report card (mock admit card) ---- */
+  .card{background:var(--white);border:1.5px solid var(--ink);position:relative}
+  .card .tape{background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;padding:8px 14px;display:flex;justify-content:space-between}
+  .card .body{padding:20px 22px 24px}
+  .row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:.9rem}
+  .row:last-of-type{border-bottom:0}
+  .row .lab{font-family:var(--mono);font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);padding-top:2px}
+  .row .val{font-weight:600;text-align:right}
+  .row .val.blue{color:var(--blue)}
+  .stamp{position:absolute;right:14px;bottom:64px;transform:rotate(-11deg);border:3px solid var(--red);color:var(--red);font-family:var(--disp);font-weight:700;font-size:1.05rem;letter-spacing:.18em;text-transform:uppercase;padding:5px 12px;opacity:.85;background:rgba(245,243,238,.6)}
+  .card .foot{font-family:var(--mono);font-size:.68rem;color:var(--ink-soft);padding:10px 22px;border-top:1px solid var(--line);background:var(--paper-2)}
+
+  /* ---- section shell ---- */
+  section{padding:52px 0;border-bottom:1px solid var(--line)}
+  .sechead{display:flex;align-items:baseline;gap:16px;margin-bottom:30px}
+  .secno{font-family:var(--mono);font-size:.78rem;color:var(--red);font-weight:600;letter-spacing:.1em}
+  h2{font-family:var(--disp);font-weight:700;font-size:clamp(1.5rem,3vw,2.1rem);text-transform:uppercase;letter-spacing:-.01em}
+
+  /* ---- deliverables ---- */
+  .deliv{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:var(--white)}
+  .dcell{padding:22px 20px;border-right:1px solid var(--line)}
+  .dcell:last-child{border-right:0}
+  .dcell .code{font-family:var(--mono);font-size:.7rem;color:var(--blue);font-weight:600;letter-spacing:.1em}
+  .dcell h3{font-family:var(--disp);font-size:1.08rem;text-transform:uppercase;margin:8px 0 6px;letter-spacing:.02em}
+  .dcell p{font-size:.88rem;color:var(--ink-soft)}
+
+  /* ---- OMR plan selector (signature) ---- */
+  .omr{background:var(--white);border:1.5px solid var(--ink)}
+  .omr .omrhead{background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;padding:9px 18px;display:flex;justify-content:space-between}
+  .opt{display:flex;align-items:center;gap:18px;padding:20px 22px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .15s}
+  .opt:last-of-type{border-bottom:0}
+  .opt:hover{background:var(--paper-2)}
+  .opt input{position:absolute;opacity:0;width:0;height:0}
+  .bubble{width:30px;height:30px;border-radius:50%;border:2.5px solid var(--ink);flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--white)}
+  .bubble::after{content:"";width:16px;height:16px;border-radius:50%;background:var(--ink);transform:scale(0);transition:transform .15s ease}
+  .opt input:checked ~ .bubble::after{transform:scale(1)}
+  .opt input:focus-visible ~ .bubble{outline:3px solid var(--blue);outline-offset:3px}
+  .opt .info{flex:1}
+  .opt .pname{font-family:var(--disp);font-weight:700;font-size:1.15rem;text-transform:uppercase;letter-spacing:.03em}
+  .opt .pdesc{font-size:.87rem;color:var(--ink-soft);margin-top:2px}
+  .opt .pprice{font-family:var(--disp);font-weight:700;font-size:1.7rem;white-space:nowrap}
+  .opt .ptag{font-family:var(--mono);font-size:.64rem;background:var(--blue);color:#fff;padding:2px 8px;letter-spacing:.1em;margin-left:8px;vertical-align:middle}
+  .opt .psave{font-family:var(--mono);font-size:.66rem;color:var(--red);font-weight:600;display:block;margin-top:3px;letter-spacing:.05em}
+  .omr .ctazone{padding:22px;border-top:2px solid var(--ink);background:var(--paper-2);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .cta{display:inline-block;background:var(--red);color:#fff;font-family:var(--disp);font-weight:700;font-size:1.12rem;letter-spacing:.04em;text-transform:uppercase;padding:16px 34px;text-decoration:none;border:0;cursor:pointer;transition:transform .12s,background .12s}
+  .cta:hover{background:#A11F24;transform:translateY(-1px)}
+  .cta:active{transform:translateY(0)}
+  .cta:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+  .ctanote{font-family:var(--mono);font-size:.74rem;color:var(--ink-soft);line-height:1.5}
+  .ctasum{font-family:var(--mono);font-size:.78rem;color:var(--ink);width:100%}
+  .ctasum b{color:var(--red)}
+
+  /* ---- steps ---- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);background:var(--white)}
+  .step{padding:24px 22px;border-right:1px solid var(--line)}
+  .step:last-child{border-right:0}
+  .step .n{font-family:var(--mono);font-size:.72rem;color:var(--white);background:var(--blue);display:inline-block;padding:2px 9px;letter-spacing:.1em}
+  .step h3{font-family:var(--disp);font-size:1.12rem;text-transform:uppercase;margin:12px 0 6px}
+  .step p{font-size:.89rem;color:var(--ink-soft)}
+
+  /* ---- FAQ ---- */
+  details{background:var(--white);border:1px solid var(--line);margin-bottom:10px}
+  summary{cursor:pointer;padding:16px 20px;font-weight:600;font-size:.97rem;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-family:var(--mono);font-size:1.2rem;color:var(--red);flex-shrink:0}
+  details[open] summary::after{content:"−"}
+  summary:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+  details p{padding:0 20px 18px;color:var(--ink-soft);font-size:.92rem;max-width:75ch}
+
+  footer{padding:34px 0 44px;font-family:var(--mono);font-size:.78rem;color:var(--ink-soft)}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer a{color:var(--blue)}
+
+  @media(max-width:860px){
+    .hero .grid{grid-template-columns:1fr}
+    .deliv{grid-template-columns:1fr 1fr}
+    .dcell:nth-child(2){border-right:0}
+    .dcell:nth-child(1),.dcell:nth-child(2){border-bottom:1px solid var(--line)}
+    .steps{grid-template-columns:1fr}
+    .step{border-right:0;border-bottom:1px solid var(--line)}
+    .step:last-child{border-bottom:0}
+  }
+  @media(max-width:560px){
+    .deliv{grid-template-columns:1fr}
+    .dcell{border-right:0;border-bottom:1px solid var(--line)}
+    .dcell:last-child{border-bottom:0}
+    .herofacts{flex-direction:column}
+    .fact{border-right:0;border-bottom:1px solid var(--line)}
+    .fact:last-child{border-bottom:0}
+    .opt{flex-wrap:wrap}
+    .opt .pprice{width:100%;padding-left:48px}
+    .stamp{bottom:80px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{transition:none!important;scroll-behavior:auto!important}
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <span class="badge">⚡ Personalized • Asli interview questions • 48 ghante mein report</span>
-  <h1>Aapki qualification ke liye <span>perfect job</span> — dhoondh dijiye.</h1>
-  <p class="sub">Aap sirf qualification bataiye — hum dhoondhenge kaunsi jobs khuli hain, kitna package milega, kitna selection chance hai, aur us company ke interviews mein <strong>kya poocha jaata hai</strong>. Sab ek report mein.</p>
-
-  <div class="grid">
-    <div class="card"><h3>🎯 Qualification-based matching</h3><p>B.Tech, BA, SSC, MBA, 12th pass — kuch bhi ho, aapki profile ki har eligible job (govt + private) ek jagah.</p></div>
-    <div class="card"><h3>💰 Package + Salary data</h3><p>Har job ka asli package, in-hand salary aur growth kya hai — pichhle saalon ke actual data se.</p></div>
-    <div class="card"><h3>📊 Selection chance %</h3><p>Vacancies vs applicants, eligibility match aur category ke hisaab se honest calculation — na zyada, na kam.</p></div>
-    <div class="card"><h3>🎤 Asli interview questions</h3><p>Us company/department ke interviews mein pichhle candidates se kya poocha gaya — wahi aapko milega.</p></div>
+<div class="formbar">
+  <div class="wrap">
+    <div class="brand">Buildlab <span>/</span> Job Select</div>
+    <div class="formmeta">FORM JS-01 &nbsp;•&nbsp; <b>REPORT IN 48H</b> &nbsp;•&nbsp; REFUND IF LATE</div>
   </div>
-
-  <div class="pricebox">
-    <h2 style="font-size:1.3rem">Plans</h2>
-    <div class="plans">
-      <div class="plan"><div class="p-name">Private jobs</div><div class="p-price">₹149</div><div class="p-desc">Matching companies + package + interview questions</div></div>
-      <div class="plan hot"><div class="p-tag">POPULAR</div><div class="p-name">Govt jobs</div><div class="p-price">₹499</div><div class="p-desc">Eligible vacancies + chance% + interview questions + strategy</div></div>
-      <div class="plan"><div class="p-name">Combo</div><div class="p-price">₹599</div><div class="p-desc">Govt + private — dono reports, dono ke questions</div></div>
-    </div>
-    <a class="cta" href="https://rzp.io/rzp/ojySydh">Abhi report order karo →</a>
-    <p class="note">Secure payment via Razorpay • Report 48 ghante mein email par • Payment nahi aaya toh refund</p>
-  </div>
-
-  <div class="how">
-    <h2>Kaise kaam karta hai</h2>
-    <div class="step"><div class="n">1</div><div><strong>Payment karo (₹149-599)</strong><p>Razorpay secure link — 1 minute.</p></div></div>
-    <div class="step"><div class="n">2</div><div><strong>Qualification details bhejo</strong><p>Payment ke baad ek chhota form — degree, stream, experience, city, category.</p></div></div>
-    <div class="step"><div class="n">3</div><div><strong>Report milegi (48 ghante)</strong><p>Jobs list + package + chance% + interview questions — sab email par.</p></div></div>
-    <div class="step"><div class="n">4</div><div><strong>Padho aur select ho jao</strong><p>Report ke hisaab se tayyari karo — interview tak ka raasta clear.</p></div></div>
-  </div>
-
-  <div class="faq">
-    <h2>FAQ</h2>
-    <details><summary>Report mein exactly kya milega?</summary><p>Aapki qualification ke eligible jobs ki list (govt ya private, plan ke hisaab se), har job ka package/salary data, honest selection chance percentage, us department/company ke asli interview questions, aur ek short preparation strategy.</p></details>
-    <details><summary>Interview questions kahan se aate hain?</summary><p>Public interview experiences (AmbitionBox, Glassdoor, candidate forums) se — jo actual candidates ne bataye hain ki unse kya poocha gaya. Har source ka naam report mein likha hota hai.</p></details>
-    <details><summary>Selection chance % kaise calculate hota hai?</summary><p>Vacancies vs applicants (pichhle saal ka data), aapki eligibility match, category aur qualification competition ke hisaab se. Yeh honest estimate hai — guarantee nahi, koi bhi ye guarantee nahi de sakta.</p></details>
-    <details><summary>Report kitne time mein milegi?</summary><p>48 ghante maximum, aam taur par 24 ghante se bhi kam — email par.</p></details>
-    <details><summary>Agar report pasand na aaye?</summary><p>Payment ke 7 din ke andar bolo — full refund, sawaal nahi. Risk aap par nahi hai.</p></details>
-    <details><summary>Kya aap job lagwate ho?</summary><p>Nahi. Hum aapko raasta dikhate hain — eligibility, tayyari aur interview ke liye. Interview aapka, selection aapka. Humara kaam hai ki aap waqt barbaad na karo galat job pe.</p></details>
-  </div>
-
-  <footer>
-    Buildlab • <a href="../landing/index.html">Services</a> • Questions? buildlab@joinbuildlab.in
-  </footer>
-
 </div>
+
+<header class="hero">
+  <div class="wrap grid">
+    <div>
+      <div class="eyebrow">Personalized job report — govt + private</div>
+      <h1>Qualification batao.<br>Report lo. <em>Select ho jao.</em></h1>
+      <p class="lede">Aap sirf apni qualification batayenge — hum dhoondhenge <b>kaunsi jobs khuli hain</b>, kitna package milega, <b>kitna selection chance hai</b>, aur us department ya company ke interviews mein <b>pichhle candidates se kya poocha gaya</b>. Sab ek report mein, seedha email par.</p>
+      <div class="herofacts">
+        <div class="fact"><div class="k">Delivery</div><div class="v">48 ghante</div></div>
+        <div class="fact"><div class="k">Plans se</div><div class="v">₹599</div></div>
+        <div class="fact"><div class="k">Risk</div><div class="v">Full refund</div></div>
+      </div>
+    </div>
+
+    <div class="card" aria-label="Sample report preview">
+      <div class="tape"><span>Sample Report</span><span>Not for use</span></div>
+      <div class="body">
+        <div class="row"><span class="lab">Candidate</span><span class="val">B.Tech, 2024 batch</span></div>
+        <div class="row"><span class="lab">Posts matched</span><span class="val blue">14 eligible</span></div>
+        <div class="row"><span class="lab">Best package</span><span class="val">₹8.4 LPA</span></div>
+        <div class="row"><span class="lab">Selection chance</span><span class="val blue">62% (SSC CGL)</span></div>
+        <div class="row"><span class="lab">Interview questions</span><span class="val">47 asli questions</span></div>
+        <div class="stamp">Selected</div>
+      </div>
+      <div class="foot">FIGURES ILLUSTRATIVE — aapki report aapke data par banegi</div>
+    </div>
+  </div>
+</header>
+
+<section id="kya-milega">
+  <div class="wrap">
+    <div class="sechead"><span class="secno">01</span><h2>Report mein kya milega</h2></div>
+    <div class="deliv">
+      <div class="dcell"><div class="code">A. MATCH</div><h3>Eligible jobs</h3><p>Aapki degree, stream aur experience ke hisaab se khuli sarkari + private jobs — ek list, alag-alag nahi.</p></div>
+      <div class="dcell"><div class="code">B. MONEY</div><h3>Package data</h3><p>Har job ka asli package, in-hand salary aur growth — pichhle saalon ke actual numbers se.</p></div>
+      <div class="dcell"><div class="code">C. ODDS</div><h3>Chance %</h3><p>Vacancies vs applicants, eligibility match aur category ke hisaab se honest calculation. Na zyada, na kam.</p></div>
+      <div class="dcell"><div class="code">D. QUESTIONS</div><h3>Asli interview Qs</h3><p>Us department/company ke interviews mein pichhle candidates se kya poocha gaya — wahi aapko milega, source ke saath.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="plans">
+  <div class="wrap">
+    <div class="sechead"><span class="secno">02</span><h2>Plan bharein</h2></div>
+    <form class="omr" id="planForm" action="https://rzp.io/rzp/ojySydh" method="get" target="_blank">
+      <div class="omrhead"><span>OMR — one bubble only</span><span>Tick your plan</span></div>
+
+      <label class="opt">
+        <input type="radio" name="plan" value="Private jobs" data-price="599">
+        <span class="bubble" aria-hidden="true"></span>
+        <span class="info">
+          <span class="pname">Private jobs</span>
+          <span class="pdesc">Matching companies + package + asli interview questions</span>
+        </span>
+        <span class="pprice">₹599</span>
+      </label>
+
+      <label class="opt">
+        <input type="radio" name="plan" value="Govt jobs" data-price="999" checked>
+        <span class="bubble" aria-hidden="true"></span>
+        <span class="info">
+          <span class="pname">Govt jobs <span class="ptag">POPULAR</span></span>
+          <span class="pdesc">Eligible vacancies + chance% + interview questions + strategy</span>
+        </span>
+        <span class="pprice">₹999</span>
+      </label>
+
+      <label class="opt">
+        <input type="radio" name="plan" value="Combo" data-price="1299">
+        <span class="bubble" aria-hidden="true"></span>
+        <span class="info">
+          <span class="pname">Combo — govt + private</span>
+          <span class="pdesc">Dono reports, dono ke interview questions</span>
+          <span class="psave">SAVE ₹398 vs buying both</span>
+        </span>
+        <span class="pprice">₹1,299</span>
+      </label>
+
+      <div class="ctazone">
+        <button type="submit" class="cta" id="payBtn">₹999 bharo — Govt jobs →</button>
+        <div class="ctanote">Secure payment via Razorpay<br>Card, UPI, netbanking</div>
+        <div class="ctasum" id="sumLine">Selected: <b>GOVT JOBS — ₹999</b> · Report 48 ghante mein email par · Deri hone pe full refund</div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section id="kaise">
+  <div class="wrap">
+    <div class="sechead"><span class="secno">03</span><h2>Kaise kaam karta hai</h2></div>
+    <div class="steps">
+      <div class="step"><span class="n">STEP 1</span><h3>Payment karo</h3><p>Upar plan bhariye aur Razorpay se pay kijiye — card, UPI ya netbanking. 1 minute.</p></div>
+      <div class="step"><span class="n">STEP 2</span><h3>Qualification form bharo</h3><p>Payment ke baad ek chhota form: degree, stream, experience, city, category. Yahi se report banegi.</p></div>
+      <div class="step"><span class="n">STEP 3</span><h3>Report email par</h3><p>48 ghante mein jobs list + package + chance% + interview questions — seedha inbox mein.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sechead"><span class="secno">04</span><h2>Sawaal-jawaab</h2></div>
+    <details><summary>Report mein exactly kya milega?</summary><p>Aapki qualification ke eligible jobs ki list (plan ke hisaab se govt ya private ya dono), har job ka package/salary data, honest selection chance percentage, us department/company ke asli interview questions, aur ek short preparation strategy. Har source report mein likha hota hai.</p></details>
+    <details><summary>Interview questions kahan se aate hain?</summary><p>Public interview experiences se — AmbitionBox, Glassdoor aur candidate forums, jahan asli candidates ne bataya hai ki unse kya poocha gaya. Har question ke saath source ka naam hota hai. Koi invented question nahi.</p></details>
+    <details><summary>Selection chance % kaise calculate hota hai?</summary><p>Vacancies vs applicants (pichhle saal ka data), aapki eligibility match, category aur qualification competition ke hisaab se. Yeh honest estimate hai — guarantee nahi. Koi bhi ye guarantee nahi de sakta, aur hum nahi dete.</p></details>
+    <details><summary>Report kitne time mein milegi?</summary><p>48 ghante maximum — aam taur par usse bhi kam, email par. 48 ghante mein na aaye toh full refund, sawaal nahi.</p></details>
+    <details><summary>Agar report pasand na aaye?</summary><p>Payment ke 7 din ke andar bolo — full refund. Aapka risk zero hai.</p></details>
+    <details><summary>Kya aap job lagwate ho?</summary><p>Nahi. Hum raasta dikhate hain — eligibility, tayyari aur interview ke liye. Interview aapka, selection aapka. Humara kaam hai ki aap waqt barbaad na karo galat job pe.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>BUILDLAB / JOB SELECT — FORM JS-01</div>
+    <div><a href="../landing/index.html">Services</a> &nbsp;·&nbsp; buildlab@joinbuildlab.in</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var form = document.getElementById('planForm');
+  var btn = document.getElementById('payBtn');
+  var sum = document.getElementById('sumLine');
+  if(!form) return;
+  function sync(){
+    var picked = form.querySelector('input[name="plan"]:checked');
+    if(!picked) return;
+    var name = picked.value;
+    var price = Number(picked.getAttribute('data-price')).toLocaleString('en-IN');
+    btn.textContent = '₹' + price + ' bharo — ' + name + ' →';
+    sum.innerHTML = 'Selected: <b>' + name.toUpperCase() + ' — ₹' + price + '</b> · Report 48 ghante mein email par · Deri hone pe full refund';
+  }
+  form.addEventListener('change', sync);
+  form.addEventListener('submit', function(){ setTimeout(sync, 100); });
+  sync();
+})();
+</script>
+
 </body>
 </html>
