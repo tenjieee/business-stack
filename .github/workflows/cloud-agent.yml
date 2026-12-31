@@ -59,7 +59,17 @@ jobs:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           OWNER_EMAIL: ${{ secrets.OWNER_EMAIL }}
         run: |
-          # Expose to the agent as environment (never echoed)
+          # Write a runtime .env (gitignored) so the agent finds credentials
+          # where it expects them, AND export to later steps.
+          {
+            echo "BREVO_API_KEY=$BREVO_API_KEY"
+            echo "APIFY_TOKEN=$APIFY_TOKEN"
+            echo "RAZORPAY_KEY_ID=$RAZORPAY_KEY_ID"
+            echo "RAZORPAY_KEY_SECRET=$RAZORPAY_KEY_SECRET"
+            echo "GMAIL_USER=$GMAIL_USER"
+            echo "GMAIL_APP_PASSWORD=$GMAIL_APP_PASSWORD"
+            echo "OWNER_EMAIL=$OWNER_EMAIL"
+          } > .env
           {
             echo "BREVO_API_KEY=$BREVO_API_KEY"
             echo "APIFY_TOKEN=$APIFY_TOKEN"
@@ -69,6 +79,7 @@ jobs:
             echo "GMAIL_APP_PASSWORD=$GMAIL_APP_PASSWORD"
             echo "OWNER_EMAIL=$OWNER_EMAIL"
           } >> "$GITHUB_ENV"
+          echo "Runtime .env written ($(grep -c '=' .env) keys)."
 
       - name: Run business agent (BRAIN.md)
         run: |

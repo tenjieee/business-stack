@@ -24,6 +24,25 @@ missing trust signals) and fix it.
 
 ---
 
+## CREDENTIALS (how to reach your tools)
+
+At runtime you get a **generated `.env` file in the repo root** and the same
+values as **environment variables**. Read them from `.env` (preferred) or `env`.
+They are gitignored — **never commit them, never print their values.**
+
+| Key | Use |
+|-----|-----|
+| `BREVO_API_KEY` | Send email + check sender/domain status (`api.brevo.com`) |
+| `APIFY_TOKEN` | Source new Shopify leads (`apify_api_...`) |
+| `RAZORPAY_KEY_ID` / `RAZORPAY_KEY_SECRET` | Check payments (`api.razorpay.com`) |
+| `OWNER_EMAIL` | Where to send the daily summary |
+| `GMAIL_USER` / `GMAIL_APP_PASSWORD` | Read replies via IMAP (may be empty until configured) |
+
+If a key is **empty**, that integration is not yet configured — skip that
+checklist item, log it as blocked, and continue. Do not stall the whole session.
+
+---
+
 ## DAILY CHECKLIST (run in this order, every session)
 
 ### 1. Check for replies (HIGHEST PRIORITY)
