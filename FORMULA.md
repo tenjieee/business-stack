@@ -8,6 +8,7 @@ produces closes, then LOCK it and stop experimenting.
 | week | segment | sends | replies | closes | revenue ₹ | best lever / note |
 |------|---------|-------|---------|--------|-----------|-------------------|
 | 2026-W53 | IN D2C skincare+grooming (14 leads) | 10 | 0 (auto-acks only) | 0 | 0 | batch 1 sent 31 Dec; domain sender just fixed — deliverability untested before this |
+| 2026-W1 (from Jan 1) | IN D2C, all verticals | **20/day target** | — | — | — | volume raised 10→20 on 31 Dec per owner; adaptive budget active |
 
 ## Current hypothesis (one at a time)
 

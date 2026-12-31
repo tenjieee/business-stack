@@ -135,7 +135,9 @@ what grows the business beyond today's batch.
   real but painless decision for a ₹1Cr-₹10Cr brand, and the 0-10 employee band
   replies at 0.72% vs 0.22% for enterprise.
 - Append to `leads/pool.json` with `addedAt`, `status: "new"`. Deduplicate on
-  domain. Never exceed **10 sends/day** — new-domain safe ceiling is 15-25.
+  domain. **Daily target: 20 sends/day** (raised from 10 on 2026-12-31 —
+  free plan allows 300, new-domain safe ceiling is 15-25, so 20 is the
+  aggressive-but-safe number). Never exceed 25.
 - Keep the pool at 100+ usable leads. If it drops below 30, sourcing is the
   first thing you do.
 
@@ -177,6 +179,8 @@ stalled day.
 | Situation | Do this |
 |-----------|---------|
 | Lead pool < 30 usable | Source from Apify `IN` immediately, this session |
+| Sends today < 20 and clock allows | Keep sending — volume is the current lever, quota allows 300/day |
+| Sends today ≥ 20 | Stop at 25 max; log the rest as tomorrow's first batch |
 | A segment gives 0 replies after 3 sends | Change the **segment** (different size/vertical), keep the copy |
 | Replies but no closes after 6 sends | Problem is proof or price — add a case study, do not add emails |
 | Reply says "yes" / interested | Send `payment_link` in the **same session**, with scope + 48h + refund line |
@@ -221,9 +225,13 @@ scarce resource; spend it where it produces money.
 ```
 REPORT    120s   (10%)  — non-negotiable floor
 REPLY     400s   (33%)  — revenue lives here
-OUTREACH  480s   (40%)  — pipeline
+OUTREACH  480s   (40%)  — pipeline (20 sends/day target since 2026-12-31)
 RESEARCH  200s   (17%)  — only if the above are healthy
 ```
+
+**Volume note:** at 20 sends/day the OUTREACH bucket does double the API
+work of the old 10/day. If sends are being cut short by the clock, take the
+difference from `RESEARCH` first (never from `REPORT` or a pending `REPLY`).
 
 ### Recalculation rule (run at session start, takes seconds)
 Read `REPORT-LOG.md` last 7 days, then shift budget toward what worked:
@@ -293,7 +301,9 @@ this session. Log the split in one line in `DECISIONS.md`
   reply. Follow-up #2 only. Never more than 2 follow-ups per prospect.
 
 ### 4. Send new outreach (if quota allows)
-- Send up to 10 new cold emails per day (batch discipline — never more).
+- Send **20 new cold emails per day** (target; hard ceiling 25 — batch
+  discipline, never more. Free Brevo plan covers 300/day so volume is
+  sender-reputation-limited, not quota-limited).
 
 ### 5. Write the daily report
 - Append to `REPORT-LOG.md`: date, emails sent, replies, interested leads,
