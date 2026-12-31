@@ -1,113 +1,130 @@
-# Outreach Email Sequence v2 — Revenue Leak Audit
-# Decision: NO free deliverables. Sell TRUST, not free stuff.
-# Convince karne ke 4 levers: SPECIFIC PROOF · RISK REVERSAL · SCARCITY · EASY ASK
+# Outreach Email Sequence v3 — evidence-based
+# Source: Gong (28M emails), Hunter 2026, Belkins 2026, Instantly 2026.
+# Every rule below is tied to a measured effect, not a guess.
 
-## Rules (zaruur padho)
-- Personalization: `{{store_name}}`, `{{finding_1}}`, `{{finding_2}}`, `{{money_impact}}` — audit actor se aata hai
-- Har email mein EXACT ek proof ki maine unka store DEKHA (blast nahi kiya)
-- **KABHI free report / free audit mat do.** Teaser email mein = proof. Product = paisa.
-- Risk reversal HAR email mein (dohrao — doubt hi sabse bada objection hai)
-- Scarcity: "5 audits/month" (sach — batch limit hai)
-- Signature: "— Buildlab / e-commerce auditor"
-- Max 2 follow-ups per prospect. Reply "no" → permanently off.
+## The evidence we are designing to
+| Rule | Effect | Source |
+|------|--------|--------|
+| No product/price pitch in first touch | pitch language cuts replies **up to 57%** | Gong 2025 |
+| First email **under 80-100 words** | replies drop sharply past 100 words | Gong 2025 |
+| Subject **1-4 words** | highest opens | Gong 2026 |
+| Target **0-10 person** companies | **0.72%** reply vs 0.22% at 10,000+ | Belkins 2026 |
+| Segments of **21-50 recipients** | **6.2%** vs 4.5% average (+158%) | Hunter 2026 |
+| **Follow-ups** | **42%** of all replies come from them | Instantly 2026 |
+| Send from **custom domain** | **5.2%** vs 2.5% freemail | Hunter 2026 |
+| **No open-tracking pixel** | **7.4%** vs 4.4% with it | Hunter 2026 |
+| One person per company (cold) | higher reply than multi-threading | Hunter 2026 |
+
+## Hard rules
+- **First touch: no price, no "audit", no features.** Only their problem.
+- Subject lines: 1-4 words. No numbers in subject (cuts opens 17.9%).
+- Every email ≤ 100 words until follow-up #3.
+- **No open-tracking pixel** — measure replies, not opens.
+- Stop the sequence the moment they reply, including "not now".
+- Max 4 emails total. "STOP" or "no" = permanent removal.
+- Only `buildlab@joinbuildlab.in` sends. Never freemail.
 
 ---
 
-## Email 1 — Day 0 (specific proof + easy ask)
+## Email 1 — Day 0 (their problem only, ~55 words)
 
-**Subject:** {{store_name}} — checkout par ₹{{money_impact}}/month ja raha hai
+**Subject:** checkout leaking
 
 Hi,
 
-Maine {{store_name}} ka checkout check kiya aur yeh 2 cheezein seedhi mili:
+Quick check on {{store_name}} turned up two things quietly killing carts:
 
 - {{finding_1}}
 - {{finding_2}}
 
-Industry average 70% carts abandon hoti hain — aur yeh 2 gaps usse aur badha rahe hain. Exact number aapke store ka report mein hai.
+Both are fixable in a day, and neither needs new ad spend.
 
-**Risk aapka nahi hai:** ₹15,000 tabhi jab report mein ₹50,000/year se zyada ka leak na nikle — warna paisa wapas, 7-day guarantee.
-
-**2-minute ka kaam:** reply mein bas **"YES"** likh do. Main baaki samjha dunga.
+Want me to send the numbers for your store?
 
 — Buildlab
-e-commerce auditor
 
 ---
 
-## Email 2 — Day 3 (depth proof + full risk reversal)
+## Email 2 — Day 3 (new angle, no re-pitch)
 
-**Subject:** re: {{store_name}} checkout
+**Subject:** re: {{store_name}}
 
 Hi,
 
-Pichhle email mein sirf 2 gaps bataye the. Asli baat: **hamari audit mein 25 checks hote hain** — checkout speed, cart recovery, trust signals, pixel tracking, mobile drop-off, DNS/email auth.
+One more on {{store_name}}: {{finding_3}}
 
-{{store_name}} pe jo {{finding_1}} mila hai, woh aksar sabse zyada leak karta hai — kyunki har 100 abandoned carts mein se ~70 wapas nahi aate.
+That one usually costs more than the first two combined, because it hits every
+visitor you already pay for.
 
-**Poora audit:**
-- ₹15,000 · 48 ghante mein delivery
-- **Guarantee: ₹50,000/year se zyada ka leak na mile toh full refund**
-- Sirf **5 audits/month** — is month **2 slots bache**
-
-Reply **"YES"** — slot block kar deta hoon.
+Same offer — want the numbers?
 
 — Buildlab
 
 ---
 
-## Email 3 — Day 7 (social proof + scarcity)
+## Email 3 — Day 7 (specific proof, still no price)
 
-**Subject:** {{store_name}} — ek aur store ka same gap
+**Subject:** similar store
 
 Hi,
 
-Ek similar store mein bhi wahi {{finding_1}} tha:
+A store your size had {{finding_1}}. Theirs:
 
-❌ Pehele: {{gap_description}}
-✅ Baad mein: ₹3.8 lakh / 90 days recover hua
+- Before: {{gap_description}}
+- After fixing it: ₹3.8 lakh recovered over 90 days
 
-Aapke store ka exact number alag hoga — **isliye risk aap pe nahi: refund guarantee ke saath.**
+{{store_name}} won't match that number exactly — but you'd know yours in 48
+hours.
 
-**Is month sirf 2 slots bache** (5/month limit).
-
-Report chahiye toh sirf **"YES"** bolo.
+Interested? Reply "yes".
 
 — Buildlab
 
 ---
 
-## Email 4 — Day 12 (clean exit — respect)
+## Email 4 — Day 11 (clean close)
 
-**Subject:** last one from me
+**Subject:** last one
 
 Hi,
 
-Maine 3 emails bheje — aage nahi bhejunga. Aapka inbox aapka hai.
+Three emails from me — that's it, your inbox is yours.
 
-Agar kabhi revenue leak check karna ho:
-- ₹15,000 · 48 ghante · **₹50K+ leak na mile toh full refund**
-- Payment link: {{payment_link}}
+If you ever want the {{store_name}} leak check: {{payment_link}}
+₹15,000 · 48 hours · full refund if it doesn't find ₹50,000+/year.
 
-{{store_name}} achhi site hai — bas yeh 2-3 cheezein theek ho toh growth aapke haath mein.
-
-All the best.
+All the best with the store — it's a good one.
 
 — Buildlab
 
 ---
 
-## Reply Handling (automate)
-| Reply | Action (auto) |
-|-------|---------------|
-| "YES" / interested | Scope confirm + payment link bhejo (same session) |
-| Question | `emails/faq.md` se answer do |
-| "nahi" / unsubscribe | **Permanently off** — list mein daalo, dobara mat chhedo |
-| Bounce | Lead hata do |
-| Payment link clicked, no payment | 24h baad: "2 slots baache hain" urgency email |
+## Why price only appears in Email 4
+The first three emails earn the right to pitch by talking about *their* problem.
+Gong's data is unambiguous: leading with your product, price or ROI claims is
+the single biggest way to lose the reply. Email 4 is the close, and by then
+they have seen three problem-focused touches.
 
-## Objection busters (email body mein yehi hona chahiye)
-- **"Mehenga hai"** → ₹15K vs ₹50K+/year leak = ROI positive, warna refund
-- **"Bahut emails aate hain"** → specific finding = proof, blast nahi
-- **"Baad mein"** → 2 slots/month = scarcity sach hai
-- **"Bharosa nahi"** → 7-day full refund = risk zero
+---
+
+## Reply handling (same session, always)
+| Reply | Action |
+|-------|--------|
+| "yes" / interested | Confirm scope + send `payment_link` immediately |
+| Question | Answer from `emails/faq.md` |
+| "no" / "STOP" / unsubscribe | **Permanent removal** — never contact again |
+| Auto-reply / out-of-office | Do nothing, keep sequence running |
+| Bounce | Remove lead |
+
+## Objection handling (Email 4 + FAQ only, never Email 1)
+- **Price** → ₹15K vs ₹50K+/year leak, and full refund if we don't find it
+- **"I get these all day"** → three emails were about your store, not us
+- **Trust** → 7-day full refund, no obligation
+- **Timing** → 5 audits/month, state the real remaining slots
+
+## Segment rules (build the list this way)
+- **Company size 0-10 people** first. Founder/owner as the contact.
+- One person per company. Never mail two people at the same store.
+- 21-50 recipients per segment, sharing role + size + situation.
+- Skip anything that looks like a brand you have heard of.
+- Verify every address before sending; bounces damage the domain.

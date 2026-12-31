@@ -1,11 +1,17 @@
-# Daily: n8n codespace auto-start (free — no card needed)
-# Requirements: repo secret CODESPACES_PAT = GitHub PAT with 'codespace' scope
-name: Wake n8n Engine
+# n8n codespace wake — MANUAL ONLY (schedule disabled 2026-12-31).
+#
+# Why disabled: the Buildlab Cloud Agent (cloud-agent.yml) now owns outreach
+# end to end — it sources leads from Apify and sends via the Brevo API
+# directly. Waking n8n daily only burned ~35 min of codespace quota AND caused
+# a double-send (n8n's old copy + Gmail sender was hurting deliverability).
+#
+# n8n stays available for manual runs via workflow_dispatch below. Its
+# internal cron (00:10 UTC) only fires while n8n is running, so with no daily
+# wake it cannot send on its own.
+name: Wake n8n Engine (manual only)
 
 on:
-  schedule:
-    - cron: '0 0 * * *'   # 5:30 AM IST = 00:00 UTC
-  workflow_dispatch:       # manual trigger bhi chalega
+  workflow_dispatch:
 
 jobs:
   wake:
@@ -21,8 +27,7 @@ jobs:
             --jq '.state' 2>/dev/null || echo "already-running")
           echo "Codespace state: ${STATUS}"
 
-      # Hard quota cap: 35 min baad auto-stop (idle timeout 30 min hai,
-      # batch00:10-00:28 UTC chalta hai — isse zyada nahi chalega)
+      # Quota cap: stop after 35 minutes so a manual wake can never run away.
       - name: Auto-stop after batch (quota protection)
         env:
           GH_TOKEN: ${{ secrets.CODESPACES_PAT }}
@@ -31,4 +36,4 @@ jobs:
           sleep 2100   # 35 minutes
           gh api -X POST "/user/codespaces/${CODESPACE_NAME}/stop" \
             --jq '.state' 2>/dev/null || echo "already stopped"
-          echo "Codespace stopped — daily quota used: ~1.2 hrs"
+          echo "Codespace stopped — quota used: ~1.2 hrs"

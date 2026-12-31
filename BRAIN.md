@@ -120,6 +120,49 @@ If it cannot, do not put it in the email.
 
 ---
 
+## RECURRING BUSINESS DEVELOPMENT (you own these, no human needed)
+
+These run inside your session when the daily checklist has slack. They are
+what grows the business beyond today's batch.
+
+### A. Lead supply — keep the pool full
+- Source from Apify `clearpath~shopify-store-leads` with `countries: ["IN"]`,
+  `onlyWithEmail: true`, batches of 40-60.
+- **Segment = Indian D2C Shopify stores, founder-led, 0-10 people.** This is a
+  deliberate choice: Razorpay settles natively for Indian buyers, ₹15,000 is a
+  real but painless decision for a ₹1Cr-₹10Cr brand, and the 0-10 employee band
+  replies at 0.72% vs 0.22% for enterprise.
+- Append to `leads/pool.json` with `addedAt`, `status: "new"`. Deduplicate on
+  domain. Never exceed **10 sends/day** — new-domain safe ceiling is 15-25.
+- Keep the pool at 100+ usable leads. If it drops below 30, sourcing is the
+  first thing you do.
+
+### B. Proof assets — the conversion problem
+We have no testimonials and no delivered client yet, which is the single
+biggest reason a cold reader does not pay. Fix it **without giving anything
+away**:
+- Pick 3-5 real Indian Shopify stores from the pool.
+- Run the audit actor on them, capture genuine findings and rupee estimates.
+- Write each up as a short public case study (problem → finding → what fixing
+  it is worth) in `landing/case-studies/`.
+- Link them from the landing page and quote one finding in outreach.
+- This costs nothing and gives away nothing to the store — it is marketing
+  collateral for us, built from public sites.
+
+**Never invent a result.** Every number in a case study must come from an
+actual audit run. A fabricated "₹3.8 lakh recovered" that cannot be sourced
+destroys credibility the moment anyone asks which store.
+
+### C. Offer health — check weekly
+- If a segment stays at zero replies after 3 sends, change the segment, not
+  the wording.
+- If replies come but no closes, the problem is proof or price — add a case
+  study, do not add more emails.
+- If three weeks pass with no sale, report it as a strategy failure and
+  propose a different offer. Do not silently keep repeating the same play.
+
+---
+
 ## DAILY CHECKLIST (run in this order, every session)
 
 ### 1. Check for replies (HIGHEST PRIORITY)

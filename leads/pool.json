@@ -1,0 +1,128 @@
+[
+ {
+  "domain": "discoverpilgrim.com",
+  "email": "hello@discoverpilgrim.com",
+  "name": "Pilgrim India",
+  "products": 215,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "apify-clearpath-IN"
+ },
+ {
+  "domain": "kisah.in",
+  "email": "ankita.ghosh@kisah.in",
+  "name": "Kisah",
+  "products": 3105,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "apify-clearpath-IN"
+ },
+ {
+  "domain": "dotandkey.com",
+  "email": "care@dotandkey.com",
+  "name": "Dot & Key",
+  "products": 148,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "apify-clearpath-IN"
+ },
+ {
+  "domain": "reneecosmetics.in",
+  "email": "hi@reneecosmetics.in",
+  "name": "Renee Cosmetics",
+  "products": 288,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "apify-clearpath-IN"
+ },
+ {
+  "domain": "neemans.com",
+  "email": "info@neemans.com",
+  "name": "Neeman's",
+  "products": 740,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "apify-clearpath-IN"
+ },
+ {
+  "domain": "bonkerscorner.com",
+  "email": "info@bonkerscorner.com",
+  "name": "BonkersCorner",
+  "products": 3638,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "apify-clearpath-IN"
+ },
+ {
+  "domain": "oziva.in",
+  "email": "community@oziva.in",
+  "name": "OZiva",
+  "products": 344,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "apify-clearpath-IN"
+ },
+ {
+  "domain": "plumgoodness.com",
+  "email": "hello@plumgoodness.com",
+  "name": "Plum Goodness",
+  "products": 225,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "apify-clearpath-IN"
+ },
+ {
+  "domain": "xyxxcrew.com",
+  "email": "support@xyxxcrew.com",
+  "name": "XYXX Apparels",
+  "products": 784,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "apify-clearpath-IN"
+ },
+ {
+  "domain": "beardo.in",
+  "email": "collabs@beardo.in",
+  "name": "Beardo India",
+  "products": 757,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "apify-clearpath-IN"
+ },
+ {
+  "domain": "thedermaco.com",
+  "email": "care@thedermaco.com",
+  "name": "The Derma Co",
+  "products": 260,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "apify-clearpath-IN"
+ },
+ {
+  "domain": "zouk.co.in",
+  "email": "corporatesales@zouk.co.in",
+  "name": "Zouk",
+  "products": 2887,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "apify-clearpath-IN"
+ },
+ {
+  "domain": "bellavitaorganic.com",
+  "email": "shop@bellavitaorganic.com",
+  "name": "Bella Vita Organic (IDAM Natural Wellness Pvt. Ltd.)",
+  "products": 1218,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "apify-clearpath-IN"
+ },
+ {
+  "domain": "bombayshavingcompany.com",
+  "email": "care@bombayshavingcompany.com",
+  "name": "Bombay Shaving Company",
+  "products": 242,
+  "status": "new",
+  "addedAt": "2026-12-31",
+  "source": "apify-clearpath-IN"
+ }
+]
