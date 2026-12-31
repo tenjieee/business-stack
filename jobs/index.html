@@ -200,7 +200,7 @@
 <section id="plans">
   <div class="wrap">
     <div class="sechead"><span class="secno">02</span><h2>Plan bharein</h2></div>
-    <form class="omr" id="planForm" action="https://rzp.io/rzp/ojySydh" method="get" target="_blank">
+    <form class="omr" id="planForm" onsubmit="return false">
       <div class="omrhead"><span>OMR — one bubble only</span><span>Tick your plan</span></div>
 
       <label class="opt">
@@ -235,7 +235,7 @@
       </label>
 
       <div class="ctazone">
-        <button type="submit" class="cta" id="payBtn">₹999 bharo — Govt jobs →</button>
+        <button type="button" class="cta" id="payBtn">₹999 bharo — Govt jobs →</button>
         <div class="ctanote">Secure payment via Razorpay<br>Card, UPI, netbanking</div>
         <div class="ctasum" id="sumLine">Selected: <b>GOVT JOBS — ₹999</b> · Report 48 ghante mein email par · Deri hone pe full refund</div>
       </div>
@@ -288,7 +288,12 @@
     sum.innerHTML = 'Selected: <b>' + name.toUpperCase() + ' — ₹' + price + '</b> · Report 48 ghante mein email par · Deri hone pe full refund';
   }
   form.addEventListener('change', sync);
-  form.addEventListener('submit', function(){ setTimeout(sync, 100); });
+  btn.addEventListener('click', function(){
+    var url = 'https://rzp.io/rzp/ojySydh';
+    var w = null;
+    try { w = window.open(url, '_blank'); } catch(e) {}
+    if (!w) { window.location.href = url; }
+  });
   sync();
 })();
 </script>
