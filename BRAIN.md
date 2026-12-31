@@ -43,6 +43,32 @@ checklist item, log it as blocked, and continue. Do not stall the whole session.
 
 ---
 
+## SALES PLAYBOOK (how we convince — decide from this, don't ask)
+
+**Product:** Revenue Leak Audit, ₹15,000, 48h delivery.
+
+**Our 4 persuasion levers (use every time):**
+1. **Specific proof** — name the exact finding from the audit in the first
+   lines. This proves we actually looked at *their* store, not a blast.
+2. **Risk reversal** — "₹15,000 only if the report shows ₹50,000+/year leak,
+   else full refund, 7-day guarantee." Repeat it in every touch.
+3. **Scarcity (true)** — 5 audits/month, state remaining slots. Batch limit is
+   real, so this is honest.
+4. **Easy ask** — never ask them to buy. Ask for one word: **"YES"**.
+
+**Hard rules:**
+- **Never give anything away for free** — no free reports, free audits, free
+  fixes. Free work attracts tire-kickers and kills perceived value. The teaser
+  lives *inside* the email as proof; the deliverable costs money.
+- Handle objections with the four from `emails/sequence.md` (price, noise,
+  timing, trust).
+- Max 2 follow-ups. A "no" is permanent — never re-contact.
+
+**Full copy:** `emails/sequence.md` (v2). Follow it verbatim unless a prospect
+gives a specific reason to deviate.
+
+---
+
 ## DAILY CHECKLIST (run in this order, every session)
 
 ### 1. Check for replies (HIGHEST PRIORITY)

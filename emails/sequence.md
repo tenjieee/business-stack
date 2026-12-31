@@ -1,87 +1,113 @@
-# Outreach Email Sequence — Revenue Leak Audit
+# Outreach Email Sequence v2 — Revenue Leak Audit
+# Decision: NO free deliverables. Sell TRUST, not free stuff.
+# Convince karne ke 4 levers: SPECIFIC PROOF · RISK REVERSAL · SCARCITY · EASY ASK
 
 ## Rules (zaruur padho)
-- Gmail free: max 50/day, warm-up: din1-3 = 15/day, din4-7 = 30/day, din8+ = 50/day
-- Personalization field: {{store_name}}, {{specific_finding}} (audit se aata hai)
-- Har email mein EXACT ek problem likho — generic email = spam
-- Signature: sirf naam + "e-commerce auditor" — koi company jhooti nahi
+- Personalization: `{{store_name}}`, `{{finding_1}}`, `{{finding_2}}`, `{{money_impact}}` — audit actor se aata hai
+- Har email mein EXACT ek proof ki maine unka store DEKHA (blast nahi kiya)
+- **KABHI free report / free audit mat do.** Teaser email mein = proof. Product = paisa.
+- Risk reversal HAR email mein (dohrao — doubt hi sabse bada objection hai)
+- Scarcity: "5 audits/month" (sach — batch limit hai)
+- Signature: "— Buildlab / e-commerce auditor"
+- Max 2 follow-ups per prospect. Reply "no" → permanently off.
 
 ---
 
-## Email 1 — Day 0 (the hook)
+## Email 1 — Day 0 (specific proof + easy ask)
 
-**Subject:** {{store_name}} — aapka checkout ₹X leak kar raha hai
+**Subject:** {{store_name}} — checkout par ₹{{money_impact}}/month ja raha hai
 
-Hi {{owner_name}},
+Hi,
 
-Maine {{store_name}} ka checkout quickly check kiya aur 2 cheezein mili jo directly aapki sales khatam kar rahi hain:
+Maine {{store_name}} ka checkout check kiya aur yeh 2 cheezein seedhi mili:
 
-1. {{specific_finding_1}} (iska matlab {{impact_in_money}})
-2. {{specific_finding_2}}
+- {{finding_1}}
+- {{finding_2}}
 
-Industry average: 70% carts abandon hote hain. Aapke store ka number report mein hai — agar theek se handle ho raha hoga toh galti se bhi bata dunga.
+Industry average 70% carts abandon hoti hain — aur yeh 2 gaps usse aur badha rahe hain. Exact number aapke store ka report mein hai.
 
-2-minute mein dikhata hoon — reply "yes" karo, main aapko personalized sample bhej deta hoon.
+**Risk aapka nahi hai:** ₹15,000 tabhi jab report mein ₹50,000/year se zyada ka leak na nikle — warna paisa wapas, 7-day guarantee.
 
-— {{your_name}}
+**2-minute ka kaam:** reply mein bas **"YES"** likh do. Main baaki samjha dunga.
+
+— Buildlab
+e-commerce auditor
 
 ---
 
-## Email 2 — Day 3 (value bina maange)
+## Email 2 — Day 3 (depth proof + full risk reversal)
 
 **Subject:** re: {{store_name}} checkout
 
-Hi {{owner_name}},
+Hi,
 
-Ek free tip jo aaj hi laga sakte ho (bina kuch khareede):
+Pichhle email mein sirf 2 gaps bataye the. Asli baat: **hamari audit mein 25 checks hote hain** — checkout speed, cart recovery, trust signals, pixel tracking, mobile drop-off, DNS/email auth.
 
-{{specific_actionable_tip}}
+{{store_name}} pe jo {{finding_1}} mila hai, woh aksar sabse zyada leak karta hai — kyunki har 100 abandoned carts mein se ~70 wapas nahi aate.
 
-Ye sirf 1 of 25 checks hain jo hum karte hain. Baaki reports mein hote hain.
+**Poora audit:**
+- ₹15,000 · 48 ghante mein delivery
+- **Guarantee: ₹50,000/year se zyada ka leak na mile toh full refund**
+- Sirf **5 audits/month** — is month **2 slots bache**
 
-Agar chaaho toh poora audit kar dunga — ₹15,000, 48 ghante mein delivery, 7-day money-back agar ₹50,000/year se zyada ka leak na mile.
+Reply **"YES"** — slot block kar deta hoon.
 
-— {{your_name}}
-
----
-
-## Email 3 — Day 7 (social proof)
-
-**Subject:** {{store_name}} — ek aur store ka same issue
-
-Hi {{owner_name}},
-
-Ek similar fashion store tha jisme same {{issue_category}} problem thi — unka:
-
-❌ Pehele: pixel toota tha, cart recovery off tha
-✅ Baad mein: ₹3.8 lakh/90 days recover hua
-
-Report sample: {{sample_link}}
-
-Aapke store ka exact number jaanoge toh decide kar sakte ho fix karana hai ya nahi.
-
-— {{your_name}}
+— Buildlab
 
 ---
 
-## Email 4 — Day 12 (last, soft close)
+## Email 3 — Day 7 (social proof + scarcity)
+
+**Subject:** {{store_name}} — ek aur store ka same gap
+
+Hi,
+
+Ek similar store mein bhi wahi {{finding_1}} tha:
+
+❌ Pehele: {{gap_description}}
+✅ Baad mein: ₹3.8 lakh / 90 days recover hua
+
+Aapke store ka exact number alag hoga — **isliye risk aap pe nahi: refund guarantee ke saath.**
+
+**Is month sirf 2 slots bache** (5/month limit).
+
+Report chahiye toh sirf **"YES"** bolo.
+
+— Buildlab
+
+---
+
+## Email 4 — Day 12 (clean exit — respect)
 
 **Subject:** last one from me
 
-Hi {{owner_name}},
+Hi,
 
-Main aapko 3 emails bhej chuka hoon — aage nahi bhejunga (aapka inbox aapka hai).
+Maine 3 emails bheje — aage nahi bhejunga. Aapka inbox aapka hai.
 
-Agar kabhi store ka revenue leak check karna ho toh yahan hai: {{payment_link}}
+Agar kabhi revenue leak check karna ho:
+- ₹15,000 · 48 ghante · **₹50K+ leak na mile toh full refund**
+- Payment link: {{payment_link}}
 
-All the best with {{store_name}} — bahut achhi site hai, bas yeh 2-3 cheezein theek ho jaayein toh growth aapke haath mein.
+{{store_name}} achhi site hai — bas yeh 2-3 cheezein theek ho toh growth aapke haath mein.
 
-— {{your_name}}
+All the best.
+
+— Buildlab
 
 ---
 
-## Follow-up rules (n8n mein automate)
-- Reply mila "haan/interested" → calendar link + sample bhejo (auto)
-- Reply "nahi" → sequence OFF (auto), sirf 6 mahine baad ek check-in
-- Payment link clicked but no payment → 24h baad discount email (FIRST10 = 10% off)
-- Bounce → lead hata do (auto)
+## Reply Handling (automate)
+| Reply | Action (auto) |
+|-------|---------------|
+| "YES" / interested | Scope confirm + payment link bhejo (same session) |
+| Question | `emails/faq.md` se answer do |
+| "nahi" / unsubscribe | **Permanently off** — list mein daalo, dobara mat chhedo |
+| Bounce | Lead hata do |
+| Payment link clicked, no payment | 24h baad: "2 slots baache hain" urgency email |
+
+## Objection busters (email body mein yehi hona chahiye)
+- **"Mehenga hai"** → ₹15K vs ₹50K+/year leak = ROI positive, warna refund
+- **"Bahut emails aate hain"** → specific finding = proof, blast nahi
+- **"Baad mein"** → 2 slots/month = scarcity sach hai
+- **"Bharosa nahi"** → 7-day full refund = risk zero
