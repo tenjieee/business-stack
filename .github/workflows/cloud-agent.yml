@@ -90,6 +90,24 @@ jobs:
              unfinished to PENDING-QUEUE.md, and finish with a 5-line summary. \
              Conserve resources: no exploration beyond what the checklist needs."
 
+      # Persist agent state (reports, outreach-state, pending queue) so the
+      # next session has continuity. Without this, follow-up state resets daily.
+      - name: Persist agent state
+        if: always()
+        env:
+          AGENT_PAT: ${{ secrets.AGENT_PAT }}
+        run: |
+          git config user.name "Buildlab Agent"
+          git config user.email "buildlab@joinbuildlab.in"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No agent state changes to persist."
+          else
+            git commit -m "Agent state $(date -u +%F) — daily session"
+            git push "https://x-access-token:${AGENT_PAT}@github.com/${GITHUB_REPOSITORY}.git" HEAD
+            echo "Agent state persisted."
+          fi
+
       - name: Upload session log
         if: always()
         uses: actions/upload-artifact@v4
@@ -98,5 +116,6 @@ jobs:
           path: |
             REPORT-LOG.md
             PENDING-QUEUE.md
+            outreach-state.json
           if-no-files-found: ignore
           retention-days: 14
