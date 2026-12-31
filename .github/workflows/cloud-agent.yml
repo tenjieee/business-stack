@@ -1,0 +1,86 @@
+# Daily autonomous business agent — runs Buildlab without the owner's laptop.
+# Installs OpenCode, imports saved auth, and executes BRAIN.md headlessly.
+# Requirements: repo secrets OPENCODE_AUTH (from `opencode auth export`),
+# plus business credentials (BREVO_API_KEY, APIFY_TOKEN, ...).
+name: Buildlab Cloud Agent
+
+on:
+  schedule:
+    - cron: '30 1 * * *'   # 01:30 UTC daily (after n8n outreach at 00:10 UTC)
+  workflow_dispatch:        # manual trigger for testing
+
+# Never run two agent sessions at once
+concurrency:
+  group: buildlab-agent
+  cancel-in-progress: false
+
+jobs:
+  agent:
+    runs-on: ubuntu-latest
+    # Hard cap: agent session can never exceed 20 minutes (quota protection)
+    timeout-minutes: 20
+    steps:
+      - name: Checkout business stack
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install OpenCode
+        run: npm install -g @opencode/cli
+
+      - name: Import OpenCode auth
+        env:
+          OPENCODE_AUTH: ${{ secrets.OPENCODE_AUTH }}
+        run: |
+          if [ -z "$OPENCODE_AUTH" ]; then
+            echo "OPENCODE_AUTH secret missing — cannot authenticate agent."
+            exit 1
+          fi
+          printf '%s' "$OPENCODE_AUTH" > "$RUNNER_TEMP/auth.json"
+          opencode auth import "$RUNNER_TEMP/auth.json"
+          rm -f "$RUNNER_TEMP/auth.json"
+          echo "Auth imported."
+
+      - name: Load business credentials
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          RAZORPAY_KEY_ID: ${{ secrets.RAZORPAY_KEY_ID }}
+          RAZORPAY_KEY_SECRET: ${{ secrets.RAZORPAY_KEY_SECRET }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          OWNER_EMAIL: ${{ secrets.OWNER_EMAIL }}
+        run: |
+          # Expose to the agent as environment (never echoed)
+          {
+            echo "BREVO_API_KEY=$BREVO_API_KEY"
+            echo "APIFY_TOKEN=$APIFY_TOKEN"
+            echo "RAZORPAY_KEY_ID=$RAZORPAY_KEY_ID"
+            echo "RAZORPAY_KEY_SECRET=$RAZORPAY_KEY_SECRET"
+            echo "GMAIL_USER=$GMAIL_USER"
+            echo "GMAIL_APP_PASSWORD=$GMAIL_APP_PASSWORD"
+            echo "OWNER_EMAIL=$OWNER_EMAIL"
+          } >> "$GITHUB_ENV"
+
+      - name: Run business agent (BRAIN.md)
+        run: |
+          opencode run --auto --archived \
+            --file BRAIN.md \
+            "Execute the daily checklist in BRAIN.md now. Work through it in \
+             order, log every action to REPORT-LOG.md, append anything \
+             unfinished to PENDING-QUEUE.md, and finish with a 5-line summary. \
+             Conserve resources: no exploration beyond what the checklist needs."
+
+      - name: Upload session log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent-reports
+          path: |
+            REPORT-LOG.md
+            PENDING-QUEUE.md
+          if-no-files-found: ignore
+          retention-days: 14
