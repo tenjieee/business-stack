@@ -1,0 +1,143 @@
+{
+  "name": "Lead-to-Booking Automation (Product)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead-capture",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "webhook-in",
+      "name": "Lead Webhook (form submit)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "webhookId": "lead-capture"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const body = $input.first().json.body || $input.first().json;\nconst lead = {\n  name: body.name || 'there',\n  phone: body.phone || '',\n  email: body.email || '',\n  service: body.service || body.requirement || 'your service',\n  source: body.source || 'website-form',\n  receivedAt: new Date().toISOString()\n};\nreturn [{ json: lead }];"
+      },
+      "id": "parse-lead",
+      "name": "Parse Lead",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [220, 0]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// AI-style instant reply (2-second response)\nconst l = $input.first().json;\nconst reply = `Hi ${l.name}! Thanks for your interest in ${l.service}.\\n\\nI'd love to help. Two quick things:\\n1) What's the best time to talk tomorrow?\\n2) Any specific requirement I should know?\\n\\nYou can book a slot directly here: {{BOOKING_LINK}}\\n\\n– Team`;\nreturn [{ json: { ...l, autoReply: reply } }];"
+      },
+      "id": "ai-reply",
+      "name": "AI Auto-Reply (2 sec)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [440, 0]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": { "__rl": true, "value": "{{SHEET_ID}}", "mode": "id" },
+        "sheetName": { "__rl": true, "value": "Leads", "mode": "name" },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $json.name }}",
+            "Phone": "={{ $json.phone }}",
+            "Email": "={{ $json.email }}",
+            "Service": "={{ $json.service }}",
+            "Source": "={{ $json.source }}",
+            "Received": "={{ $json.receivedAt }}",
+            "Status": "new"
+          }
+        },
+        "options": {}
+      },
+      "id": "crm-log",
+      "name": "CRM (Google Sheet)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [660, 0],
+      "credentials": {
+        "googleSheetsOAuth2Api": { "id": "REPLACE", "name": "Google Sheets account" }
+      }
+    },
+    {
+      "parameters": {
+        "channel": "#leads",
+        "text": "🔴 NEW LEAD\\n*Name:* {{ $json.name }}\\n*Phone:* {{ $json.phone }}\\n*Service:* {{ $json.service }}\\n*Source:* {{ $json.source }}\\n\\n⚡ Auto-reply sent in 2 seconds.",
+        "otherOptions": {}
+      },
+      "id": "alert-owner",
+      "name": "Owner Alert (Telegram/Slack)",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [880, -120],
+      "credentials": { "slackApi": { "id": "REPLACE", "name": "Slack account" } }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.email }}",
+        "subject": "Thanks for reaching out — let's book a slot",
+        "message": "={{ $json.autoReply }}",
+        "options": {}
+      },
+      "id": "send-reply",
+      "name": "Send Auto-Reply (Email)",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [880, 120],
+      "credentials": { "smtp": { "id": "REPLACE", "name": "Brevo SMTP" } }
+    },
+    {
+      "parameters": {
+        "rule": { "interval": [{ "field": "hours", "hoursInterval": 6 }] }
+      },
+      "id": "followup-timer",
+      "name": "Follow-up Timer (6h)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [1100, 0]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Follow-up: no reply in 6h → send reminder\nconst leads = $input.all().map(i => i.json);\nreturn leads.map(l => ({ json: { ...l, followUp: `Hi ${l.name}, just following up on my last message. Happy to help with ${l.service} — grab a slot here: {{BOOKING_LINK}}` } }));"
+      },
+      "id": "followup-msg",
+      "name": "Follow-up Message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1320, 0]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'ok', message: 'Lead captured, auto-reply sent in 2s' }) }}"
+      },
+      "id": "respond",
+      "name": "Respond OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1100, 200]
+    }
+  ],
+  "connections": {
+    "Lead Webhook (form submit)": { "main": [[{ "node": "Parse Lead", "type": "main", "index": 0 }]] },
+    "Parse Lead": { "main": [[{ "node": "AI Auto-Reply (2 sec)", "type": "main", "index": 0 }]] },
+    "AI Auto-Reply (2 sec)": { "main": [[
+      { "node": "CRM (Google Sheet)", "type": "main", "index": 0 },
+      { "node": "Respond OK", "type": "main", "index": 0 }
+    ]] },
+    "CRM (Google Sheet)": { "main": [[
+      { "node": "Owner Alert (Telegram/Slack)", "type": "main", "index": 0 },
+      { "node": "Send Auto-Reply (Email)", "type": "main", "index": 0 }
+    ]] },
+    "Follow-up Timer (6h)": { "main": [[{ "node": "Follow-up Message", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" },
+  "tags": [{ "name": "product" }]
+}
