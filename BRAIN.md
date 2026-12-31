@@ -135,9 +135,11 @@ what grows the business beyond today's batch.
   real but painless decision for a ₹1Cr-₹10Cr brand, and the 0-10 employee band
   replies at 0.72% vs 0.22% for enterprise.
 - Append to `leads/pool.json` with `addedAt`, `status: "new"`. Deduplicate on
-  domain. **Daily target: 20 sends/day** (raised from 10 on 2026-12-31 —
-  free plan allows 300, new-domain safe ceiling is 15-25, so 20 is the
-  aggressive-but-safe number). Never exceed 25.
+  domain. **Daily target: 40 cold sends/day** (raised 10→20→40 on 2026-12-31
+  per owner directive). **Reply reserve: 30 Brevo credits/day are LOCKED for
+  replies only** — never spend them on cold outreach. Hard ceilings: 50 cold
+  max/day, 80 total Brevo credits/day (free plan = 300, so we stay at 27% and
+  keep a large reputation buffer).
 - Keep the pool at 100+ usable leads. If it drops below 30, sourcing is the
   first thing you do.
 
@@ -179,8 +181,10 @@ stalled day.
 | Situation | Do this |
 |-----------|---------|
 | Lead pool < 30 usable | Source from Apify `IN` immediately, this session |
-| Sends today < 20 and clock allows | Keep sending — volume is the current lever, quota allows 300/day |
-| Sends today ≥ 20 | Stop at 25 max; log the rest as tomorrow's first batch |
+| Sends today < 40 and clock allows | Keep sending — volume is the current lever |
+| Sends today ≥ 40 | Stop at 50 max; log the rest as tomorrow's first batch |
+| Brevo credits (non-reserve) low | Stop cold sends, the 30-credit reply reserve stays untouched |
+| A reply is waiting | Reply first, always — the reserve exists for exactly this |
 | A segment gives 0 replies after 3 sends | Change the **segment** (different size/vertical), keep the copy |
 | Replies but no closes after 6 sends | Problem is proof or price — add a case study, do not add emails |
 | Reply says "yes" / interested | Send `payment_link` in the **same session**, with scope + 48h + refund line |
@@ -224,12 +228,18 @@ scarce resource; spend it where it produces money.
 ### Default split (until data says otherwise)
 ```
 REPORT    120s   (10%)  — non-negotiable floor
-REPLY     400s   (33%)  — revenue lives here
-OUTREACH  480s   (40%)  — pipeline (20 sends/day target since 2026-12-31)
+REPLY     400s   (33%)  — revenue lives here; protected by 30-credit reserve
+OUTREACH  480s   (40%)  — pipeline (40 sends/day target since 2026-12-31)
 RESEARCH  200s   (17%)  — only if the above are healthy
 ```
 
-**Volume note:** at 20 sends/day the OUTREACH bucket does double the API
+**Quota reserve rule (owner directive):** 30 of Brevo's 300 daily credits
+are reserved for replies. Cold outreach runs on the other 270 (we use ≤50 of
+them). If a genuine reply arrives, it is answered from the reserve even if
+cold sending has already hit its cap. **Reply capacity is never traded for
+volume.**
+
+**Volume note:** at 40 sends/day the OUTREACH bucket does quadruple the API
 work of the old 10/day. If sends are being cut short by the clock, take the
 difference from `RESEARCH` first (never from `REPORT` or a pending `REPLY`).
 
@@ -301,9 +311,10 @@ this session. Log the split in one line in `DECISIONS.md`
   reply. Follow-up #2 only. Never more than 2 follow-ups per prospect.
 
 ### 4. Send new outreach (if quota allows)
-- Send **20 new cold emails per day** (target; hard ceiling 25 — batch
-  discipline, never more. Free Brevo plan covers 300/day so volume is
-  sender-reputation-limited, not quota-limited).
+- Send **40 new cold emails per day** (target; hard ceiling 50). **Before any
+  cold send, check the reply reserve: 30 Brevo credits/day are ring-fenced
+  for replying to prospects — cold outreach may never touch them.** Total
+  daily Brevo usage capped at 80 of 300 free credits (reputation buffer).
 
 ### 5. Write the daily report
 - Append to `REPORT-LOG.md`: date, emails sent, replies, interested leads,
