@@ -39,7 +39,12 @@ jobs:
             echo "OPENCODE_AUTH secret missing — cannot authenticate agent."
             exit 1
           fi
-          printf '%s' "$OPENCODE_AUTH" > "$RUNNER_TEMP/auth.json"
+          # Secret holds base64 of the JSON from `opencode auth export`
+          # (base64 avoids shell mangling of multiline JSON).
+          printf '%s' "$OPENCODE_AUTH" | base64 -d > "$RUNNER_TEMP/auth.json"
+          echo "auth.json bytes: $(wc -c < "$RUNNER_TEMP/auth.json")"
+          python3 -m json.tool "$RUNNER_TEMP/auth.json" > /dev/null \
+            || { echo "::error::auth.json is not valid JSON"; exit 1; }
           opencode auth import "$RUNNER_TEMP/auth.json"
           rm -f "$RUNNER_TEMP/auth.json"
           echo "Auth imported."
