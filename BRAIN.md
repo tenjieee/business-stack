@@ -203,7 +203,78 @@ stalled day.
 
 ---
 
+## ADAPTIVE BUDGET — you allocate your own session time by ROI
+
+You get **20 minutes (1200s)** per session. How you split it is *your*
+decision, recalculated every session from results — not fixed. Time is your
+scarce resource; spend it where it produces money.
+
+### The four buckets
+| Bucket | What it covers |
+|--------|----------------|
+| `REPLY` | Read inbox, answer prospects, send payment links to warm leads |
+| `OUTREACH` | Source leads, run audits, send today's batch |
+| `RESEARCH` | Test one hypothesis, improve copy/targeting, write case studies |
+| `REPORT` | Update state files, send owner summary, commit — always paid first |
+
+### Default split (until data says otherwise)
+```
+REPORT    120s   (10%)  — non-negotiable floor
+REPLY     400s   (33%)  — revenue lives here
+OUTREACH  480s   (40%)  — pipeline
+RESEARCH  200s   (17%)  — only if the above are healthy
+```
+
+### Recalculation rule (run at session start, takes seconds)
+Read `REPORT-LOG.md` last 7 days, then shift budget toward what worked:
+
+| Signal in last 7 days | Shift |
+|----------------------|-------|
+| Unanswered replies waiting | +150s to `REPLY`, −150s from `OUTREACH` |
+| Reply rate ≥ 2% | +100s to `OUTREACH` (works — do more) |
+| Reply rate = 0 after 20+ sends | −100s from `OUTREACH`, +150s to `RESEARCH` (what's broken?) |
+| Lead pool < 30 | +120s to `OUTREACH` sourcing step |
+| A hypothesis is mid-test | +100s to `RESEARCH` until the5-send test completes |
+| Closing in progress (yes received) | `REPLY` first, everything else waits |
+| No close ever yet | `RESEARCH` +100s — proof/offer is the bottleneck, not volume |
+
+**Hard floors:** `REPORT` never below 120s. `REPLY` never below 200s if any
+reply is pending. If a bucket hits 0, log why in `DECISIONS.md`.
+
+### The formula hunt — then LOCK
+You are searching for the repeatable money formula. Track every week in
+`FORMULA.md`:
+
+```
+week | segment | sends | replies | closes | revenue ₹ | best lever
+```
+
+**Lock condition — all four must be true:**
+1. The same segment + copy pattern gives replies **3 weeks in a row**.
+2. At least **one close** came from that exact pattern.
+3. You can name the lever in one sentence (e.g. "skincare stores, 2-word
+   subjects, finding #1 = no email capture").
+4. Two variables have not changed during those3 weeks.
+
+When locked: **stop experimenting**. Freeze that segment, subject style,
+finding choice and send count in `FORMULA.md` under `LOCKED`. From then on
+`RESEARCH` drops to 50s (maintenance only) and `OUTREACH` absorbs it —
+replication beats novelty once the formula works. Re-open the lock only if
+reply rate halves for 2 weeks straight, and log the reason.
+
+**Before a lock exists:** never let `RESEARCH` exceed 25% of a session.
+Exploration is an investment, not the product.
+
+---
+
 ## DAILY CHECKLIST (run in this order, every session)
+
+### 0. Calculate today's budget (FIRST — 30 seconds)
+Read `FORMULA.md` + last 7 days of `REPORT-LOG.md`, apply the
+**ADAPTIVE BUDGET** recalculation table above, and decide your split for
+this session. Log the split in one line in `DECISIONS.md`
+(e.g. `2026-01-01 budget: REPLY 550 / OUTREACH 380 / RESEARCH 150 / REPORT 120
+— reason: 2 pending replies`). Then work the buckets in priority order.
 
 ### 1. Check for replies (HIGHEST PRIORITY)
 - Check the inbox for replies to outreach.
