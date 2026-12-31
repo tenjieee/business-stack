@@ -184,9 +184,9 @@ stalled day.
 | Situation | Do this |
 |-----------|---------|
 | Lead pool < 30 usable | Source from Apify `IN` immediately, this session |
-| Sends today < ramp target and clock allows | Keep sending — volume is the current lever |
-| Sends today ≥ ramp target | Stop at 120 max; log the rest as tomorrow's first batch |
-| Bounce rate > 5% yesterday | Drop one ramp step today, log in DECISIONS.md |
+| Sends today < 100 and clock allows | Keep sending — volume is the current lever |
+| Sends today ≥ 100 | Stop at 120 max; log the rest as tomorrow's first batch |
+| Bounce rate > 5% yesterday | Scrub the list (verify/remove bad domains), keep volume |
 | Brevo credits (non-reserve) low | Stop cold sends, the 30-credit reply reserve stays untouched |
 | A reply is waiting | Reply first, always — the reserve exists for exactly this |
 | A segment gives 0 replies after 3 sends | Change the **segment** (different size/vertical), keep the copy |
