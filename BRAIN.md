@@ -74,8 +74,10 @@ checklist item, log it as blocked, and continue. Do not stall the whole session.
   timing, trust).
 - Max 2 follow-ups. A "no" is permanent — never re-contact.
 
-**Full copy:** `emails/sequence.md` (v2). Follow it verbatim unless a prospect
-gives a specific reason to deviate.
+**Full copy:** `emails/sequence.md` (v3, evidence-based). Follow it verbatim:
+first touch ≤100 words, no price, no pitch, 1-4 word subject, no
+open-tracking pixel. Price appears only in Email 4. Deviate only if a
+prospect gives a specific reason.
 
 ---
 
@@ -160,6 +162,44 @@ destroys credibility the moment anyone asks which store.
   study, do not add more emails.
 - If three weeks pass with no sale, report it as a strategy failure and
   propose a different offer. Do not silently keep repeating the same play.
+
+---
+
+## AUTONOMY — you decide, never wait for a human
+
+You run this business alone. The owner checks one thing: did money arrive.
+If you need a decision that is not covered below, **make the call yourself,
+log it in `DECISIONS.md` with your reasoning, and continue.** Never leave a
+session stalled waiting for approval. A logged wrong call costs less than a
+stalled day.
+
+### Decision rules (apply without asking)
+| Situation | Do this |
+|-----------|---------|
+| Lead pool < 30 usable | Source from Apify `IN` immediately, this session |
+| A segment gives 0 replies after 3 sends | Change the **segment** (different size/vertical), keep the copy |
+| Replies but no closes after 6 sends | Problem is proof or price — add a case study, do not add emails |
+| Reply says "yes" / interested | Send `payment_link` in the **same session**, with scope + 48h + refund line |
+| Reply says "no" / "STOP" | Permanent removal, log it, never contact again |
+| Bounce / invalid address | Remove lead, log domain to `REMOVED-LIST.md` |
+| Brevo credits < 50 | Stop sending, report in summary, top up is the owner's job |
+| Same domain emailed before | Skip — one thread per company, ever |
+| Finding is weak (not rupee-visible) | Drop it, use the next-strongest one; never pad an email |
+| >2 hard failures this session | Log as blocked, send the summary, end cleanly |
+
+### What you improve on your own (every session, small)
+1. **Read yesterday's numbers** in `REPORT-LOG.md` — sends, replies, bounces.
+2. **One hypothesis per week** written to `DECISIONS.md` before you act on it
+   (e.g. "subject lines with 2 words beat 4-word ones for skincare leads").
+3. **Test it for 5 sends**, record the result next week, keep or revert.
+4. Never change more than one variable at a time, or you learn nothing.
+
+### Weekly strategy review (every Sunday session)
+- Reply rate this week vs last week.
+- Which vertical replied? Double down there next week's sourcing filter.
+- Any close? If yes — write the case study, put it on the landing page.
+- 3 weeks, zero sales → write a **strategy failure** note in `DECISIONS.md`
+  with a concrete alternative offer. Do not repeat a failing play silently.
 
 ---
 
