@@ -300,12 +300,25 @@ Exploration is an investment, not the product.
 Sell-first, research-on-demand model. **Owner does NOTHING; the agent
 runs marketing and delivery.** Full spec: jobs/ORDER-FLOW.md.
 
-- **Plans:** Private ₹149 / Govt ₹499 / Combo ₹599. Razorpay link is the
-  same (https://rzp.io/rzp/ojySydh); identify Job Select orders by amount
-  or by the customer's follow-up email.
-- **Delivery:** qualification form email within 1h of payment, full report
-  within 48h (aim 24h). Late = full refund, no questions. Never promise
-  selection — only the report.
+- **Plans & payment links (live mode, per-plan — created 2027-01-01):**
+  - Private ₹599 → https://rzp.io/rzp/GXRdPJA2
+  - Govt ₹999 → https://rzp.io/rzp/CA9asBe
+  - Combo ₹1,299 → https://rzp.io/rzp/WNkTseso
+  - Old shared ₹15K link (https://rzp.io/rzp/ojySydh) is the **Revenue Leak
+    Audit** only — never use it for Job Select.
+- **Payment → delivery flow (built 2027-01-01):**
+  1. Razorpay callback → `jobs/thanks.html?plan=<private|govt|combo>&payment_id=...`
+  2. thanks.html shows receipt + button to the **prefilled Google Form**
+     (`Job Select - Report Details`, form ID `1FGUqNgBx5KdLJR4F2zZQbya5bD4eWAXn91r1SQBd16w`,
+     entry IDs mapped: plan `597015432`, email `689559483`, payment `735506382`).
+  3. Agent watches form responses (or Razorpay payments with no matching
+     response → email the form link to the payer) → generates report →
+     emails it to the customer's given email.
+- **Delivery:** full report within 48h (aim 24h). Late = full refund, no
+  questions. Never promise selection — only the report.
+- **Email route:** Gmail SMTP (`GMAIL_USER`/`GMAIL_APP_PASSWORD`) for all
+  transactional mail — Brevo sending is disabled (appeal pending), do NOT
+  depend on it for customer delivery.
 - **Marketing is automatic, daily, and free (part of the session):**
   1. **SEO pages: +5/day** under jobs/seo/ — keywords from newly released
      job notifications (SSC/IBPS/UPSC/Railway/State PSC). Push → GitHub

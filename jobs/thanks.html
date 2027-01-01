@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment Received — Job Select</title>
+<style>
+  :root{
+    --paper:#F5F3EE;
+    --ink:#17171A;
+    --stamp:#C1272D;
+    --omr:#1E4FD8;
+    --line:#D9D5CB;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"IBM Plex Mono","Courier New",monospace;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    background-image:repeating-linear-gradient(0deg,transparent,transparent 27px,rgba(23,23,26,.035) 28px);
+  }
+  .sheet{
+    background:#fff;
+    border:1.5px solid var(--ink);
+    max-width:560px;
+    width:100%;
+    padding:40px 36px;
+    position:relative;
+    box-shadow:6px 6px 0 rgba(23,23,26,.12);
+  }
+  .stamp{
+    position:absolute;
+    top:18px;
+    right:18px;
+    border:2.5px solid var(--stamp);
+    color:var(--stamp);
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:.18em;
+    padding:6px 12px;
+    transform:rotate(8deg);
+    text-transform:uppercase;
+    opacity:.92;
+  }
+  h1{
+    font-family:"IBM Plex Sans",Arial,sans-serif;
+    font-size:26px;
+    font-weight:700;
+    letter-spacing:-.01em;
+    margin-bottom:6px;
+    padding-right:90px;
+  }
+  .sub{
+    font-size:13px;
+    color:#55555C;
+    margin-bottom:26px;
+    line-height:1.6;
+  }
+  .row{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    border-bottom:1px dashed var(--line);
+    padding:11px 0;
+    font-size:13px;
+  }
+  .row .k{color:#6B6B72}
+  .row .v{font-weight:600;text-align:right;word-break:break-all}
+  .row .v.blue{color:var(--omr)}
+  .cta{
+    display:block;
+    margin-top:28px;
+    background:var(--omr);
+    color:#fff;
+    text-align:center;
+    text-decoration:none;
+    font-family:"IBM Plex Sans",Arial,sans-serif;
+    font-weight:700;
+    font-size:16px;
+    padding:16px;
+    border:none;
+    cursor:pointer;
+    letter-spacing:.01em;
+    transition:transform .08s ease, box-shadow .08s ease;
+    box-shadow:4px 4px 0 rgba(23,23,26,.85);
+  }
+  .cta:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 rgba(23,23,26,.85)}
+  .cta:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(23,23,26,.85)}
+  .note{
+    margin-top:18px;
+    font-size:12px;
+    color:#6B6B72;
+    line-height:1.7;
+    border-left:3px solid var(--stamp);
+    padding-left:12px;
+  }
+  .code{
+    font-size:11px;
+    color:#9A9AA2;
+    margin-top:22px;
+    text-align:center;
+    letter-spacing:.06em;
+  }
+  .fallback{display:none;margin-top:14px}
+  .fallback a{color:var(--omr);font-size:13px}
+</style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="stamp">Paid</div>
+    <h1>Payment received</h1>
+    <p class="sub">Job Select — order confirm ho gaya. Ab neeche diye gaye button se apni details bharo, report 48 ghante mein email par jayegi.</p>
+
+    <div class="row"><span class="k">PLAN</span><span class="v" id="plan">—</span></div>
+    <div class="row"><span class="k">PAYMENT ID</span><span class="v blue" id="payid">—</span></div>
+    <div class="row"><span class="k">AMOUNT</span><span class="v" id="amt">—</span></div>
+
+    <a class="cta" id="go" href="#">BHARO — DETAILS FORM KHOLNE KE LIYE CLICK KARO →</a>
+
+    <div class="fallback" id="fb" style="display:block">
+      <a href="#" id="fblink">Direct link: form yahan kholo →</a>
+    </div>
+
+    <p class="note">Form mein wahi email daalo jispar report chahiye. Payment ID pehle se bhar chuka hai — sirf baaki details dalni hain.</p>
+
+    <p class="code">BUILD LAB · JOB SELECT · ORDER SHEET</p>
+  </div>
+
+<script>
+(function(){
+  var params = new URLSearchParams(location.search);
+  var planKey = (params.get('plan') || '').toLowerCase();
+  var paymentId = params.get('payment_id') || params.get('paymentId') || '';
+
+  var PLANS = {
+    private: { label: 'Private jobs — Rs 599',  value: 'Private jobs - Rs 599', amt: 'Rs 599'  },
+    govt:    { label: 'Govt jobs — Rs 999',     value: 'Govt jobs - Rs 999',     amt: 'Rs 999'  },
+    combo:   { label: 'Combo — Rs 1,299',       value: 'Combo - Rs 1299',        amt: 'Rs 1,299'}
+  };
+
+  var plan = PLANS[planKey] || null;
+
+  document.getElementById('plan').textContent = plan ? plan.label : 'Job Select report';
+  document.getElementById('payid').textContent = paymentId || 'pending';
+  document.getElementById('amt').textContent = plan ? plan.amt : '—';
+
+  // Google Form prefill (entry IDs mapped 2027-01-01)
+  var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScGmmdHFXhIarXISUurnx4-x08pPT5aICLkMnd3QKFwXgBtyg/viewform';
+  var qs = [];
+  if (plan) qs.push('entry.597015432=' + encodeURIComponent(plan.value));
+  if (paymentId) qs.push('entry.735506382=' + encodeURIComponent(paymentId));
+  var url = FORM + (qs.length ? '?' + qs.join('&') : '');
+
+  var btn = document.getElementById('go');
+  var fb = document.getElementById('fb');
+  var fblink = document.getElementById('fblink');
+  // Both CTA and fallback link point to prefilled form (works even if JS partially fails)
+  btn.href = url;
+  fblink.href = url;
+})();
+</script>
+</body>
+</html>

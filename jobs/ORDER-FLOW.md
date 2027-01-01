@@ -10,20 +10,27 @@
 ## Order flow (agent runs this when payment arrives)
 
 ```
-1. Razorpay payment webhook/poll detects new payment
-   (agent checks Razorpay API daily + on report signal)
-2. Payment ₹149/₹499/₹599 = Job Select order
-3. Email customer: confirmation + qualification form
-   (degree, stream, experience, city, category, target state)
-4. When form replies → RESEARCH (this is the work):
+1. Customer picks plan on jobs/index.html → per-plan Razorpay link:
+   Private ₹599 (rzp.io/rzp/GXRdPJA2) / Govt ₹999 (rzp.io/rzp/CA9asBe)
+   / Combo ₹1,299 (rzp.io/rzp/WNkTseso)
+2. Razorpay callback → jobs/thanks.html?plan=<private|govt|combo>
+   (Razorpay appends &payment_id=...)
+3. thanks.html shows receipt + button to the PREFILLED Google Form
+   (plan + payment_id already filled; customer adds email, education,
+   experience, salaries, target role, exam prep)
+   Form: "Job Select - Report Details"
+   ID 1FGUqNgBx5KdLJR4F2zZQbya5bD4eWAXn91r1SQBd16w
+4. Agent reconciles: Razorpay payment with NO form response within 2h
+   → email payer the form link (payer email from Razorpay payment entity)
+5. When form response arrives → RESEARCH (this is the work):
    - Eligible govt/private jobs (official notifications + naukri)
    - Package/salary data (actual, last 2-3 years)
    - Selection chance % = vacancies vs applicants × eligibility match
    - Interview questions from AmbitionBox/Glassdoor/public experiences
    - Short preparation strategy
-5. Deliver report within 48h (aim: 24h)
-6. Log in ORDER-LOG.md: date, plan, amount, delivery time
-7. 3 days later: feedback email + referral ask
+6. Deliver report within 48h (aim: 24h) via Gmail SMTP to form email
+7. Log in ORDER-LOG.md: date, plan, amount, delivery time
+8. 3 days later: feedback email + referral ask
    ("Dost ko bhejo — dono ko ₹100 off")
 ```
 

@@ -288,8 +288,16 @@
     sum.innerHTML = 'Selected: <b>' + name.toUpperCase() + ' — ₹' + price + '</b> · Report 48 ghante mein email par · Deri hone pe full refund';
   }
   form.addEventListener('change', sync);
+  // Per-plan Razorpay payment links (live mode, created 2027-01-01)
+  // callback -> jobs/thanks.html?plan=<key> -> prefilled Google Form
+  var LINKS = {
+    'Private jobs': 'https://rzp.io/rzp/GXRdPJA2',
+    'Govt jobs':    'https://rzp.io/rzp/CA9asBe',
+    'Combo':        'https://rzp.io/rzp/WNkTseso'
+  };
   btn.addEventListener('click', function(){
-    var url = 'https://rzp.io/rzp/ojySydh';
+    var picked = form.querySelector('input[name="plan"]:checked');
+    var url = LINKS[picked ? picked.value : 'Govt jobs'] || LINKS['Govt jobs'];
     var w = null;
     try { w = window.open(url, '_blank'); } catch(e) {}
     if (!w) { window.location.href = url; }
