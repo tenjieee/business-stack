@@ -21,6 +21,13 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
+
+sys.path.insert(0, REPO)
+try:
+    from ops.mimo_budget import take as _mimo_take
+except Exception:  # noqa: BLE001
+    def _mimo_take(n=1):
+        return True
 SEO_DIR = os.path.join(REPO, "jobs", "seo")
 STATE_PATH = os.path.join(HERE, "state.json")
 QUEUE_PATH = os.path.join(HERE, "keywords.json")
@@ -105,6 +112,8 @@ def next_keywords(state, n):
 
 
 def run_mimo(prompt):
+    if not _mimo_take():
+        raise RuntimeError("mimo daily budget reached (ops/mimo_budget) - skipped, retry tomorrow")
     exe = (shutil.which("opencode.exe") or shutil.which("opencode.cmd")
            or shutil.which("opencode") or "opencode")
     proc = subprocess.run(

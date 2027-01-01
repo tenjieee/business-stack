@@ -61,6 +61,13 @@ They are gitignored â€” **never commit them, never print their values.**
   ESP configured** (Brevo dead, Gmail transactional forbidden for cold
   outreach). Need: OUTREACH_SMTP_HOST/PORT/USER/PASSWORD/FROM secrets
   (Resend or other SMTP relay).
+- **mimo free budget (owner directive 2027-01-01):** every engine calls
+  `ops/mimo_budget.take()` before each free mimo call (seo, social,
+  audit-engine, orders). Daily cap **15** calls (`MIMO_DAILY_CAP` env),
+  counter in `ops/mimo-usage.json` (committed by workflows so all share it).
+  Over cap → engine skips + logs, next day retries. Priority: orders build
+  (paid) > audit (paid) > SEO > social. Cloud Agent's own usage is outside
+  the counter — cap leaves headroom. Do not raise cap blindly.
 - **AUTONOMOUS MODE (owner directive 2027-01-01, latest):** daily drafts go
   out **without approval** (auto-send via Gmail; 15/day, 2-min gap, max
   20/day, no Sunday). **Approval is asked ONLY after a customer has paid** —

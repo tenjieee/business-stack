@@ -40,6 +40,12 @@ from email.mime.text import MIMEText
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 ORDERS = HERE
+sys.path.insert(0, REPO)
+try:
+    from ops.mimo_budget import take as _mimo_take
+except Exception:  # noqa: BLE001
+    def _mimo_take(n=1):
+        return True
 MODEL = "opencode/mimo-v2.6-flash-free"
 GEN_TIMEOUT_S = 300
 OWNER_DEFAULT = "savneeshkumar446@gmail.com"
@@ -175,6 +181,8 @@ def _find_opencode():
 
 
 def run_mimo(prompt, timeout=GEN_TIMEOUT_S):
+    if not _mimo_take():
+        raise RuntimeError("mimo daily budget reached (ops/mimo_budget) - skipped, retry later")
     proc = subprocess.run(
         [_find_opencode(), "run", "--archived", "-m", MODEL, prompt],
         capture_output=True, timeout=timeout, cwd=REPO,

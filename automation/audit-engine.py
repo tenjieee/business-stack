@@ -33,6 +33,12 @@ CSV_URL = (
 )
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+try:
+    from ops.mimo_budget import take as _mimo_take
+except Exception:  # noqa: BLE001
+    def _mimo_take(n=1):
+        return True
 STATE_PATH = os.path.join(HERE, "audit-state.json")
 OUT_DIR = os.path.join(HERE, "out")
 SAMPLE_WORKFLOW = os.path.join(HERE, "lead-to-booking-workflow.json")
@@ -146,6 +152,9 @@ def run_mimo(prompt, timeout=GEN_TIMEOUT_S, attempts=None):
     n_attempts = GEN_ATTEMPTS if attempts is None else attempts
     for attempt in range(1, n_attempts + 1):
         try:
+            if not _mimo_take():
+                last_err = "mimo daily budget reached (ops/mimo_budget)"
+                break
             log(f"generating (attempt {attempt}/{GEN_ATTEMPTS})...")
             proc = subprocess.run(
                 [exe, "run", "--archived", "-m", MODEL, prompt],
