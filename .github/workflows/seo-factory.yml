@@ -1,0 +1,45 @@
+name: seo-factory
+
+on:
+  schedule:
+    - cron: '0 4 * * *'   # 09:30 IST daily - build fresh SEO pages
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Build SEO pages
+        run: python seo/engine.py
+
+      - name: Commit pages + sitemap
+        run: |
+          git config user.name "buildlab-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add jobs/seo/ sitemap.xml seo/state.json seo/keywords.json robots.txt || true
+          git diff --cached --quiet || {
+            git commit -m "seo: new organic pages + sitemap"
+            git pull --rebase origin main
+            git push origin main
+          }
+
+      - name: Upload artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo-pages
+          path: jobs/seo/
+          if-no-files-found: ignore
+          retention-days: 30
