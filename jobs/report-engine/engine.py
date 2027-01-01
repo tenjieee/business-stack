@@ -250,6 +250,11 @@ dost ko <b>₹100 off</b> pehle report par, aur tumhe bhi <b>₹100 off</b>
 agle report par. Dost ka email isi thread mein reply karke bhej do, ya
 <a href="https://wa.me/?text=Mujhe%20Job%20Select%20report%20chahiye%20%E2%80%94%20yahan%20se%20le%3A%20https%3A%2F%2Ftenjieee.github.io%2Fbusiness-stack%2Fjobs%2Findex.html">WhatsApp par seedha share</a> karo.</p>
 <p>— Team Buildlab<br><a href="https://tenjieee.github.io/business-stack/jobs/index.html">buildlab</a> · buildlab@joinbuildlab.in</p>
+<p style="background:#FFFDF9;border:1px solid #C1272D;padding:10px 14px;font-size:13px">
+<b>Apna business chalate ho?</b> Buildlab ka <b>Automation Audit</b> batata hai
+roz ka manual kaam (WhatsApp follow-up, Excel entry, invoices) kaise automate
+hoga — ready workflow files ke saath, 48 ghante mein. Rs 7,500 ek baar →
+<a href="https://tenjieee.github.io/business-stack/automation/index.html">details yahan</a>.</p>
 </div>"""
     msg.attach(MIMEText(body, "html"))
 
