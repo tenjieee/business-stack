@@ -91,7 +91,7 @@ Hi,
 Three emails from me — that's it, your inbox is yours.
 
 If you ever want the {{store_name}} leak check: {{payment_link}}
-₹15,000 · 48 hours · full refund if it doesn't find ₹50,000+/year.
+₹15,000 · 48 hours · full 25-point report with rupee impact ranking.
 
 All the best with the store — it's a good one.
 
@@ -117,9 +117,9 @@ they have seen three problem-focused touches.
 | Bounce | Remove lead |
 
 ## Objection handling (Email 4 + FAQ only, never Email 1)
-- **Price** → ₹15K vs ₹50K+/year leak, and full refund if we don't find it
+- **Price** → ₹15K vs ₹50K+/year leak — the report names every leak with rupee impact
 - **"I get these all day"** → three emails were about your store, not us
-- **Trust** → 7-day full refund, no obligation
+- **Trust** → 48-hour delivery, 25-point report, findings before any next step
 - **Timing** → 5 audits/month, state the real remaining slots
 
 ## Segment rules (build the list this way)

@@ -42,6 +42,7 @@ MAX_REPORTS_PER_RUN = 2
 GEN_ATTEMPTS = 2
 GEN_TIMEOUT_S = 300
 MAX_JSONS = 3
+JSON_TIMEOUT_S = 280     # ONE call generates all workflow JSONs (best effort)
 
 C_NAME = "Business ka naam kya hai?"
 C_EMAIL = "Email kahan par report aani chahiye?"
@@ -52,6 +53,13 @@ C_TOOLS = "Abhi kaunse tools use karte ho?"
 C_PAY = "Payment ID (Razorpay se aaya - thanks page par likha hai)"
 
 PRICE = "Rs 7,500"
+
+# Windows console (cp1252) crashes on unicode like "->"; keep logs safe everywhere
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+except Exception:  # noqa: BLE001 - non-fatal on exotic runners
+    pass
 
 
 def log(msg):
@@ -132,10 +140,11 @@ def _find_opencode():
     return "opencode"
 
 
-def run_mimo(prompt, timeout=GEN_TIMEOUT_S):
+def run_mimo(prompt, timeout=GEN_TIMEOUT_S, attempts=None):
     last_err = None
     exe = _find_opencode()
-    for attempt in range(1, GEN_ATTEMPTS + 1):
+    n_attempts = GEN_ATTEMPTS if attempts is None else attempts
+    for attempt in range(1, n_attempts + 1):
         try:
             log(f"generating (attempt {attempt}/{GEN_ATTEMPTS})...")
             proc = subprocess.run(
@@ -152,7 +161,7 @@ def run_mimo(prompt, timeout=GEN_TIMEOUT_S):
         except subprocess.TimeoutExpired:
             last_err = f"timeout after {timeout}s"
         log(f"attempt {attempt} failed: {last_err}")
-        if attempt < GEN_ATTEMPTS:
+        if attempt < n_attempts:
             time.sleep(30)
     raise RuntimeError(f"generation failed: {last_err}")
 
@@ -161,39 +170,49 @@ def generate_report(row):
     return run_mimo(build_prompt(row))
 
 
-def generate_workflow_json(row, index):
-    """Best effort: ONE valid n8n workflow JSON. Returns path or None."""
-    prompt = f"""Return ONE valid n8n workflow JSON (and nothing else - no markdown fence, no commentary) for this business.
+def generate_workflow_jsons(row):
+    """Best effort: ALL workflow JSONs in ONE model call (saves minutes).
+    Returns list of saved paths (may be empty)."""
+    prompt = f"""Return THREE valid n8n workflow JSON objects for this business, separated by exactly this line on its own: ===WORKFLOW===
+No markdown fences, no commentary, nothing before the first JSON or after the last.
+
 Business: {g(row, C_NAME) or 'small business'} ({g(row, C_INDUSTRY) or 'general'})
 Their biggest manual process: {g(row, C_PROCESS) or 'follow-ups and data entry'}
 Tools they use: {g(row, C_TOOLS) or 'WhatsApp, Excel'}
 
-Workflow to build (#{index + 1}): make it a simple, realistic automation for the TOP process above that a small Indian business can import into n8n self-hosted.
+Each workflow = one simple, realistic automation for a TOP pain point above that a small Indian business can import into n8n self-hosted. Make the three workflows DIFFERENT from each other.
 
-JSON requirements:
-- Object with keys: "name" (string), "nodes" (array), "connections" (object)
+Each JSON object requirements:
+- Keys: "name" (string), "nodes" (array), "connections" (object)
 - 3-6 nodes max, using only common n8n node types: scheduleTrigger, httpRequest, gmail, telegram, googleSheets, if, set, code, webhook
-- Each node: parameters object, id string (e.g. n1), name string, type string, typeVersion 1, position [x, y]
-- "connections" maps node name to an object with key "main" whose value is a list of lists of connection objects (node, type "main", index 0)
-- Valid JSON only."""
+- Each node needs: parameters object, id string (e.g. n1), name string, type string, typeVersion 1, position array of two numbers
+- "connections" maps a node name to an object with key "main" whose value is a list of lists of connection objects (each has node, type "main", index 0)"""
     try:
-        out = run_mimo(prompt, timeout=180)
-        # strip possible code fences
+        out = run_mimo(prompt, timeout=JSON_TIMEOUT_S, attempts=1)
         out = re.sub(r"^```(?:json)?\s*|\s*```$", "", out.strip(), flags=re.M)
-        start = out.find("{")
-        end = out.rfind("}")
-        if start >= 0 and end > start:
-            obj = json.loads(out[start:end + 1])
+        chunks = [c for c in out.split("===WORKFLOW===") if c.strip()]
+        paths = []
+        for i, chunk in enumerate(chunks[:MAX_JSONS]):
+            start = chunk.find("{")
+            end = chunk.rfind("}")
+            if start < 0 or end <= start:
+                continue
+            try:
+                obj = json.loads(chunk[start:end + 1])
+            except json.JSONDecodeError:
+                continue
             if isinstance(obj, dict) and "nodes" in obj and "connections" in obj:
-                path = os.path.join(OUT_DIR, f"workflow-{index + 1}.json")
+                path = os.path.join(OUT_DIR, f"workflow-{len(paths) + 1}.json")
                 with open(path, "w", encoding="utf-8") as f:
                     json.dump(obj, f, indent=2, ensure_ascii=False)
-                log(f"workflow json {index + 1} valid: {obj.get('name', '?')}")
-                return path
-        log(f"workflow json {index + 1}: invalid structure, skipping")
+                paths.append(path)
+                log(f"workflow json {len(paths)} valid: {obj.get('name', '?')}")
+        if not paths:
+            log("workflow jsons: none valid (non-critical)")
+        return paths
     except Exception as e:  # noqa: BLE001 - best effort add-on
-        log(f"workflow json {index + 1} failed (non-critical): {e}")
-    return None
+        log(f"workflow jsons failed (non-critical): {e}")
+        return []
 
 
 def md_to_html(md):
@@ -353,10 +372,26 @@ def send_email(to_addr, name, pdf_path, payment_id, wf_paths):
         wa["Content-Disposition"] = f'attachment; filename="{os.path.basename(p)}"'
         msg.attach(wa)
 
-    with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=60) as s:
-        s.login(user, pw)
-        s.send_message(msg)
-    log(f"email sent to {to_addr} (+{len(wf_paths)} workflow files)")
+    # 587 STARTTLS first (proven path), SSL 465 fallback, 2 attempts each.
+    last_err = None
+    for port, use_ssl in ((587, False), (465, True)):
+        for attempt in (1, 2):
+            try:
+                if use_ssl:
+                    s = smtplib.SMTP_SSL("smtp.gmail.com", port, timeout=120)
+                else:
+                    s = smtplib.SMTP("smtp.gmail.com", port, timeout=120)
+                    s.starttls()
+                with s:
+                    s.login(user, pw)
+                    s.send_message(msg)
+                log(f"email sent to {to_addr} (+{len(wf_paths)} workflow files)")
+                return
+            except Exception as e:  # noqa: BLE001 - retry other route
+                last_err = e
+                log(f"smtp port {port} attempt {attempt} failed: {e}")
+                time.sleep(15)
+    raise RuntimeError(f"smtp failed on both ports: {last_err}")
 
 
 def main():
@@ -388,11 +423,7 @@ def main():
             # save markdown too (nice artifact)
             with open(out_base + ".md", "w", encoding="utf-8") as f:
                 f.write(md)
-            wf_paths = []
-            for i in range(MAX_JSONS):
-                p = generate_workflow_json(row, i)
-                if p:
-                    wf_paths.append(p)
+            wf_paths = generate_workflow_jsons(row)
             send_email(email, name, pdf, pay, wf_paths)
             notify_owner(name, "7500", pay)
             state["processed"].append(key)

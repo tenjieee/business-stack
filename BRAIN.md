@@ -69,8 +69,9 @@ checklist item, log it as blocked, and continue. Do not stall the whole session.
 **Our 4 persuasion levers (use every time):**
 1. **Specific proof** â€” name the exact finding from the audit in the first
    lines. This proves we actually looked at *their* store, not a blast.
-2. **Risk reversal** â€” "â‚¹15,000 only if the report shows â‚¹50,000+/year leak,
-   else full refund, 7-day guarantee." Repeat it in every touch.
+2. **Trust line** — delivery in 48 hours, findings speak for themselves.
+   **NO REFUND POLICY (owner directive 2027-01-01): never promise money
+   back anywhere — copy, emails, pages, DMs.**
 3. **Scarcity (true)** â€” 5 audits/month, state remaining slots. Batch limit is
    real, so this is honest.
 4. **Easy ask** â€” never ask them to buy. Ask for one word: **"YES"**.
@@ -200,7 +201,7 @@ stalled day.
 | A reply is waiting | Reply first, always â€” the reserve exists for exactly this |
 | A segment gives 0 replies after 3 sends | Change the **segment** (different size/vertical), keep the copy |
 | Replies but no closes after 6 sends | Problem is proof or price â€” add a case study, do not add emails |
-| Reply says "yes" / interested | Send `payment_link` in the **same session**, with scope + 48h + refund line |
+| Reply says "yes" / interested | Send `payment_link` in the **same session**, with scope + 48h delivery line (NO refund mention — owner directive 2027-01-01) |
 | Reply says "no" / "STOP" | Permanent removal, log it, never contact again |
 | Bounce / invalid address | Remove lead, log domain to `REMOVED-LIST.md` |
 | Brevo credits < 50 | Stop sending, report in summary, top up is the owner's job |
@@ -323,8 +324,9 @@ runs marketing and delivery.** Full spec: jobs/ORDER-FLOW.md.
   3. Agent watches form responses (or Razorpay payments with no matching
      response → email the form link to the payer) → generates report →
      emails it to the customer's given email.
-- **Delivery:** full report within 48h (aim 24h). Late = full refund, no
-  questions. Never promise selection — only the report.
+- **Delivery:** full report within 48h (aim 24h). Delay = priority
+  re-delivery + status update. **NO refund (owner directive).**
+  Never promise selection — only the report.
 - **Email route:** Gmail SMTP (`GMAIL_USER`/`GMAIL_APP_PASSWORD`) for all
   transactional mail — Brevo sending is disabled (appeal pending), do NOT
   depend on it for customer delivery.
@@ -380,7 +382,8 @@ Chrome PDF). Owner does NOTHING; pipeline is fully automatic.
      `automation/audit-engine.py`: AI blueprint (900-1300 words) + PDF +
      3 ready n8n workflow JSONs → Gmail SMTP to customer, BCC owner,
      Telegram sale alert (if creds set). State: `automation/audit-state.json`.
-- **Delivery:** 48h promise (cron sweeps 2×/day). Late = full refund.
+- **Delivery:** 48h promise (cron sweeps 2×/day). Delay = priority
+  re-delivery, **NO refund (owner directive 2027-01-01)**.
 - **Marketing:** add link to SEO pages/social queue/Quora-Reddit answers
   about business automation ("Excel se kaise bachaaye", "WhatsApp
   follow-up automate kaise karein"). Same free channels as Job Select.

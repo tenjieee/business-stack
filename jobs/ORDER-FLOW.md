@@ -35,7 +35,8 @@
 ```
 
 ## Rules
-- **Refund if late:** >48h and no report → full refund, no questions
+- **Refund:** NONE — owner directive 2027-01-01. Delay = priority
+  re-delivery + status update, never money back
 - **No fake data:** chance% must show its inputs; interview questions must cite source
 - **Never promise selection** — promise is the report, not the outcome
 

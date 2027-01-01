@@ -1,0 +1,68 @@
+name: social-engine
+
+on:
+  schedule:
+    - cron: '30 5 * * *'   # 11:00 IST daily - publish after morning SEO pages
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Load credentials
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
+          LINKEDIN_PERSON_URN: ${{ secrets.LINKEDIN_PERSON_URN }}
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+          REDDIT_USERNAME: ${{ secrets.REDDIT_USERNAME }}
+          REDDIT_PASSWORD: ${{ secrets.REDDIT_PASSWORD }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+        run: |
+          for v in X_API_KEY X_API_SECRET X_ACCESS_TOKEN X_ACCESS_SECRET \
+                   LINKEDIN_ACCESS_TOKEN LINKEDIN_PERSON_URN \
+                   REDDIT_CLIENT_ID REDDIT_CLIENT_SECRET REDDIT_USERNAME REDDIT_PASSWORD \
+                   THREADS_ACCESS_TOKEN; do
+            eval "val=\$$v"
+            echo "$v=$val" >> "$GITHUB_ENV"
+          done
+
+      - name: Run social engine
+        run: python social/engine.py
+
+      - name: Persist state + queue
+        if: always()
+        run: |
+          git config user.name "buildlab-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add social/state.json social/queue/ || true
+          git diff --cached --quiet || {
+            git commit -m "social: daily queue/state"
+            git pull --rebase origin main
+            git push origin main
+          }
+
+      - name: Upload queue artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: social-queue
+          path: social/queue/
+          if-no-files-found: ignore
+          retention-days: 30
