@@ -26,6 +26,27 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install opencode
+        run: npm install -g @opencode/cli
+
+      - name: Import OpenCode auth
+        env:
+          OPENCODE_AUTH: ${{ secrets.OPENCODE_AUTH }}
+        run: |
+          if [ -z "$OPENCODE_AUTH" ]; then
+            echo "::error::OPENCODE_AUTH secret missing"
+            exit 1
+          fi
+          printf '%s' "$OPENCODE_AUTH" | base64 -d > "$RUNNER_TEMP/auth.json"
+          opencode auth import "$RUNNER_TEMP/auth.json"
+          rm -f "$RUNNER_TEMP/auth.json"
+          echo "Auth imported."
+
       - name: Load credentials
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
@@ -43,14 +64,7 @@ jobs:
           } >> "$GITHUB_ENV"
 
       - name: Run audit engine
-        run: |
-          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
-            python -c "import sys; sys.path.insert(0,'automation'); import audit-engine as m" 2>/dev/null || \
-            python automation/audit-engine.py --dry-run 2>/dev/null || \
-            python automation/audit-engine.py
-          else
-            python automation/audit-engine.py
-          fi
+        run: python automation/audit-engine.py
 
       - name: Persist state
         if: always()
