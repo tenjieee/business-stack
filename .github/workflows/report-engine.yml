@@ -1,0 +1,94 @@
+# Job Select report engine — turns form responses into emailed PDF reports.
+# Reads the published Google Sheet CSV (public, no auth), generates each
+# report with the FREE mimo model, renders a branded PDF (headless Chrome),
+# and sends it via Gmail SMTP. state.json tracks what's already been sent
+# so retries never double-email a customer.
+name: Job Select Report Engine
+
+on:
+  schedule:
+    - cron: '17,47 * * * *'   # every 30 min (offset so it never collides with the 01:30 agent)
+  workflow_dispatch:           # manual trigger for testing
+
+# Never run two engines at once (state.json would race)
+concurrency:
+  group: job-select-reports
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout business stack
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false   # push state with AGENT_PAT instead
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install deps (opencode + markdown for PDF rendering)
+        run: |
+          npm install -g @opencode/cli
+          pip install markdown
+
+      - name: Import OpenCode auth
+        env:
+          OPENCODE_AUTH: ${{ secrets.OPENCODE_AUTH }}
+        run: |
+          if [ -z "$OPENCODE_AUTH" ]; then
+            echo "::error::OPENCODE_AUTH secret missing"
+            exit 1
+          fi
+          printf '%s' "$OPENCODE_AUTH" | base64 -d > "$RUNNER_TEMP/auth.json"
+          opencode auth import "$RUNNER_TEMP/auth.json"
+          rm -f "$RUNNER_TEMP/auth.json"
+          echo "Auth imported."
+
+      - name: Load credentials
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          OWNER_EMAIL: ${{ secrets.OWNER_EMAIL }}
+        run: |
+          {
+            echo "GMAIL_USER=$GMAIL_USER"
+            echo "GMAIL_APP_PASSWORD=$GMAIL_APP_PASSWORD"
+            echo "OWNER_EMAIL=$OWNER_EMAIL"
+          } >> "$GITHUB_ENV"
+
+      - name: Generate + email reports for new responses
+        run: python jobs/report-engine/engine.py
+
+      - name: Persist engine state
+        if: always()
+        env:
+          AGENT_PAT: ${{ secrets.AGENT_PAT }}
+        run: |
+          git config user.name "Buildlab Agent"
+          git config user.email "buildlab@joinbuildlab.in"
+          git add jobs/report-engine/state.json
+          if git diff --cached --quiet; then
+            echo "No state changes."
+          else
+            git commit -m "Report engine state $(date -u +%F\ %H:%M) — reports sent"
+            git push "https://x-access-token:${AGENT_PAT}@github.com/${GITHUB_REPOSITORY}.git" HEAD
+            echo "State persisted."
+          fi
+
+      - name: Upload report artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: job-select-reports
+          path: jobs/report-engine/out/
+          if-no-files-found: ignore
+          retention-days: 14
