@@ -1,0 +1,78 @@
+name: audit-engine
+
+on:
+  schedule:
+    - cron: '20 3,11 * * *'   # 08:50 & 16:50 IST - twice daily sweep
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Fetch + list only, no generation'
+        required: false
+        default: 'false'
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Load credentials
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          OWNER_EMAIL: ${{ secrets.OWNER_EMAIL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          {
+            echo "GMAIL_USER=$GMAIL_USER"
+            echo "GMAIL_APP_PASSWORD=$GMAIL_APP_PASSWORD"
+            echo "OWNER_EMAIL=$OWNER_EMAIL"
+            echo "TELEGRAM_BOT_TOKEN=$TELEGRAM_BOT_TOKEN"
+            echo "TELEGRAM_CHAT_ID=$TELEGRAM_CHAT_ID"
+          } >> "$GITHUB_ENV"
+
+      - name: Run audit engine
+        run: |
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            python -c "import sys; sys.path.insert(0,'automation'); import audit-engine as m" 2>/dev/null || \
+            python automation/audit-engine.py --dry-run 2>/dev/null || \
+            python automation/audit-engine.py
+          else
+            python automation/audit-engine.py
+          fi
+
+      - name: Persist state
+        if: always()
+        run: |
+          if [ -f automation/audit-state.json ]; then
+            git config user.name "buildlab-bot"
+            git config user.email "bot@users.noreply.github.com"
+            git add automation/audit-state.json
+            git diff --cached --quiet || {
+              git commit -m "audit: mark processed responses"
+              git pull --rebase origin main
+              git push origin main
+            }
+          fi
+          # keep PDFs/md/jsons out of the repo (artifacts only)
+          rm -rf automation/out || true
+
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: audit-reports
+          path: automation/out/
+          if-no-files-found: ignore
+          retention-days: 14

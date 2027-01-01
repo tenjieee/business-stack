@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Automation Audit — Buildlab | Manual kaam ka blueprint, 48 ghante mein</title>
+<meta name="description" content="Aapke business ke manual processes ka audit — kitna time/kharcha ja raha hai, kya automate hoga, aur ready-to-import workflow JSONs. 48 ghante mein email par. Rs 7,500 ek baar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F5F3EE;
+    --paper-2:#EDEAE2;
+    --ink:#17171A;
+    --ink-soft:#4A4A50;
+    --line:#C9C4B8;
+    --red:#C1272D;
+    --blue:#1E4FD8;
+    --white:#FFFDF9;
+    --disp:"IBM Plex Sans Condensed",sans-serif;
+    --body:"IBM Plex Sans",sans-serif;
+    --mono:"IBM Plex Mono",monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+
+  .formbar{border-bottom:2px solid var(--ink);background:var(--white)}
+  .formbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+  .brand{font-family:var(--disp);font-weight:700;font-size:1.1rem;letter-spacing:.06em;text-transform:uppercase}
+  .brand span{color:var(--red)}
+  .formmeta{font-family:var(--mono);font-size:.72rem;color:var(--ink-soft);letter-spacing:.04em}
+  .formmeta b{color:var(--ink);font-weight:600}
+
+  .hero{padding:56px 0 44px;border-bottom:1px solid var(--line)}
+  .hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:start}
+  .eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:600;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--blue)}
+  h1{font-family:var(--disp);font-weight:700;font-size:clamp(2.1rem,5vw,3.3rem);line-height:1.05;text-transform:uppercase;letter-spacing:-.01em}
+  h1 em{font-style:normal;color:var(--red)}
+  .lede{margin-top:20px;font-size:1.06rem;color:var(--ink-soft);max-width:52ch}
+  .lede b{color:var(--ink);font-weight:600}
+  .herofacts{margin-top:26px;display:flex;gap:0;border:1px solid var(--line);background:var(--white)}
+  .fact{flex:1;padding:14px 16px;border-right:1px solid var(--line)}
+  .fact:last-child{border-right:0}
+  .fact .k{font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft)}
+  .fact .v{font-family:var(--disp);font-weight:700;font-size:1.25rem;margin-top:2px}
+
+  .card{background:var(--white);border:1.5px solid var(--ink);position:relative}
+  .card .tape{background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;padding:8px 14px;display:flex;justify-content:space-between}
+  .card .body{padding:20px 22px 24px}
+  .row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:.9rem}
+  .row:last-of-type{border-bottom:0}
+  .row .lab{font-family:var(--mono);font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);padding-top:2px}
+  .row .val{font-weight:600;text-align:right}
+  .stamp{position:absolute;top:14px;right:14px;border:3px solid var(--red);color:var(--red);font-family:var(--disp);font-weight:700;font-size:.95rem;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;transform:rotate(8deg);background:rgba(255,253,249,.9)}
+
+  .cta{display:inline-block;margin-top:22px;background:var(--ink);color:var(--paper);font-family:var(--disp);font-weight:700;font-size:1.02rem;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;padding:15px 26px;border:1.5px solid var(--ink);box-shadow:5px 5px 0 rgba(193,39,45,.85);transition:transform .08s ease, box-shadow .08s ease}
+  .cta:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 rgba(193,39,45,.85)}
+  .cta:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(193,39,45,.85)}
+  .ctasmall{font-family:var(--mono);font-size:.74rem;color:var(--ink-soft);margin-top:12px;letter-spacing:.03em}
+
+  section{padding:52px 0;border-bottom:1px solid var(--line)}
+  h2{font-family:var(--disp);font-weight:700;font-size:1.7rem;text-transform:uppercase;letter-spacing:.01em;margin-bottom:8px}
+  .sub{color:var(--ink-soft);max-width:64ch;margin-bottom:28px}
+
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .box{background:var(--white);border:1px solid var(--line);padding:20px 20px 22px}
+  .box .n{font-family:var(--mono);font-size:.72rem;color:var(--blue);letter-spacing:.1em;font-weight:600}
+  .box h3{font-family:var(--disp);font-size:1.12rem;text-transform:uppercase;margin:8px 0 8px}
+  .box p{font-size:.9rem;color:var(--ink-soft)}
+
+  table{border-collapse:collapse;width:100%;background:var(--white);border:1px solid var(--line);font-size:.92rem}
+  th{background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;text-align:left;padding:10px 14px}
+  td{padding:11px 14px;border-top:1px solid var(--line)}
+  tr:nth-child(even) td{background:var(--paper-2)}
+  td.num{font-family:var(--mono);font-weight:600;text-align:right}
+  .hl{color:var(--red);font-weight:600}
+
+  .steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .step{background:var(--white);border:1px solid var(--line);padding:18px;position:relative}
+  .step::before{counter-increment:s;content:counter(s,decimal-leading-zero);font-family:var(--disp);font-weight:700;font-size:1.6rem;color:var(--red);display:block;line-height:1}
+  .step h4{font-family:var(--disp);text-transform:uppercase;font-size:.98rem;margin:8px 0 6px}
+  .step p{font-size:.85rem;color:var(--ink-soft)}
+
+  .note{background:var(--white);border-left:3px solid var(--blue);padding:14px 18px;font-size:.9rem;color:var(--ink-soft);margin-top:22px}
+  .note b{color:var(--ink)}
+
+  footer{padding:34px 0 44px;text-align:center}
+  .code{font-family:var(--mono);font-size:.74rem;color:var(--ink-soft);letter-spacing:.12em;text-transform:uppercase}
+  footer a{color:var(--blue)}
+
+  @media(max-width:860px){
+    .hero .grid{grid-template-columns:1fr}
+    .grid3{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .herofacts{flex-direction:column}
+    .fact{border-right:0;border-bottom:1px solid var(--line)}
+  }
+</style>
+</head>
+<body>
+
+<div class="formbar">
+  <div class="wrap">
+    <div class="brand">BUILD<span>LAB</span> / AUTOMATION AUDIT</div>
+    <div class="formmeta">FORM NO. <b>BA-2027</b> &nbsp;·&nbsp; FEE <b>RS 7,500</b> &nbsp;·&nbsp; DELIVERY <b>48H</b></div>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="wrap grid">
+    <div>
+      <div class="eyebrow">Business process automation blueprint</div>
+      <h1>Aapka manual kaam<br>har mahine <em>paisa kha raha hai</em></h1>
+      <p class="lede">Har roz ka copy-paste, WhatsApp follow-up, Excel update, invoice bhejna —
+      sab <b>manual time + salary kharcha</b>. Hum audit karte hain ki <b>kya automate hoga,
+      kitna bachega</b>, aur <b>ready-to-import workflow files</b> dete hain — plan sirf
+      <b>48 ghante</b> mein email par.</p>
+      <div class="herofacts">
+        <div class="fact"><div class="k">Delivery</div><div class="v">48 Hours</div></div>
+        <div class="fact"><div class="k">Workflow files</div><div class="v">3–5 Ready</div></div>
+        <div class="fact"><div class="k">Ek baar ka</div><div class="v">Rs 7,500</div></div>
+      </div>
+      <a class="cta" href="https://rzp.io/rzp/ytEYlDB" target="_blank" rel="noopener">SHURU KARO — RS 7,500 BHARO →</a>
+      <div class="ctasmall">Razorpay secure · UPI / card / netbanking · receipt turant</div>
+    </div>
+
+    <div class="card">
+      <div class="tape"><span>DELIVERABLE SHEET</span><span>BA-2027</span></div>
+      <div class="stamp">Blueprint</div>
+      <div class="body">
+        <div class="row"><span class="lab">Process audit</span><span class="val">Har manual step → time + cost</span></div>
+        <div class="row"><span class="lab">Automation plan</span><span class="val">Kya, kaise, kab — priority wise</span></div>
+        <div class="row"><span class="lab">ROI table</span><span class="val">Monthly savings vs kharcha</span></div>
+        <div class="row"><span class="lab">Workflow files</span><span class="val">3–5 JSONs (import-ready)</span></div>
+        <div class="row"><span class="lab">Stack advice</span><span class="val">Free tools first, paid sirf zarurat ho toh</span></div>
+        <div class="row"><span class="lab">Format</span><span class="val">PDF report + files, email par</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Kya-kya audit hota hai</h2>
+    <p class="sub">Aap batate ho business kya karta hai — hum nikalte hain ki har process
+    kitna time kha raha hai aur kaunsa tool use karke automate hoga.</p>
+    <div class="grid3">
+      <div class="box"><div class="n">01 / SALES</div><h3>Lead follow-up</h3>
+        <p>Inquiry aayi → jawab → follow-up → reminder. Agar ye sab yaad rakhna padta hai,
+        toh leads thandi ho rahi hain. Auto sequence banega.</p></div>
+      <div class="box"><div class="n">02 / OPERATIONS</div><h3>Data entry &amp; updates</h3>
+        <p>Excel mein copy-paste, invoice manually bhejna, stock/inventory update —
+        har hafte ghanton ka kaam. Automate = ghante wapas.</p></div>
+      <div class="box"><div class="n">03 / MARKETING</div><h3>Content &amp; posting</h3>
+        <p>Roz ka social post, catalog update, review reply — sab manual hai toh
+        consistency todti hai. Set-and-forget pipeline banega.</p></div>
+      <div class="box"><div class="n">04 / SUPPORT</div><h3>WhatsApp &amp; replies</h3>
+        <p>Same questions ka bar-bar reply, order status poochhna — templates +
+        auto-reply setup se team ka load aadha.</p></div>
+      <div class="box"><div class="n">05 / REPORTS</div><h3>Daily/weekly reports</h3>
+        <p>Sales report, pending list, follow-up tracker — haath se banane ka time
+        zero. Data khud aayega.</p></div>
+      <div class="box"><div class="n">06 / MONEY</div><h3>Payments &amp; reminders</h3>
+        <p>Payment aaya/nahi, kiska pending hai, reminder gaya ya nahi —
+        sab track hoga bina diary dekhe.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>ROI example — ek chhote business ka</h2>
+    <p class="sub">Realistic numbers (2-person team, 20 orders/week). Aapka number
+    aapke audit report mein nikal aayega.</p>
+    <table>
+      <tr><th>Manual process</th><th>Abhi (mahina)</th><th>Automate ke baad</th><th class="num">Bachat</th></tr>
+      <tr><td>Lead follow-up (WhatsApp + call)</td><td>15 hrs</td><td>2 hrs (review only)</td><td class="num">13 hrs</td></tr>
+      <tr><td>Data entry / Excel updates</td><td>12 hrs</td><td>1 hr</td><td class="num">11 hrs</td></tr>
+      <tr><td>Invoices + payment reminders</td><td>6 hrs</td><td>0.5 hr</td><td class="num">5.5 hrs</td></tr>
+      <tr><td>Social posting + catalog</td><td>10 hrs</td><td>1 hr</td><td class="num">9 hrs</td></tr>
+      <tr><td><b>Total</b></td><td><b>43 hrs</b></td><td><b>4.5 hrs</b></td><td class="num hl">~38 hrs/ma</td></tr>
+    </table>
+    <div class="note"><b>38 hrs/month ≈ ek part-time salary bachti hai</b> — ek mahine ki
+    salary se zyada, aur ye blueprint <b>Rs 7,500 ek baar</b> ka hai. Tools bhi pehle
+    <b>free wale</b> suggest hote hain.</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Kaise chalta hai</h2>
+    <div class="steps">
+      <div class="step"><h4>Payment bharo</h4><p>Rs 7,500 — UPI/card/netbanking. Receipt turant.</p></div>
+      <div class="step"><h4>2-min form</h4><p>Business, team size, roz kya manual karte ho — 8 sawaal.</p></div>
+      <div class="step"><h4>Audit hota hai</h4><p>Hum har process ka time-cost nikalte hain + workflow files banate hain.</p></div>
+      <div class="step"><h4>Email par delivery</h4><p>48 ghante mein PDF blueprint + 3–5 ready JSON files.</p></div>
+    </div>
+    <div class="note" style="margin-top:26px"><b>Koi meeting nahi, koi call nahi</b> — sab
+    async. Report mein har recommendation ke saath likha hoga ki <b>usse mahina mein kitne
+    ghante/paise bachenge</b>. Files ko n8n (free, self-hosted) mein import karo — kaam chalu.</div>
+    <a class="cta" href="https://rzp.io/rzp/ytEYlDB" target="_blank" rel="noopener" style="margin-top:26px">RS 7,500 BHARO — BLUEPRINT SHURU →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="code">BUILD LAB · AUTOMATION AUDIT · FORM BA-2027 · <a href="../jobs/index.html">Job Select bhi dekho →</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

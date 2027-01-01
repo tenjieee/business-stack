@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment OK — Automation Audit details form | Buildlab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F5F3EE; --ink:#17171A; --ink-soft:#4A4A50; --line:#C9C4B8;
+    --red:#C1272D; --blue:#1E4FD8; --white:#FFFDF9;
+    --disp:"IBM Plex Sans Condensed",sans-serif;
+    --body:"IBM Plex Sans",sans-serif;
+    --mono:"IBM Plex Mono",monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.6;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 18px}
+  .sheet{max-width:640px;width:100%;background:var(--white);border:1.5px solid var(--ink);box-shadow:8px 8px 0 rgba(23,23,26,.14);position:relative}
+  .tape{background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;padding:10px 16px;display:flex;justify-content:space-between}
+  .body{padding:26px 28px 30px}
+  .stamp{position:absolute;top:56px;right:18px;border:3px solid var(--red);color:var(--red);font-family:var(--disp);font-weight:700;font-size:1rem;letter-spacing:.1em;text-transform:uppercase;padding:5px 14px;transform:rotate(8deg);background:rgba(255,253,249,.92)}
+  h1{font-family:var(--disp);font-weight:700;font-size:1.7rem;text-transform:uppercase;line-height:1.1;margin-bottom:8px}
+  h1 em{font-style:normal;color:var(--red)}
+  .sub{font-size:.95rem;color:var(--ink-soft);margin-bottom:20px;max-width:52ch}
+  .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+  .row:last-of-type{border-bottom:0}
+  .row .lab{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);padding-top:2px}
+  .row .val{font-weight:600;text-align:right;word-break:break-all}
+  .row .val.blue{color:var(--blue)}
+  .cta{display:block;margin-top:20px;background:var(--ink);color:var(--paper);font-family:var(--disp);font-weight:700;font-size:1rem;letter-spacing:.05em;text-transform:center;text-decoration:none;text-align:center;padding:15px 22px;border:1.5px solid var(--ink);box-shadow:5px 5px 0 rgba(30,79,216,.85);transition:transform .08s ease, box-shadow .08s ease}
+  .cta:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 rgba(30,79,216,.85)}
+  .cta:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(30,79,216,.85)}
+  .fallback{margin-top:14px;font-family:var(--mono);font-size:.78rem}
+  .fallback a{color:var(--blue)}
+  .note{margin-top:16px;font-size:.85rem;color:var(--ink-soft);background:var(--paper);border-left:3px solid var(--blue);padding:10px 14px}
+  .share{display:inline-block;margin-top:14px;font-family:var(--mono);font-size:.8rem;color:var(--blue);text-decoration:none;border-bottom:1px dashed var(--blue)}
+  .code{margin-top:22px;font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);text-align:center}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="tape"><span>BUILD LAB · AUTOMATION AUDIT</span><span>FORM BA-2027</span></div>
+  <div class="stamp">Paid</div>
+  <div class="body">
+    <h1>Payment <em>confirm</em></h1>
+    <p class="sub">Rs 7,500 received. Ab neeche diye gaye button se apne business ki details
+    bharo — 2 minute. Uske baad aapka <b>automation blueprint</b> 48 ghante mein email par aayega.</p>
+
+    <div class="row"><span class="k lab">PRODUCT</span><span class="val">Automation Audit (BA-2027)</span></div>
+    <div class="row"><span class="k lab">AMOUNT</span><span class="val">Rs 7,500</span></div>
+    <div class="row"><span class="k lab">PAYMENT ID</span><span class="val blue" id="payid">—</span></div>
+
+    <a class="cta" id="go" href="#">BHARO — BUSINESS DETAILS FORM KHOLNE KE LIYE CLICK KARO →</a>
+
+    <div class="fallback">
+      <a href="#" id="fblink">Direct link: form yahan kholo →</a>
+    </div>
+
+    <div class="note">Form mein wahi email daalo jispar report chahiye. Payment ID pehle se
+    bhar chuka hai — sirf baaki details dalni hain. <b>Koi meeting nahi, sab async.</b></div>
+
+    <a class="share" id="share" href="#" target="_blank" rel="noopener">Dost ke business ke liye bhi chahiye? WhatsApp par share karo →</a>
+
+    <div class="code">BUILD LAB · AUTOMATION AUDIT · ORDER SHEET</div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var qs = new URLSearchParams(location.search);
+  var paymentId = qs.get('payment_id') || qs.get('paymentId') || '';
+  if (paymentId) document.getElementById('payid').textContent = paymentId;
+
+  // Google Form prefill (entry IDs mapped 2027-01-01)
+  var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSc6JDZGctnq2gXnjdDzCNVQPHmnR0IitfJPNLRXODA7zvVp3Q/viewform';
+  var params = [];
+  if (paymentId) params.push('entry.1373350091=' + encodeURIComponent(paymentId));
+  var url = FORM + (params.length ? '?' + params.join('&') : '');
+
+  var btn = document.getElementById('go');
+  var fblink = document.getElementById('fblink');
+  btn.href = url;
+  fblink.href = url;
+
+  var share = document.getElementById('share');
+  if (share) {
+    var msg = 'Tere business mein roz ka manual kaam kitna kha raha hai? Buildlab ka Automation Audit '
+      + 'batata hai kya automate hoga aur ready workflow files deta hai - 48 ghante mein. '
+      + 'Yahan se: https://tenjieee.github.io/business-stack/automation/index.html';
+    share.href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+  }
+})();
+</script>
+</body>
+</html>
