@@ -59,6 +59,14 @@ They are gitignored â€” **never commit them, never print their values.**
   ESP configured** (Brevo dead, Gmail transactional forbidden for cold
   outreach). Need: OUTREACH_SMTP_HOST/PORT/USER/PASSWORD/FROM secrets
   (Resend or other SMTP relay).
+- **PAYMENT-FIRST (owner directive 2027-01-01):** interested reply → auto
+  Razorpay payment link (D2C Rs 15,000 / clinic $250 / agency $300) +
+  payment-asking reply (auto-sent from Gmail transactional as reply to their
+  inbound message). **Work starts ONLY after payment is received (paid) —
+  no payment, no build.** `orders/engine.py --check-payments` runs every
+  30 min in outreach-replies.yml and marks paid; `orders.yml` schedule
+  (every 2h, `--auto`) builds paid orders → emails owner "ORDER READY —
+  deliver kar du?" → owner approves → deliver to client.
 - **Owner alerts → savneeshkumar446@gmail.com** (personal Gmail) — every
   draft batch, every reply (interested / not_interested / NEEDS HUMAN),
   order ready, delivered. Replies scanned every 30 min via

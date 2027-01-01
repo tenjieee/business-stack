@@ -461,15 +461,63 @@ def classify_reply(text):
     return "need_more_info", False
 
 
-def _short_reply_draft(business):
+def _offer_line(prospect):
+    k = niche_key(prospect)
+    if k == "clinic":
+        return "appointment reminders + follow-up automation, delivered in 5 days"
+    if k == "agency":
+        return "one automation build, about one week"
+    return "order updates + cart follow-up automation, delivered in 5 days"
+
+
+def _payment_reply_draft(business, link_info, offer_line):
+    """Payment-first reply: lead ko pehle pay karna hai, tabhi kaam shuru."""
+    if link_info and link_info.get("short_url"):
+        url = link_info["short_url"]
+        label = link_info.get("label", "")
+        return (
+            f"Hi {business} team,\n\n"
+            f"Thanks for replying. Next step is payment - secure link: {url}\n\n"
+            f"What you get: {offer_line}. Amount: {label} one-time.\n"
+            f"Work starts as soon as payment is received - plan and workflow files come to this email.\n\n"
+            f"Avneesh Singh\nThe Build Lab\njoinbuildlab.in\nPrayagraj, India"
+        )
     return (
         f"Hi {business} team,\n\n"
-        "Thanks for replying. Quick summary: we set up automation for D2C brands - "
-        "order updates and cart follow-ups, delivered in 5 days. "
-        "One-time cost Rs 15,000-25,000.\n\n"
-        "If you want, I'll send a one-page plan for your brand - just reply 'plan'.\n\n"
-        "Avneesh Singh\nThe Build Lab\njoinbuildlab.in\nPrayagraj, India"
+        f"Thanks for replying. Next step is payment - I will send the payment link shortly.\n\n"
+        f"What you get: {offer_line}.\n\n"
+        f"Avneesh Singh\nThe Build Lab\njoinbuildlab.in\nPrayagraj, India"
     )
+
+
+def _send_gmail(to_addr, subject, body):
+    user = os.environ.get("GMAIL_USER", "").strip()
+    pw = os.environ.get("GMAIL_APP_PASSWORD", "").strip()
+    if not user or not pw:
+        return False, "gmail creds missing"
+    try:
+        msg = MIMEText(body, "plain", "utf-8")
+        msg["Subject"] = subject
+        msg["From"] = f"The Build Lab <{user}>"
+        msg["To"] = to_addr
+        with smtplib.SMTP("smtp.gmail.com", 587, timeout=60) as s:
+            s.starttls()
+            s.login(user, pw)
+            s.send_message(msg)
+        log(f"auto-reply sent -> {to_addr}")
+        return True, "sent"
+    except Exception as e:  # noqa: BLE001
+        log(f"auto-reply failed: {e}")
+        return False, str(e)[:200]
+
+
+def _load_orders_engine():
+    import importlib.util
+    p = os.path.join(REPO, "orders", "engine.py")
+    spec = importlib.util.spec_from_file_location("orders_engine", p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
 
 
 def _slug_for(business):
@@ -581,17 +629,32 @@ def cmd_check_replies():
                        f"koi auto-reply nahi bheji. Aap khud handle karo (ya batao kya karna hai).")
         else:
             slug = _create_order(p, f["text"])
-            draft = _short_reply_draft(p.get("business") or "there")
             d = os.path.join(REPO, "orders", slug)
+            link_info = None
+            link_err = ""
+            try:
+                oe = _load_orders_engine()
+                od = load_json(os.path.join(d, "order.json"), {})
+                link_info = oe.create_payment_link(od)
+                save_json(os.path.join(d, "order.json"), od)
+                log(f"payment link: {link_info.get('short_url')} ({link_info.get('label')})")
+            except Exception as e:  # noqa: BLE001
+                link_err = str(e)[:200]
+                log(f"payment link failed: {link_err}")
+            draft = _payment_reply_draft(p.get("business") or "there", link_info, _offer_line(p))
             with open(os.path.join(d, "reply_draft.txt"), "w", encoding="utf-8") as fh:
                 fh.write(draft)
+            sent, sdetail = _send_gmail(p.get("email"), f"Re: {f.get('subject') or 'your message'}", draft)
             p["status"] = "interested"
-            send_owner(f"[BuildLab] INTERESTED: {p.get('business')} - reply draft + order {slug}",
-                       f"Brand: {p.get('business')}\nContact: {f['from']}\n"
-                       f"Reply text:\n{plain[:800]}\n\n"
-                       f"--- DRAFT REPLY (<=100 words) ---\n{draft}\n---\n\n"
-                       f"Next step: reply 'APPROVE {slug}' -> main order plan+build karunga, "
-                       f"test karke aapko delivery ke liye dikhaunga.")
+            link_note = (f"Payment link: {link_info.get('short_url')} ({link_info.get('label')})"
+                         if link_info else f"Payment link FAILED: {link_err}")
+            send_owner(f"[BuildLab] INTERESTED: {p.get('business')} - payment link + auto-reply ({slug})",
+                       f"Brand: {p.get('business')}\nContact: {f['from']}\nReply:\n{plain[:600]}\n\n"
+                       f"{link_note}\n"
+                       f"Auto-reply to lead: {'SENT' if sent else 'NOT SENT (' + sdetail + ')'}\n\n"
+                       f"--- REPLY TEXT ---\n{draft}\n---\n\n"
+                       f"Rule: PAYMENT-FIRST. Payment aate hi kaam shuru (build), "
+                       f"delivery se pehle aapko order dikhaya jayega.")
         changed = True
 
     if changed:

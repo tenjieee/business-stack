@@ -22,18 +22,25 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Load Gmail creds
+      - name: Load Gmail + Razorpay creds
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          RAZORPAY_KEY_ID: ${{ secrets.RAZORPAY_KEY_ID }}
+          RAZORPAY_KEY_SECRET: ${{ secrets.RAZORPAY_KEY_SECRET }}
         run: |
           {
             echo "GMAIL_USER=$GMAIL_USER"
             echo "GMAIL_APP_PASSWORD=$GMAIL_APP_PASSWORD"
+            echo "RAZORPAY_KEY_ID=$RAZORPAY_KEY_ID"
+            echo "RAZORPAY_KEY_SECRET=$RAZORPAY_KEY_SECRET"
           } >> "$GITHUB_ENV"
 
       - name: Check replies
         run: python outreach/engine.py --check-replies
+
+      - name: Check payments (Razorpay paid -> build)
+        run: python orders/engine.py --check-payments
 
       - name: Persist replies + orders
         if: always()

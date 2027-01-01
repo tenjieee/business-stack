@@ -1,10 +1,12 @@
 name: orders
 
 on:
+  schedule:
+    - cron: '15 */2 * * *'   # every 2 hours: auto-build paid orders (work starts after payment)
   workflow_dispatch:
     inputs:
       action:
-        description: 'build | approve-build | approve-delivery | deliver | adjust | list'
+        description: 'build | approve-build | approve-delivery | deliver | adjust | payment-link | mark-paid | check-payments | list'
         required: true
         default: 'list'
       slug:
@@ -54,18 +56,26 @@ jobs:
           rm -f "$RUNNER_TEMP/auth.json"
           echo "Auth imported."
 
-      - name: Load Gmail creds
+      - name: Load Gmail + Razorpay creds
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          RAZORPAY_KEY_ID: ${{ secrets.RAZORPAY_KEY_ID }}
+          RAZORPAY_KEY_SECRET: ${{ secrets.RAZORPAY_KEY_SECRET }}
         run: |
           {
             echo "GMAIL_USER=$GMAIL_USER"
             echo "GMAIL_APP_PASSWORD=$GMAIL_APP_PASSWORD"
+            echo "RAZORPAY_KEY_ID=$RAZORPAY_KEY_ID"
+            echo "RAZORPAY_KEY_SECRET=$RAZORPAY_KEY_SECRET"
           } >> "$GITHUB_ENV"
 
       - name: Run order action
         run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            python orders/engine.py --auto
+            exit 0
+          fi
           ACT="${{ github.event.inputs.action }}"
           SLUG="${{ github.event.inputs.slug }}"
           NOTES="${{ github.event.inputs.notes }}"
@@ -75,6 +85,9 @@ jobs:
             approve-delivery) python orders/engine.py --approve-delivery "$SLUG" ;;
             deliver) python orders/engine.py --deliver "$SLUG" ;;
             adjust) python orders/engine.py --adjust "$SLUG" "$NOTES" ;;
+            payment-link) python orders/engine.py --payment-link "$SLUG" ;;
+            mark-paid) python orders/engine.py --mark-paid "$SLUG" ;;
+            check-payments) python orders/engine.py --check-payments ;;
             *) python orders/engine.py --list ;;
           esac
 

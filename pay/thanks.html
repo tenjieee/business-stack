@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment received — The Build Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#F5F3EE;--ink:#17171A;--ink-soft:#4A4A50;--line:#C9C4B8;--red:#C1272D;--blue:#1E4FD8;--white:#FFFDF9;--disp:"IBM Plex Sans Condensed",sans-serif;--body:"IBM Plex Sans",sans-serif;--mono:"IBM Plex Mono",monospace}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.6;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 18px}
+  .sheet{max-width:620px;width:100%;background:var(--white);border:1.5px solid var(--ink);box-shadow:8px 8px 0 rgba(23,23,26,.14);position:relative}
+  .tape{background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;padding:10px 16px;display:flex;justify-content:space-between}
+  .body{padding:26px 28px 30px}
+  .stamp{position:absolute;top:56px;right:18px;border:3px solid var(--red);color:var(--red);font-family:var(--disp);font-weight:700;font-size:1rem;letter-spacing:.1em;text-transform:uppercase;padding:5px 14px;transform:rotate(8deg);background:rgba(255,253,249,.92)}
+  h1{font-family:var(--disp);font-weight:700;font-size:1.7rem;text-transform:uppercase;line-height:1.1;margin-bottom:8px}
+  h1 em{font-style:normal;color:var(--red)}
+  .sub{font-size:.95rem;color:var(--ink-soft);margin-bottom:18px;max-width:52ch}
+  .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+  .row:last-of-type{border-bottom:0}
+  .row .lab{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);padding-top:2px}
+  .row .val{font-weight:600;text-align:right;word-break:break-all}
+  .val.blue{color:var(--blue)}
+  .note{margin-top:16px;font-size:.85rem;color:var(--ink-soft);background:var(--paper);border-left:3px solid var(--blue);padding:10px 14px}
+  .code{margin-top:22px;font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);text-align:center}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="tape"><span>THE BUILD LAB · PAYMENT</span><span>THANK YOU</span></div>
+  <div class="stamp">Paid</div>
+  <div class="body">
+    <h1>Payment <em>received</em> ✓</h1>
+    <p class="sub">Shukriya! Aapka payment mil gaya. Hamara kaam <b>abhi shuru</b> hota hai — automation plan + workflow files aapke email par aayenge (generally <b>5 din</b> ke andar).</p>
+    <div class="row"><span class="lab">PAYMENT ID</span><span class="val blue" id="payid">—</span></div>
+    <div class="row"><span class="lab">STATUS</span><span class="val">Received — work started</span></div>
+    <div class="note">Koi sawaal ho toh isi email par reply karo: <b>joinbuildlab.in</b> · The Build Lab, Prayagraj, India</div>
+    <div class="code">THE BUILD LAB · joinbuildlab.in</div>
+  </div>
+</div>
+<script>
+  (function () {
+    var qs = new URLSearchParams(location.search);
+    var id = qs.get('razorpay_payment_id') || qs.get('payment_id') || qs.get('paymentId') || '';
+    if (id) document.getElementById('payid').textContent = id;
+  })();
+</script>
+</body>
+</html>

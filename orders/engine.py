@@ -22,6 +22,7 @@ CLI:
   python orders/engine.py --adjust SLUG "notes"
 """
 import argparse
+import base64
 import glob
 import json
 import os
@@ -31,6 +32,7 @@ import smtplib
 import subprocess
 import sys
 import time
+import urllib.request
 from email.mime.application import MIMEApplication
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
@@ -41,6 +43,67 @@ ORDERS = HERE
 MODEL = "opencode/mimo-v2.6-flash-free"
 GEN_TIMEOUT_S = 300
 OWNER_DEFAULT = "savneeshkumar446@gmail.com"
+PAY_THANKS = "https://tenjieee.github.io/business-stack/pay/thanks.html"
+
+# Offer facts (owner SOP). amount is in the smallest currency unit (paise / cents).
+OFFERS_BY_NICHE = {
+    "d2c": {"amount": 1500000, "currency": "INR", "label": "Rs 15,000",
+            "desc": "D2C Brand Setup - order updates + cart follow-up automation (5 days delivery)"},
+    "clinic": {"amount": 25000, "currency": "USD", "label": "$250",
+               "desc": "Clinic pilot - appointment reminders + follow-up automation (5 days delivery)"},
+    "agency": {"amount": 30000, "currency": "USD", "label": "$300",
+               "desc": "Agency first project - automation build (about one week)"},
+}
+
+
+def offer_for(o):
+    niche = (o.get("niche") or "").lower()
+    if "clinic" in niche or "health" in niche or "dental" in niche:
+        return "clinic", OFFERS_BY_NICHE["clinic"]
+    if "agency" in niche or "marketing" in niche:
+        return "agency", OFFERS_BY_NICHE["agency"]
+    return "d2c", OFFERS_BY_NICHE["d2c"]
+
+
+def _rzp_request(method, url, payload=None):
+    key = os.environ.get("RAZORPAY_KEY_ID", "").strip()
+    sec = os.environ.get("RAZORPAY_KEY_SECRET", "").strip()
+    if not key or not sec:
+        raise RuntimeError("RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET missing")
+    auth = base64.b64encode(f"{key}:{sec}".encode()).decode()
+    data = json.dumps(payload).encode() if payload is not None else None
+    req = urllib.request.Request(
+        url, data=data, method=method,
+        headers={"Authorization": "Basic " + auth, "Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.loads(r.read().decode())
+
+
+def create_payment_link(o):
+    """Create a Razorpay payment link for this order (per-niche offer amount)."""
+    niche_key, cfg = offer_for(o)
+    payload = {
+        "amount": cfg["amount"],
+        "currency": cfg["currency"],
+        "description": cfg["desc"],
+        "callback_url": PAY_THANKS,
+        "callback_method": "get",
+        "notes": {"slug": o.get("slug", "")[:50], "brand": (o.get("brand") or "")[:100]},
+    }
+    res = _rzp_request("POST", "https://api.razorpay.com/v1/payment_links", payload)
+    info = {
+        "link_id": res.get("id"),
+        "short_url": res.get("short_url"),
+        "label": cfg["label"],
+        "amount": cfg["amount"],
+        "currency": cfg["currency"],
+        "created_at": res.get("created_at"),
+    }
+    o["payment_link"] = info
+    o["payment_status"] = "pending"
+    o["status"] = "awaiting_payment"
+    return info
 
 VALID_NODE_TYPES = {
     "n8n-nodes-base.scheduleTrigger", "n8n-nodes-base.httpRequest", "n8n-nodes-base.gmail",
@@ -185,10 +248,14 @@ Each node: parameters (object), id (string), name (string), type (string), typeV
 Valid JSON only inside the fenced blocks."""
 
 
+def _paid(o):
+    return (o.get("payment_status") == "paid") or (o.get("status") == "paid")
+
+
 def cmd_build(slug):
     o, d = load_order(slug)
-    if not o.get("owner_build_approved"):
-        log("build not approved by owner - refusing (need --approve-build first)")
+    if not (_paid(o) or o.get("owner_build_approved")):
+        log("build BLOCKED: payment not received (payment-first policy) - nothing built")
         return 1
     dlv = os.path.join(d, "deliverable")
     os.makedirs(dlv, exist_ok=True)
@@ -329,6 +396,73 @@ def cmd_adjust(slug, notes):
     return 0
 
 
+def cmd_mark_paid(slug):
+    """Owner confirmed payment (e.g. bank/UPI). Marks paid and starts the work."""
+    o, d = load_order(slug)
+    o["payment_status"] = "paid"
+    o["status"] = "paid"
+    o["owner_build_approved"] = True
+    o.setdefault("paid_at", time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+    save_order(slug, o)
+    send_owner(f"[BuildLab] PAYMENT RECEIVED - {o.get('brand')} ({slug}) - kaam shuru",
+               f"Payment confirm ho gaya: {o.get('brand')} <{o.get('contact_email')}>\n"
+               f"Ab main order plan+workflow bana raha hoon (build). Ready hone par "
+               f"delivery ke liye aapko alag email aayega.")
+    log(f"paid: {slug} -> starting build")
+    return cmd_build(slug)
+
+
+def cmd_check_payments():
+    """Poll Razorpay payment links for awaiting_payment orders; on paid -> mark + build."""
+    for o in all_orders():
+        link = (o.get("payment_link") or {}).get("link_id")
+        if not link or _paid(o):
+            continue
+        if o.get("status") not in ("awaiting_payment", "awaiting_owner_go"):
+            continue
+        try:
+            res = _rzp_request("GET", f"https://api.razorpay.com/v1/payment_links/{link}")
+        except Exception as e:  # noqa: BLE001
+            log(f"payment check failed for {o.get('slug')}: {e}")
+            continue
+        if res.get("status") == "paid":
+            o["payment_status"] = "paid"
+            o["status"] = "paid"
+            o["owner_build_approved"] = True
+            o["paid_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+            o["amount_paid"] = res.get("amount_paid")
+            save_order(o["slug"], o)
+            log(f"PAID: {o['slug']} amount_paid={res.get('amount_paid')}")
+            send_owner(f"[BuildLab] PAYMENT RECEIVED - {o.get('brand')} ({o['slug']}) - kaam shuru",
+                       f"Razorpay link paid!\nBrand: {o.get('brand')}\nEmail: {o.get('contact_email')}\n"
+                       f"Amount paid: {res.get('amount_paid')} {o.get('payment_link', {}).get('currency', '')}\n\n"
+                       f"Ab order build hoga (plan + workflow + tests - orders.yml schedule), "
+                       f"phir delivery ke liye aapko puchha jayega.")
+            if shutil.which("opencode"):
+                try:
+                    cmd_build(o["slug"])
+                except Exception as e:  # noqa: BLE001
+                    log(f"auto-build error: {e}")
+            else:
+                log("build deferred to orders.yml --auto schedule (opencode not installed here)")
+    return 0
+
+
+def cmd_auto():
+    """Scheduled runner: build every paid order that has not been built yet."""
+    built = 0
+    for o in all_orders():
+        if _paid(o) and o.get("status") == "paid":
+            log(f"auto-build: {o.get('slug')}")
+            try:
+                cmd_build(o["slug"])
+                built += 1
+            except Exception as e:  # noqa: BLE001
+                log(f"auto-build failed for {o.get('slug')}: {e}")
+    log(f"auto: {built} built")
+    return 0
+
+
 def cmd_list():
     for o in all_orders():
         log(f"{o.get('slug')} | {o.get('brand')} | {o.get('status')} | {o.get('contact_email')}")
@@ -343,9 +477,25 @@ def main():
     ap.add_argument("--approve-delivery", metavar="SLUG")
     ap.add_argument("--deliver", metavar="SLUG")
     ap.add_argument("--adjust", nargs=2, metavar=("SLUG", "NOTES"))
+    ap.add_argument("--payment-link", metavar="SLUG")
+    ap.add_argument("--mark-paid", metavar="SLUG")
+    ap.add_argument("--check-payments", action="store_true")
+    ap.add_argument("--auto", action="store_true")
     a = ap.parse_args()
     if a.list:
         return cmd_list()
+    if a.payment_link:
+        o, d = load_order(a.payment_link)
+        info = create_payment_link(o)
+        save_order(a.payment_link, o)
+        log(f"payment link created: {info.get('short_url')} ({info.get('label')}) -> {a.payment_link}")
+        return 0
+    if a.mark_paid:
+        return cmd_mark_paid(a.mark_paid)
+    if a.check_payments:
+        return cmd_check_payments()
+    if a.auto:
+        return cmd_auto()
     if a.approve_build:
         return cmd_approve_build(a.approve_build)
     if a.build:

@@ -27,13 +27,19 @@ Workflow: `.github/workflows/outreach.yml` (daily 08:00 IST)
 6. Every 30 minutes check Gmail for replies from the last 2 days
    (`--check-replies`).
 
-## When a reply arrives
+## When a reply arrives (PAYMENT-FIRST — owner directive 2027-01-01)
 - `not_interested` → mark not_interested, never email again, one-line note.
-- `interested` → short reply draft (<100 words) using only the facts above;
-  alert Avneesh (email + Telegram) with brand, person, email, their reply,
-  draft reply, next step.
+- `interested` → create Razorpay payment link (D2C Rs 15,000 / clinic $250
+  / agency $300) + short reply asking for payment with the link (auto-sent
+  from the Gmail transactional account as a reply to their email). Alert
+  Avneesh with brand, reply, link, draft. **Kaam (build) sirf payment ke
+  baad shuru hota hai** — no payment, no work.
 - Price negotiation / contract / scope change / payment method / call →
   write NO reply; alert Avneesh as **NEEDS HUMAN**.
+- `orders/engine.py --check-payments` (every 30 min) polls the Razorpay
+  link: paid → status `paid` → owner alert → `orders.yml --auto` builds
+  (plan + workflow JSONs + tests) → owner alert "ORDER READY — deliver
+  kar du?" → delivery approval → client email.
 
 ## When Avneesh says a deal is confirmed
 - Draft invoice (client, business, scope, delivery date, amount, payment
