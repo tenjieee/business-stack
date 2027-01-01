@@ -46,15 +46,18 @@ jobs:
         run: python seo/engine.py
 
       - name: Commit pages + sitemap
+        env:
+          AGENT_PAT: ${{ secrets.AGENT_PAT }}
         run: |
           git config user.name "buildlab-bot"
           git config user.email "bot@users.noreply.github.com"
           git add jobs/seo/ sitemap.xml seo/state.json seo/keywords.json robots.txt || true
-          git diff --cached --quiet || {
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
             git commit -m "seo: new organic pages + sitemap"
-            git pull --rebase origin main
-            git push origin main
-          }
+            git push "https://x-access-token:${AGENT_PAT}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
+          fi
 
       - name: Upload artifact
         if: always()
