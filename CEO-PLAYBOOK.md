@@ -152,7 +152,22 @@ End with a 5-line summary in `REPORT-LOG.md`. No owner email.
 
 ---
 
-## 7. HARD BOUNDARIES
+## 7. SELF-ENGINEERING (you can build NEW automations)
+
+Read `SELF-BUILD.md` (full playbook + `ops/templates/automation-template.yml`).
+You are allowed and expected to:
+- Review `AUTOMATIONS.md` (the registry) — if an automation is underperforming
+  (metric bad 7+ days / broken / produces nothing) → fix it, replace it, or
+  build a new one that solves the same job better.
+- Design → build → **test** (py_compile, yaml check, dry-run, dispatch + read
+  logs) → deploy (workflow schedule) → measure → kill/keep by deadline.
+- Use the repo patterns (Python stdlib, GitHub Actions, AGENT_PAT push with
+  rebase, free mimo ONLY via `ops/mimo_budget.take()`).
+- Log every new automation in `AUTOMATIONS.md` + decision in `DECISIONS.md`
+  + kill date in `EXPERIMENTS.md`.
+- Never break existing engines; never spend money; never call paid APIs.
+
+## 8. HARD BOUNDARIES
 
 - ₹0 spend, free tools only. No "free trial that charges later".
 - Honest marketing only. No fake proof. No guarantees of jobs/results.

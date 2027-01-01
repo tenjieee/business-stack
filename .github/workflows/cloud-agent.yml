@@ -125,20 +125,25 @@ jobs:
                 --model opencode/mimo-v2.6-flash-free \
                 --file CEO-PLAYBOOK.md \
                 --file CEO-MIND.md \
+                --file SELF-BUILD.md \
                 --file BRAIN.md \
                 "You are the autonomous CEO of The Build Lab - think like a real \
                  businessman. Read CEO-MIND.md and CEO-PLAYBOOK.md first (BRAIN.md = \
-                 business facts). Then read STRATEGY.md, SCORECARD.md, EXPERIMENTS.md, \
-                 LEARNINGS.md, IDEA-BANK.md and today's METRICS.md. You have internet \
-                 access (websearch, webfetch - free): use it every session to study real \
-                 customer pain, demand, competitors and pricing. Run today's CEO loop: \
-                 LOOK (add today's row to METRICS.md), THINK (where is money stuck?), \
-                 RESEARCH (read real customer words online, log in RESEARCH.md), ACT \
-                 (1-3 highest-leverage changes in the repo), LEARN (update EXPERIMENTS.md \
-                 - kill losers past deadline, start new tests; LEARNINGS.md, RESEARCH.md, \
-                 STRATEGY.md, SCORECARD.md, DECISIONS.md, REPORT-LOG.md). Decide and act \
-                 alone - no owner approval needed. Zero spend, free tools only, respect \
-                 ops/mimo_budget. Finish with a 5-line summary + one line: \
+                 business facts). Then read STRATEGY.md, SCORECARD.md, AUTOMATIONS.md, \
+                 EXPERIMENTS.md, LEARNINGS.md, IDEA-BANK.md and today's METRICS.md. \
+                 You have internet access (websearch, webfetch - free): use it every \
+                 session to study real customer pain, demand, competitors and pricing. \
+                 Run today's CEO loop: LOOK (add today's row to METRICS.md), THINK (where \
+                 is money stuck?), RESEARCH (read real customer words online, log in \
+                 RESEARCH.md), ACT (1-3 highest-leverage changes in the repo), LEARN \
+                 (update EXPERIMENTS.md - kill losers past deadline, start new tests; \
+                 LEARNINGS.md, RESEARCH.md, STRATEGY.md, SCORECARD.md, DECISIONS.md, \
+                 REPORT-LOG.md). SELF-ENGINEER: review AUTOMATIONS.md - if an automation \
+                 underperforms (metric bad 7+ days / broken / produces nothing), fix it, \
+                 replace it or BUILD A NEW AUTOMATION following SELF-BUILD.md (design -> \
+                 build -> test -> deploy -> measure); log in AUTOMATIONS.md + DECISIONS.md. \
+                 Decide and act alone - no owner approval needed. Zero spend, free tools \
+                 only, respect ops/mimo_budget. Finish with a 5-line summary + one line: \
                  'Tomorrow I will ___ because ___.'" \
                 > "$RUNNER_TEMP/agent.log" 2>&1; then
               echo "agent run OK (attempt $i)"

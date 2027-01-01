@@ -1,0 +1,67 @@
+# Buildlab — new automation workflow TEMPLATE
+# Copy this to .github/workflows/<your-name>.yml, adjust names + cron + run step.
+# Rules: checkout persist-credentials false; push via AGENT_PAT with rebase;
+# cron + workflow_dispatch; timeout <= 30 min; never touch other engines' state.
+name: NEW-AUTOMATION-NAME
+
+on:
+  schedule:
+    - cron: '0 6 * * *'    # e.g. 11:30 IST - pick a slot with no other workflow
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'run | dry-run'
+        required: false
+        default: 'run'
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # Only needed if the new automation calls free mimo:
+      # - setup-node v4 (node 22) -> npm install -g @opencode/cli -> import OPENCODE_AUTH
+
+      - name: Load creds (only what you need)
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          # APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          # RAZORPAY_KEY_ID: ${{ secrets.RAZORPAY_KEY_ID }}
+          # RAZORPAY_KEY_SECRET: ${{ secrets.RAZORPAY_KEY_SECRET }}
+        run: |
+          {
+            echo "GMAIL_USER=$GMAIL_USER"
+            echo "GMAIL_APP_PASSWORD=$GMAIL_APP_PASSWORD"
+          } >> "$GITHUB_ENV"
+
+      - name: Run
+        run: python <path-to-your-script.py>
+
+      - name: Persist state (AGENT_PAT + rebase before push)
+        if: always()
+        env:
+          AGENT_PAT: ${{ secrets.AGENT_PAT }}
+        run: |
+          git config user.name "buildlab-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add <your-state-dir>/ || true
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "new-automation: state"
+            git pull --rebase "https://x-access-token:${AGENT_PAT}@github.com/${GITHUB_REPOSITORY}.git" main || git rebase --abort || true
+            git push "https://x-access-token:${AGENT_PAT}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
+          fi
