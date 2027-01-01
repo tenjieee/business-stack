@@ -6,3 +6,7 @@ node_modules/
 
 # purchased n8n pack - local reference only, never publish (license = use, not redistribute)
 automation-library/
+
+# outreach sheet mirror must be public for the Google Sheet IMPORTDATA
+!outreach/prospects.csv
+outreach/__pycache__/
