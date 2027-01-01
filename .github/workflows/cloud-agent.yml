@@ -86,14 +86,32 @@ jobs:
           } >> "$GITHUB_ENV"
           echo "Runtime .env written ($(grep -c '=' .env) keys)."
 
+      # Free mimo must be reachable BEFORE the 20-min agent clock starts.
+      # The 2027-01-01 outage was a region gate ("This model is not available
+      # in your country") from the US runner IP; the same model verified
+      # working direct from that IP hours later, so the gate flaps. Retry
+      # briefly to ride out flaps, then fail fast with a clear error.
+      - name: Preflight - free mimo reachable?
+        run: |
+          for i in 1 2 3; do
+            if opencode run --archived -m opencode/mimo-v2.6-flash-free \
+                "Reply with exactly: OK" > "$RUNNER_TEMP/preflight.log" 2>&1; then
+              echo "preflight OK (attempt $i)"
+              exit 0
+            fi
+            echo "--- preflight attempt $i failed ---"
+            cat "$RUNNER_TEMP/preflight.log"
+            [ "$i" -lt 3 ] && sleep 45
+          done
+          echo "::error::free mimo unreachable from runner after 3 attempts"
+          exit 1
+
       - name: Run business agent (BRAIN.md)
         run: |
-          # Model pinned: the default free model (opencode/mimo-v2.6-flash-free)
-          # returns "This model is not available in your country" from GitHub's
-          # US runners, which killed the daily agent on 2027-01-01. The
-          # opencode-go provider serves the same model and works from US IPs.
+          # Free model pinned per owner: opencode/mimo-v2.6-flash-free.
+          # Verified direct from the US runner on 2027-01-01 (no proxy needed).
           opencode run --auto --archived \
-            --model opencode-go/mimo-v2.6-flash \
+            --model opencode/mimo-v2.6-flash-free \
             --file BRAIN.md \
             "Execute the daily checklist in BRAIN.md now. Work through it in \
              order, log every action to REPORT-LOG.md, append anything \
