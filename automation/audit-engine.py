@@ -117,15 +117,32 @@ SECTIONS (exact order)
 Keep total length 900-1300 words. Be specific and useful, never generic filler."""
 
 
+def _find_opencode():
+    """Resolve the opencode binary cross-platform (Windows npm shims vs Linux)."""
+    for name in ("opencode.exe", "opencode.cmd", "opencode"):
+        p = shutil.which(name)
+        if p:
+            return p
+    appdata = os.environ.get("APPDATA")
+    if appdata:  # npm global install without .exe in PATH
+        cand = os.path.join(appdata, "npm", "node_modules",
+                            "@opencode", "cli", "bin", "opencode.exe")
+        if os.path.exists(cand):
+            return cand
+    return "opencode"
+
+
 def run_mimo(prompt, timeout=GEN_TIMEOUT_S):
     last_err = None
+    exe = _find_opencode()
     for attempt in range(1, GEN_ATTEMPTS + 1):
         try:
             log(f"generating (attempt {attempt}/{GEN_ATTEMPTS})...")
             proc = subprocess.run(
-                ["opencode", "run", "--archived", "-m", MODEL, prompt],
-                capture_output=True, text=True, timeout=timeout,
+                [exe, "run", "--archived", "-m", MODEL, prompt],
+                capture_output=True, timeout=timeout,
                 cwd=os.path.dirname(HERE),
+                encoding="utf-8", errors="replace",
             )
             out = (proc.stdout or "").strip()
             if proc.returncode == 0 and len(out) > 400:

@@ -3,3 +3,6 @@
 node_modules/
 .npm/
 *.log
+
+# purchased n8n pack - local reference only, never publish (license = use, not redistribute)
+automation-library/
