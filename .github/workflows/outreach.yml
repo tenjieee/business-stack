@@ -2,11 +2,12 @@ name: outreach
 
 on:
   schedule:
-    - cron: '30 2 * * *'   # 08:00 IST daily - prepare up to 15 drafts for approval
+    - cron: '30 2 * * *'   # 08:00 IST daily - draft + auto-send (15 emails)
+    - cron: '30 4 * * *'   # 10:00 IST daily - follow-ups (day 3 / day 7) if no reply
   workflow_dispatch:
     inputs:
       action:
-        description: 'draft | send | check-replies'
+        description: 'draft | send | followup | check-replies'
         required: false
         default: 'draft'
       date:
@@ -53,12 +54,18 @@ jobs:
 
       - name: Run outreach
         run: |
+          if [ "${{ github.event.schedule }}" = "30 4 * * *" ]; then
+            python outreach/engine.py --followup
+            exit 0
+          fi
           ACT="${{ github.event.inputs.action }}"
           ACT="${ACT:-draft}"
           if [ "$ACT" = "send" ]; then
             python outreach/engine.py --send ${{ github.event.inputs.date }}
           elif [ "$ACT" = "check-replies" ]; then
             python outreach/engine.py --check-replies
+          elif [ "$ACT" = "followup" ]; then
+            python outreach/engine.py --followup
           else
             # owner directive 2027-01-01: no approval gate - draft + send automatically
             python outreach/engine.py --draft

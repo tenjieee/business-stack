@@ -26,7 +26,13 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "social proof & UGC review integration + rich-snippet & PDP conversion optimization",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "alt_emails": [
+      "support@99wholesale.com"
+    ],
+    "best_email_found": "support@99wholesale.com",
+    "best_email_ctx": "f receiving our marketing emails. to stop receiving our promotional emails, please email (support@99wholesale.com). it may take about 3 days to process your request. even if you opt out of getting mar",
+    "enriched": true
   },
   {
     "name": "",
@@ -55,7 +61,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + out-of-stock waitlist & alternative-item routing",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "alt_emails": [],
+    "best_email_found": "",
+    "best_email_ctx": "",
+    "enriched": true
   },
   {
     "name": "",
@@ -83,7 +93,15 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "social proof & UGC review integration + rich-snippet & PDP conversion optimization",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "alt_emails": [
+      "contact@armafperfume.com",
+      "ecom.multiimport@gmail.com",
+      "your@email.com"
+    ],
+    "best_email_found": "contact@armafperfume.com",
+    "best_email_ctx": "cial-media-logos-6/512/112-gmail_email_mail-512.png\"> <a style=\"color:white\" href=\"mailto:contact@armafperfume.com\"> contact@armafperfume.com </a><br> <br> follow us</p> </div> <ul c",
+    "enriched": true
   },
   {
     "name": "",
@@ -111,14 +129,18 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "social proof & UGC review integration + rich-snippet & PDP conversion optimization",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "",
+    "best_email_ctx": ""
   },
   {
     "name": "",
     "business": "Aukerajewellery",
     "niche": "D2C e-commerce",
     "city": "",
-    "email": "contact@aukerajewellery.com",
+    "email": "hello@aukerajewellery.com",
     "website": "https://aukerajewellery.com",
     "problem_seen": "Noticed Aukera Jewellery (250+ products, median 71,690.06 INR) has no dedicated product-review widget detected on the storefront and is missing structured Product/AggregateRating schema on product pages — usually a quick win for social proof & UGC review integration + rich-snippet & PDP conversion optimization without increasing ad spend.",
     "status": "new",
@@ -139,7 +161,14 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "social proof & UGC review integration + rich-snippet & PDP conversion optimization",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [
+      "hello@aukerajewellery.com",
+      "contact@aukerajewellery.com"
+    ],
+    "best_email_found": "hello@aukerajewellery.com",
+    "best_email_ctx": " \"contacttype\": \"customer service\", \"telephone\": \"+91 9035454656\", \"email\": \"hello@aukerajewellery.com\", \"areaserved\": \"in\", \"availablelanguage\": [ \"english\" ] },"
   },
   {
     "name": "",
@@ -167,7 +196,13 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "social proof & UGC review integration + rich-snippet & PDP conversion optimization",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [
+      "customercare@axorhelmets.com"
+    ],
+    "best_email_found": "customercare@axorhelmets.com",
+    "best_email_ctx": " no. 342, bemciel industrial estate, udyambag, belgaum - 590 008 karnataka, india. email: customercare@axorhelmets.com contact no: 7901014646 axor helmets manufactured by: vega auto accessories limite"
   },
   {
     "name": "",
@@ -195,7 +230,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + out-of-stock waitlist & alternative-item routing",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "",
+    "best_email_ctx": ""
   },
   {
     "name": "",
@@ -224,7 +263,14 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + out-of-stock waitlist & alternative-item routing",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [
+      "care@bblunt.com",
+      "files@quinn-live.bundle.js"
+    ],
+    "best_email_found": "care@bblunt.com",
+    "best_email_ctx": "hone\": \"+91-8901555444\", \"contacttype\": \"customer service\", \"email\": \"care@bblunt.com\" } ], \"address\": { \"@type\": \"postaladdress\", \"streeta"
   },
   {
     "name": "",
@@ -253,14 +299,20 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "social proof & UGC review integration + rich-snippet & PDP conversion optimization",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [
+      "updates@alerts.birkenstock.com"
+    ],
+    "best_email_found": "updates@alerts.birkenstock.com",
+    "best_email_ctx": "ps://www.birkenstock.in\", shop_domain: \"www.birkenstock.in\", shop_email: \"updates@alerts.birkenstock.com\", shop_money_format: \"₹{{amount}}\", shop_name: \"birkenstock\", cur"
   },
   {
     "name": "",
     "business": "Bluetokaicoffee",
     "niche": "D2C e-commerce",
     "city": "",
-    "email": "emandate@bluetokaicoffee.com",
+    "email": "getcoffee@bluetokaicoffee.com",
     "website": "https://bluetokaicoffee.com",
     "problem_seen": "Noticed Blue Tokai Coffee Roasters (200 products, median 2,550.00 INR) has no dedicated product-review widget detected on the storefront and has 30.0% of catalog items out of stock without recovery nudges — usually a quick win for social proof & UGC review integration + out-of-stock waitlist & alternative-item routing without increasing ad spend.",
     "status": "new",
@@ -279,7 +331,14 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "social proof & UGC review integration + out-of-stock waitlist & alternative-item routing",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [
+      "getcoffee@bluetokaicoffee.com",
+      "emandate@bluetokaicoffee.com"
+    ],
+    "best_email_found": "getcoffee@bluetokaicoffee.com",
+    "best_email_ctx": "br> call <a href=\"tel:+91 96060 47077\">+91 96060 47077</a> or email us at <a href=\"mailto:getcoffee@bluetokaicoffee.com\">getcoffee@bluetokaicoffee.com</a> <br> available 9:00 am to 6:00 pm (ist), all "
   },
   {
     "name": "",
@@ -307,7 +366,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + out-of-stock waitlist & alternative-item routing",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "",
+    "best_email_ctx": ""
   },
   {
     "name": "",
@@ -336,7 +399,13 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + out-of-stock waitlist & alternative-item routing",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [
+      "support@cahoot.in"
+    ],
+    "best_email_found": "support@cahoot.in",
+    "best_email_ctx": " shop_url: \"https://cahoot.in\", shop_domain: \"cahoot.in\", shop_email: \"support@cahoot.in\", shop_money_format: \"₹{{amount_no_decimals}}\", shop_name: \"cahoot\", "
   },
   {
     "name": "",
@@ -365,7 +434,11 @@
       "MULTI_CHANNEL_ADS_NO_ATTRIBUTION"
     ],
     "pitch_angle": "social proof & UGC review integration + rich-snippet & PDP conversion optimization",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "",
+    "best_email_ctx": ""
   },
   {
     "name": "",
@@ -393,7 +466,15 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "social proof & UGC review integration + rich-snippet & PDP conversion optimization",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [
+      "bazaar@chaayos.com",
+      "letstalk@chaayos.com",
+      "ecom@chaayos.com"
+    ],
+    "best_email_found": "bazaar@chaayos.com",
+    "best_email_ctx": "\"https://chaayos.com\"; var __wzrk_shop_domain = \"chaayos.com\"; var __wzrk_shop_email = \"bazaar@chaayos.com\"; var __wzrk_shop_money_format = \"₹ {{amount_no_decimals}}\"; var __wzrk_shop_name =\"cha"
   },
   {
     "name": "",
@@ -422,7 +503,14 @@
       "MULTI_CHANNEL_ADS_NO_ATTRIBUTION"
     ],
     "pitch_angle": "social proof & UGC review integration + rich-snippet & PDP conversion optimization",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [
+      "customercare@chapter2drip.com",
+      "customercare@chapter2drip.comworking"
+    ],
+    "best_email_found": "customercare@chapter2drip.com",
+    "best_email_ctx": "ctpoint\": [{ \"@type\": \"contactpoint\", \"contacttype\": \"customer service\",\"email\": \"customercare@chapter2drip.com\", \"areaserved\": \"in\", \"availablelanguage\": [\"en\"] }]} </script><script type=\"ap"
   },
   {
     "name": "",
@@ -450,7 +538,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "social proof & UGC review integration + rich-snippet & PDP conversion optimization",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "",
+    "best_email_ctx": ""
   },
   {
     "name": "",
@@ -479,7 +571,13 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "social proof & UGC review integration + rich-snippet & PDP conversion optimization",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [
+      "cfonline.customersupport@comfortfactory.in"
+    ],
+    "best_email_found": "cfonline.customersupport@comfortfactory.in",
+    "best_email_ctx": " > <p><strong>contact info</strong><br/>+91 9249524744<br/><strong>email: </strong>cfonline.customersupport@comfortfactory.in</p><h5><strong>manufactured & marketed by:</strong><br/>comfort factory (o"
   },
   {
     "name": "",
@@ -507,14 +605,20 @@
       "MISSING_LOYALTY_PROGRAM"
     ],
     "pitch_angle": "social proof & UGC review integration + rich-snippet & PDP conversion optimization",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [
+      "projectcosmos2024@gmail.com"
+    ],
+    "best_email_found": "projectcosmos2024@gmail.com",
+    "best_email_ctx": "_embed/f3e7ca1d-2d5a-45a7-97dd-2fd45843acef --> <!-- begin verification for merchant id projectcosmos2024@gmail.com:5343792611 --> <meta name=\"google-site-verification\" content=\"epwmoybbttleljbz-nuo4k"
   },
   {
     "name": "",
     "business": "Cottonworld",
     "niche": "D2C e-commerce",
     "city": "",
-    "email": "customercare@cottonworld.net",
+    "email": "partners@cottonworld.net",
     "website": "https://cottonworld.net",
     "problem_seen": "Noticed cottonworld.net (250+ products, median 2,241.00 INR) has no dedicated product-review widget detected on the storefront and is missing structured Product/AggregateRating schema on product pages — usually a quick win for social proof & UGC review integration + rich-snippet & PDP conversion optimization without increasing ad spend.",
     "status": "new",
@@ -536,7 +640,16 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "social proof & UGC review integration + rich-snippet & PDP conversion optimization",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [
+      "partners@cottonworld.net",
+      "hrcottonworld@gmail.com",
+      "customercare@cottonworld.net",
+      "support@cottonworld.net"
+    ],
+    "best_email_found": "partners@cottonworld.net",
+    "best_email_ctx": " <a class=\"ch-item__link\" href=\"mailto:partners@cottonworld.net\" > <span class=\"ch-item__link-text\">par"
   },
   {
     "name": "",
@@ -564,7 +677,11 @@
       "MULTI_CHANNEL_ADS_NO_ATTRIBUTION"
     ],
     "pitch_angle": "social proof & UGC review integration + rich-snippet & PDP conversion optimization",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "care@crepdogcrew.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -593,7 +710,11 @@
       "MULTI_CHANNEL_ADS_NO_ATTRIBUTION"
     ],
     "pitch_angle": "social proof & UGC review integration + rich-snippet & PDP conversion optimization",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "info.daivikindia@gmail.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -621,7 +742,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "social proof & UGC review integration + rich-snippet & PDP conversion optimization",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "recruitment@damilano.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -650,7 +775,11 @@
       "MULTI_CHANNEL_ADS_NO_ATTRIBUTION"
     ],
     "pitch_angle": "social proof & UGC review integration + rich-snippet & PDP conversion optimization",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "customercare@dashanddot.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -677,7 +806,11 @@
       "MULTI_CHANNEL_ADS_NO_ATTRIBUTION"
     ],
     "pitch_angle": "social proof & UGC review integration + rich-snippet & PDP conversion optimization",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "delhiwatchco@outlook.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -706,7 +839,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "social proof & UGC review integration + rich-snippet & PDP conversion optimization",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@divinehindu.in",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -734,7 +871,11 @@
       "MISSING_LOYALTY_PROGRAM"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + out-of-stock waitlist & alternative-item routing",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@drsheths.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -763,7 +904,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "social proof & UGC review integration + rich-snippet & PDP conversion optimization",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "customercare@nureca.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -791,7 +936,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "social proof & UGC review integration + out-of-stock waitlist & alternative-item routing",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "hello@durexindiawos.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -819,7 +968,11 @@
       "MULTI_CHANNEL_ADS_NO_ATTRIBUTION"
     ],
     "pitch_angle": "social proof & UGC review integration + out-of-stock waitlist & alternative-item routing",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "ks-customercare.in@franke.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -847,7 +1000,11 @@
       "MISSING_LOYALTY_PROGRAM"
     ],
     "pitch_angle": "social proof & UGC review integration + rich-snippet & PDP conversion optimization",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "care@faridagupta.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -876,14 +1033,18 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + out-of-stock waitlist & alternative-item routing",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "care@forever52.in",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
     "business": "Foxtale",
     "niche": "D2C e-commerce",
     "city": "",
-    "email": "info@foxtale.in",
+    "email": "privacypolicy@foxtale.in",
     "website": "https://foxtale.in",
     "problem_seen": "Noticed foxtale.in (250+ products, median 329.00 INR) has no dedicated product-review widget detected on the storefront and is missing structured Product/AggregateRating schema on product pages — usually a quick win for social proof & UGC review integration + rich-snippet & PDP conversion optimization without increasing ad spend.",
     "status": "new",
@@ -903,7 +1064,14 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "social proof & UGC review integration + rich-snippet & PDP conversion optimization",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [
+      "privacypolicy@foxtale.in",
+      "info@foxtale.in"
+    ],
+    "best_email_found": "privacypolicy@foxtale.in",
+    "best_email_ctx": "can withdraw your consent, as per this policy where applicable, by sending an email to <i>privacypolicy@foxtale.in</i>.</p> <p>we may also collect and/or generate anonymized and aggregated information"
   },
   {
     "name": "",
@@ -931,7 +1099,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "social proof & UGC review integration + rich-snippet & PDP conversion optimization",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "contact@frenchcrown.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -961,7 +1133,11 @@
       "MULTI_CHANNEL_ADS_NO_ATTRIBUTION"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + out-of-stock waitlist & alternative-item routing",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@fubs.in",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -991,7 +1167,11 @@
       "MULTI_CHANNEL_ADS_NO_ATTRIBUTION"
     ],
     "pitch_angle": "social proof & UGC review integration + rich-snippet & PDP conversion optimization",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "sales@funcorp.in",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -1020,7 +1200,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + out-of-stock waitlist & alternative-item routing",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@gharsoaps.in",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -1048,7 +1232,11 @@
       "MULTI_CHANNEL_ADS_NO_ATTRIBUTION"
     ],
     "pitch_angle": "social proof & UGC review integration + rich-snippet & PDP conversion optimization",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "help@warriorworld.in",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -1077,7 +1265,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + out-of-stock waitlist & alternative-item routing",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "infocare@boltt.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -1105,7 +1297,11 @@
       "MISSING_LOYALTY_PROGRAM"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + out-of-stock waitlist & alternative-item routing",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "hello@bevzilla.co",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -1133,7 +1329,11 @@
       "MISSING_LOYALTY_PROGRAM"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + out-of-stock waitlist & alternative-item routing",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "care@crocodileindia.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -1161,7 +1361,11 @@
       "MULTI_CHANNEL_ADS_NO_ATTRIBUTION"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + out-of-stock waitlist & alternative-item routing",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "care@everstylish.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -1190,7 +1394,11 @@
       "MULTI_CHANNEL_ADS_NO_ATTRIBUTION"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + out-of-stock waitlist & alternative-item routing",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "care@fridaycharm.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -1217,7 +1425,11 @@
       "MISSING_LOYALTY_PROGRAM"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + out-of-stock waitlist & alternative-item routing",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "operations@littleboxindia.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -1244,7 +1456,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + out-of-stock waitlist & alternative-item routing",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@alpinohealthfoods.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -1271,7 +1487,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "out-of-stock waitlist & alternative-item routing + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "care@aqualogica.in",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -1298,7 +1518,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + out-of-stock waitlist & alternative-item routing",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "customercare@arakuoriginals.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -1325,7 +1549,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + out-of-stock waitlist & alternative-item routing",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@atomberg.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -1352,7 +1580,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + out-of-stock waitlist & alternative-item routing",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@attrangi.in",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -1381,7 +1613,11 @@
       "MULTI_CHANNEL_ADS_NO_ATTRIBUTION"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "buyatbanarasee@gmail.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -1410,7 +1646,11 @@
       "MULTI_CHANNEL_ADS_NO_ATTRIBUTION"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@banjaaran.in",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -1439,7 +1679,11 @@
       "MULTI_CHANNEL_ADS_NO_ATTRIBUTION"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + out-of-stock waitlist & alternative-item routing",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "contact@blfabric.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -1467,7 +1711,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + out-of-stock waitlist & alternative-item routing",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "careers@imaginemarketingindia.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -1493,7 +1741,11 @@
       "MISSING_LOYALTY_PROGRAM"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "hello@bombaymusk.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -1521,7 +1773,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@bullionknot.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -1550,7 +1806,11 @@
       "MULTI_CHANNEL_ADS_NO_ATTRIBUTION"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + out-of-stock waitlist & alternative-item routing",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@casekaro.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -1577,7 +1837,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "out-of-stock waitlist & alternative-item routing + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "help@chumbak.in",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -1605,7 +1869,11 @@
       "MULTI_CHANNEL_ADS_NO_ATTRIBUTION"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + out-of-stock waitlist & alternative-item routing",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "customercare@conceptkart.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -1632,7 +1900,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + out-of-stock waitlist & alternative-item routing",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@crossbeats.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -1659,7 +1931,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + out-of-stock waitlist & alternative-item routing",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "info@cureveda.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -1688,7 +1964,11 @@
       "MULTI_CHANNEL_ADS_NO_ATTRIBUTION"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + out-of-stock waitlist & alternative-item routing",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@dermatics.in",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -1716,7 +1996,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + out-of-stock waitlist & alternative-item routing",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "info@digitek.net.in",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -1745,7 +2029,11 @@
       "MULTI_CHANNEL_ADS_NO_ATTRIBUTION"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + out-of-stock waitlist & alternative-item routing",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@djiindiashop.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -1773,7 +2061,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@faebeauty.in",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -1801,7 +2093,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + out-of-stock waitlist & alternative-item routing",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@fausto.in",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -1829,7 +2125,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "help@finelegends.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -1858,7 +2158,11 @@
       "MULTI_CHANNEL_ADS_NO_ATTRIBUTION"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + out-of-stock waitlist & alternative-item routing",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@fugazee.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -1885,7 +2189,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + out-of-stock waitlist & alternative-item routing",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@genrage.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -1912,7 +2220,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "social proof & UGC review integration + rich-snippet & PDP conversion optimization",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@cubelelo.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -1938,7 +2250,11 @@
       "NO_EMAIL_POPUP_OR_CAPTURE_DETECTED"
     ],
     "pitch_angle": "social proof & UGC review integration + rich-snippet & PDP conversion optimization",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "info@getinnergize.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -1965,7 +2281,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + out-of-stock waitlist & alternative-item routing",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@emma-sleep.in",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -1992,7 +2312,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + out-of-stock waitlist & alternative-item routing",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "bose_support@servify.in",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -2018,7 +2342,11 @@
       "MISSING_LOYALTY_PROGRAM"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + out-of-stock waitlist & alternative-item routing",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "care@ambraneindia.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -2045,7 +2373,11 @@
       "MISSING_LOYALTY_PROGRAM"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + out-of-stock waitlist & alternative-item routing",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "cares@belvish.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -2071,7 +2403,11 @@
       "MISSING_LOYALTY_PROGRAM"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + out-of-stock waitlist & alternative-item routing",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "chat@bombaysweetshop.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -2097,7 +2433,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "digital1.bonjour@gmail.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -2123,7 +2463,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@dekorcompany.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -2149,7 +2493,11 @@
       "MISSING_LOYALTY_PROGRAM"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "sales@etchcraftemporium.in",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -2176,7 +2524,11 @@
       "MISSING_LOYALTY_PROGRAM"
     ],
     "pitch_angle": "out-of-stock waitlist & alternative-item routing",
-    "source": "apify-clearpath-IN"
+    "source": "apify-clearpath-IN",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "care@thedermaco.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -2200,7 +2552,11 @@
       "MISSING_PRODUCT_RATING_SCHEMA"
     ],
     "pitch_angle": "social proof & UGC review integration + rich-snippet & PDP conversion optimization",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@bugario.in",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -2225,7 +2581,11 @@
       "MISSING_PRODUCT_RATING_SCHEMA"
     ],
     "pitch_angle": "social proof & UGC review integration + rich-snippet & PDP conversion optimization",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "care@fikn.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -2252,7 +2612,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@5feet11.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -2279,7 +2643,11 @@
       "MULTI_CHANNEL_ADS_NO_ATTRIBUTION"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "info@aachho.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -2306,7 +2674,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "help@acwo.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -2333,7 +2705,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "out-of-stock waitlist & alternative-item routing + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "info@adilqadri.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -2361,7 +2737,11 @@
       "AI_SEARCH_CRAWLERS_BLOCKED"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@adorebypriyanka.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -2386,7 +2766,11 @@
       "MISSING_LOYALTY_PROGRAM"
     ],
     "pitch_angle": "AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "contact@agarolifestyle.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -2413,7 +2797,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "care@amalfa.in",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -2440,7 +2828,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "out-of-stock waitlist & alternative-item routing + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@argoswatch.in",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -2467,7 +2859,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "info@asitisnutrition.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -2493,7 +2889,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support.store@astrotalk.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -2520,7 +2920,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@avimeeherbal.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -2545,7 +2949,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "crm@baccabucci.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -2572,7 +2980,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@baidyanathayurved.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -2599,7 +3011,11 @@
       "MULTI_CHANNEL_ADS_NO_ATTRIBUTION"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "bakeyy.india@gmail.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -2625,7 +3041,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "hiring@bananaclub.co.in",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -2653,7 +3073,11 @@
       "AI_SEARCH_CRAWLERS_BLOCKED"
     ],
     "pitch_angle": "out-of-stock waitlist & alternative-item routing + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "care@beastlife.in",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -2678,7 +3102,11 @@
       "MISSING_LOYALTY_PROGRAM"
     ],
     "pitch_angle": "AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@blabliblulife.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -2704,7 +3132,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@blingqueen.in",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -2730,7 +3162,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "hi@myblissclub.in",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -2758,7 +3194,11 @@
       "MULTI_CHANNEL_ADS_NO_ATTRIBUTION"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "admin@budhshiv.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -2785,7 +3225,11 @@
       "MULTI_CHANNEL_ADS_NO_ATTRIBUTION"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "help@buyindusvalley.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -2811,7 +3255,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "customercare@buyniconi.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -2837,7 +3285,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "out-of-stock waitlist & alternative-item routing + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "customercare@campusshoes.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -2863,7 +3315,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@cantabilshop.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -2890,7 +3346,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@caratbazaar.in",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -2917,7 +3377,11 @@
       "MULTI_CHANNEL_ADS_NO_ATTRIBUTION"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@casence.in",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -2944,7 +3408,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "help@clayco.in",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -2970,7 +3438,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "help@coveritup.in",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -2997,7 +3469,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@crazymonk.in",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -3023,7 +3499,13 @@
       "MULTI_CHANNEL_ADS_NO_ATTRIBUTION"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [
+      "consumer.support@crompton.co.in"
+    ],
+    "best_email_found": "consumer.support@crompton.co.in",
+    "best_email_ctx": "ed\": \"in\" }, { \"@type\": \"contactpoint\", \"email\": \"consumer.support@crompton.co.in\", \"contacttype\": \"customer support\", \"areaserved\": \"in\", "
   },
   {
     "name": "",
@@ -3050,7 +3532,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "care@dennison.in",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -3077,7 +3563,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "care@deodap.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -3104,7 +3594,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "customercare@dermatouch.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -3132,7 +3626,11 @@
       "MULTI_CHANNEL_ADS_NO_ATTRIBUTION"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "care@drvaidyas.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -3159,7 +3657,11 @@
       "MULTI_CHANNEL_ADS_NO_ATTRIBUTION"
     ],
     "pitch_angle": "out-of-stock waitlist & alternative-item routing + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@earthrhythm.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -3186,7 +3688,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "care@elko.in",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -3213,7 +3719,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@embercookware.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -3241,7 +3751,11 @@
       "MULTI_CHANNEL_ADS_NO_ATTRIBUTION"
     ],
     "pitch_angle": "out-of-stock waitlist & alternative-item routing + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "care@fuaark.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -3269,7 +3783,11 @@
       "MULTI_CHANNEL_ADS_NO_ATTRIBUTION"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@gadgetshieldz.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -3295,7 +3813,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "sales@gemsmantra.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -3322,7 +3844,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "corporatesales@hidesign.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -3350,7 +3876,11 @@
       "MULTI_CHANNEL_ADS_NO_ATTRIBUTION"
     ],
     "pitch_angle": "AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "chat@innovist.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -3377,7 +3907,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "woot@mcaffeine.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -3402,7 +3936,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "hello@mywishcare.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -3428,7 +3966,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "care@nobero.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -3454,7 +3996,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + AOV lift via cart-drawer upsells",
-    "source": "apify-clearpath-IN"
+    "source": "apify-clearpath-IN",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "hello@discoverpilgrim.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -3480,7 +4026,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + AOV lift via cart-drawer upsells",
-    "source": "apify-clearpath-IN"
+    "source": "apify-clearpath-IN",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "hello@plumgoodness.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -3508,7 +4058,11 @@
       "MULTI_CHANNEL_ADS_NO_ATTRIBUTION"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + AOV lift via cart-drawer upsells",
-    "source": "apify-clearpath-IN"
+    "source": "apify-clearpath-IN",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "hi@reneecosmetics.in",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -3536,7 +4090,11 @@
       "MULTI_CHANNEL_ADS_NO_ATTRIBUTION"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@thebearhouse.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -3562,7 +4120,11 @@
       "MISSING_LOYALTY_PROGRAM"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "veirdo@yahoo.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -3587,7 +4149,11 @@
       "MISSING_ECOMMERCE_HELPDESK"
     ],
     "pitch_angle": "out-of-stock waitlist & alternative-item routing",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "contact@bluetyga.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -3615,7 +4181,11 @@
       "MULTI_CHANNEL_ADS_NO_ATTRIBUTION"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization + out-of-stock waitlist & alternative-item routing",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@overlaysclothing.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -3640,7 +4210,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "out-of-stock waitlist & alternative-item routing + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "hello@brownliving.in",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -3665,7 +4239,11 @@
       "MISSING_LOYALTY_PROGRAM"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "orders@bunai.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -3689,7 +4267,11 @@
       "MISSING_LOYALTY_PROGRAM"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "contact@cavaathleisure.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -3715,7 +4297,11 @@
       "MISSING_LOYALTY_PROGRAM"
     ],
     "pitch_angle": "out-of-stock waitlist & alternative-item routing",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "hello@cellbell.in",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -3741,7 +4327,11 @@
       "MISSING_LOYALTY_PROGRAM"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "enquiry@deyga.in",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -3766,7 +4356,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "out-of-stock waitlist & alternative-item routing + AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@fabindia.net",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -3792,7 +4386,11 @@
       "MISSING_LOYALTY_PROGRAM"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@fraganote.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -3818,7 +4416,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "info@arata.in",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -3844,7 +4446,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@babli.in",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -3870,7 +4476,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "customercare@brillarescience.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -3896,7 +4506,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "hello@capesindia.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -3921,7 +4535,11 @@
       "AI_SEARCH_CRAWLERS_BLOCKED"
     ],
     "pitch_angle": "AOV lift via cart-drawer upsells",
-    "source": "apify-clearpath-IN"
+    "source": "apify-clearpath-IN",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "care@dotandkey.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -3947,7 +4565,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@duroflexworld.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -3974,7 +4596,11 @@
       "MULTI_CHANNEL_ADS_NO_ATTRIBUTION"
     ],
     "pitch_angle": "AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "care@earthful.me",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -4000,7 +4626,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@getnovora.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -4025,7 +4655,11 @@
       "MISSING_LOYALTY_PROGRAM"
     ],
     "pitch_angle": "rich-snippet & PDP conversion optimization",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@flomattress.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -4049,7 +4683,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "info@dirtsstore.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -4075,7 +4713,11 @@
       "MISSING_LLMS_TXT"
     ],
     "pitch_angle": "AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "cares@daburshop.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -4097,7 +4739,11 @@
       "MISSING_SUBSCRIPTION_APP"
     ],
     "pitch_angle": "AOV lift via cart-drawer upsells",
-    "source": "audit-actor-harvest"
+    "source": "audit-actor-harvest",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "help@beminimalist.co",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -4116,7 +4762,11 @@
     "tier": "",
     "leak_flags": [],
     "pitch_angle": "",
-    "source": "apify-clearpath-IN"
+    "source": "apify-clearpath-IN",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "collabs@beardo.in",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -4135,7 +4785,11 @@
     "tier": "",
     "leak_flags": [],
     "pitch_angle": "",
-    "source": "apify-clearpath-IN"
+    "source": "apify-clearpath-IN",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "shop@bellavitaorganic.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -4154,7 +4808,11 @@
     "tier": "",
     "leak_flags": [],
     "pitch_angle": "",
-    "source": "apify-clearpath-IN"
+    "source": "apify-clearpath-IN",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "care@bombayshavingcompany.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -4173,14 +4831,18 @@
     "tier": "",
     "leak_flags": [],
     "pitch_angle": "",
-    "source": "apify-clearpath-IN"
+    "source": "apify-clearpath-IN",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "info@bonkerscorner.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
     "business": "Clinikally",
     "niche": "D2C e-commerce",
     "city": "",
-    "email": "support@clinikally.com",
+    "email": "grievanceofficer@clinikally.com",
     "website": "https://clinikally.com",
     "problem_seen": "",
     "status": "new",
@@ -4192,14 +4854,22 @@
     "tier": "",
     "leak_flags": [],
     "pitch_angle": "",
-    "source": "storedetector-scrape"
+    "source": "storedetector-scrape",
+    "enriched": true,
+    "alt_emails": [
+      "grievanceofficer@clinikally.com",
+      "abc@gmail.com",
+      "support@clinikally.com"
+    ],
+    "best_email_found": "grievanceofficer@clinikally.com",
+    "best_email_ctx": "r services </li> <li> email address:&nbsp;<a href=\"mailto:grievanceofficer@clinikally.com\" >grievanceofficer@clinikally.com</a > </li> "
   },
   {
     "name": "",
     "business": "Home-Run",
     "niche": "D2C e-commerce",
     "city": "",
-    "email": "hello@home-run.co",
+    "email": "pukhraj@home-run.co",
     "website": "https://home-run.co",
     "problem_seen": "",
     "status": "new",
@@ -4211,7 +4881,14 @@
     "tier": "",
     "leak_flags": [],
     "pitch_angle": "",
-    "source": "storedetector-scrape"
+    "source": "storedetector-scrape",
+    "enriched": true,
+    "alt_emails": [
+      "pukhraj@home-run.co",
+      "hello@home-run.co"
+    ],
+    "best_email_found": "pukhraj@home-run.co",
+    "best_email_ctx": "</h2> <p><meta charset=\"utf-8\">questions about the privacy policy should be sent to us at pukhraj@home-run.co.</p> <p><br>our contact information is posted below:</p> <p>trade name: homerun commerce<"
   },
   {
     "name": "",
@@ -4230,14 +4907,18 @@
     "tier": "",
     "leak_flags": [],
     "pitch_angle": "",
-    "source": "apify-clearpath-IN"
+    "source": "apify-clearpath-IN",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "ankita.ghosh@kisah.in",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
     "business": "Mendeserve",
     "niche": "D2C e-commerce",
     "city": "",
-    "email": "support@mendeserve.com",
+    "email": "logo_250x@2x.png",
     "website": "https://mendeserve.com",
     "problem_seen": "",
     "status": "new",
@@ -4249,7 +4930,15 @@
     "tier": "",
     "leak_flags": [],
     "pitch_angle": "",
-    "source": "storedetector-scrape"
+    "source": "storedetector-scrape",
+    "enriched": true,
+    "alt_emails": [
+      "logo_250x@2x.png",
+      "logo2-214x27_200x@2x.png",
+      "support@mendeserve.com"
+    ],
+    "best_email_found": "logo_250x@2x.png",
+    "best_email_ctx": "deserve.com/cdn/shop/files/logo_250x.png?v=1652550219 1x, //mendeserve.com/cdn/shop/files/logo_250x@2x.png?v=1652550219 2x\" src=\"//mendeserve.com/cdn/shop/files/logo_250x.png?v=1652550219\" loading"
   },
   {
     "name": "",
@@ -4268,7 +4957,14 @@
     "tier": "",
     "leak_flags": [],
     "pitch_angle": "",
-    "source": "storedetector-scrape"
+    "source": "storedetector-scrape",
+    "enriched": true,
+    "alt_emails": [
+      "grievancemanager@myfrido.com",
+      "help@myfrido.com"
+    ],
+    "best_email_found": "grievancemanager@myfrido.com",
+    "best_email_ctx": "d alamdaar hussain</span><span>vice president - business operations</span><a href=\"mailto:grievancemanager@myfrido.com\" class=\"underline hover:text-ink\">grievancemanager@myfrido.com</a><a href=\"tel:08"
   },
   {
     "name": "",
@@ -4287,7 +4983,11 @@
     "tier": "",
     "leak_flags": [],
     "pitch_angle": "",
-    "source": "apify-clearpath-IN"
+    "source": "apify-clearpath-IN",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "info@neemans.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -4306,7 +5006,11 @@
     "tier": "",
     "leak_flags": [],
     "pitch_angle": "",
-    "source": "apify-clearpath-IN"
+    "source": "apify-clearpath-IN",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "",
+    "best_email_ctx": ""
   },
   {
     "name": "",
@@ -4325,14 +5029,25 @@
     "tier": "",
     "leak_flags": [],
     "pitch_angle": "",
-    "source": "storedetector-scrape"
+    "source": "storedetector-scrape",
+    "enriched": true,
+    "alt_emails": [
+      "grievance@palmonas.com",
+      "legal@palmonas.com",
+      "support@palmonas.com",
+      "2-legal@palmonas.com",
+      "6-legal@palmonas.com",
+      "10-legal@palmonas.com"
+    ],
+    "best_email_found": "grievance@palmonas.com",
+    "best_email_ctx": " 411036. telephone no.: +91 9175008322 grievance officer: ashish pandey; email address: grievance@palmonas.com</p></div></div><div class=\"laptop:contents\"><div class=\"laptop:hidden mt-8\"><details clas"
   },
   {
     "name": "",
     "business": "Rotoris",
     "niche": "D2C e-commerce",
     "city": "",
-    "email": "support@rotoris.com",
+    "email": "sanchit.arora@rotoris.com",
     "website": "https://rotoris.com",
     "problem_seen": "",
     "status": "new",
@@ -4344,7 +5059,14 @@
     "tier": "",
     "leak_flags": [],
     "pitch_angle": "",
-    "source": "storedetector-scrape"
+    "source": "storedetector-scrape",
+    "enriched": true,
+    "alt_emails": [
+      "sanchit.arora@rotoris.com",
+      "support@rotoris.com"
+    ],
+    "best_email_found": "sanchit.arora@rotoris.com",
+    "best_email_ctx": "ntact: sanchit arora, head of customer experience, \\u003c/span\\u003e\\u003ca href=\\\"mailto:sanchit.arora@rotoris.com\\\"\\u003e\\u003cspan\\u003esanchit.arora@rotoris.com\\u003c/span\\u003e\\u003c/a\\u003e\\u003"
   },
   {
     "name": "",
@@ -4363,7 +5085,13 @@
     "tier": "",
     "leak_flags": [],
     "pitch_angle": "",
-    "source": "storedetector-scrape"
+    "source": "storedetector-scrape",
+    "enriched": true,
+    "alt_emails": [
+      "hello@salty.co"
+    ],
+    "best_email_found": "hello@salty.co",
+    "best_email_ctx": "lty.co\"],\"contactpoint\":{\"@type\":\"contactpoint\",\"contacttype\":\"customer service\",\"email\":\"hello@salty.co\"}}</script><!--$--><!--/$--><!--$--><!--/$--><div style=\"position:fixed;top:0;left:0;widt"
   },
   {
     "name": "",
@@ -4382,7 +5110,13 @@
     "tier": "",
     "leak_flags": [],
     "pitch_angle": "",
-    "source": "storedetector-scrape"
+    "source": "storedetector-scrape",
+    "enriched": true,
+    "alt_emails": [
+      "contact@shopyvision.com"
+    ],
+    "best_email_found": "contact@shopyvision.com",
+    "best_email_ctx": "r\"> <div class=\"elementor-icon-wrapper\"> <a class=\"elementor-icon\" href=\"mailto:contact@shopyvision.com\" target=\"_blank\"> <i aria-hidden=\"true\" class=\"fas fa-mail-bulk\"></i> </a> </div> "
   },
   {
     "name": "",
@@ -4401,7 +5135,11 @@
     "tier": "",
     "leak_flags": [],
     "pitch_angle": "",
-    "source": "apify-clearpath-IN"
+    "source": "apify-clearpath-IN",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "support@xyxxcrew.com",
+    "best_email_ctx": "fetch-failed"
   },
   {
     "name": "",
@@ -4420,6 +5158,10 @@
     "tier": "",
     "leak_flags": [],
     "pitch_angle": "",
-    "source": "apify-clearpath-IN"
+    "source": "apify-clearpath-IN",
+    "enriched": true,
+    "alt_emails": [],
+    "best_email_found": "corporatesales@zouk.co.in",
+    "best_email_ctx": "fetch-failed"
   }
 ]

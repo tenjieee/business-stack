@@ -49,6 +49,10 @@ DAILY_BATCH = 15
 THROTTLE_S = 120
 STALE_DAYS = 14
 WORD_LIMIT = 120
+FOLLOWUP1_DAYS = 3      # follow-up #1 after first email if no reply
+FOLLOWUP2_DAYS = 4      # follow-up #2 after follow-up #1
+MAX_FOLLOWUPS = 2
+FOLLOWUP_BATCH = 15
 SITE = "joinbuildlab.in"
 
 OFFERS = {
@@ -141,6 +145,16 @@ def send_owner(subject, body):
         return False
 
 
+GENERIC_LOCALS = {"support", "care", "cares", "customercare", "consumercare", "help",
+                  "orders", "order", "service", "info", "contact", "hello", "hi", "team",
+                  "chat", "enquiry", "sales", "bazaar", "escalations", "care", "email"}
+
+
+def is_generic_inbox(email):
+    local = (email or "").split("@")[0].lower()
+    return local in GENERIC_LOCALS
+
+
 def niche_key(prospect):
     n = (prospect.get("niche") or "").lower()
     if "clinic" in n or "dental" in n or "health" in n:
@@ -221,6 +235,9 @@ def build_email(p):
         body_parts.append("If useful, reply 'yes' and I will send a one-page plan for your clinic.")
     else:
         body_parts.append(f"If useful, reply 'yes' and I will send a short one-page plan for {biz}.")
+    if is_generic_inbox(p.get("email") or ""):
+        body_parts.append("")
+        body_parts.append("If this is not your area, please forward it to your founder or marketing head.")
     body_parts.append("")
     body_parts.append("Avneesh Singh")
     body_parts.append("The Build Lab")
@@ -435,6 +452,83 @@ def cmd_send(date=None):
     return 0 if (sent_now or sent_today) else 1
 
 
+def build_followup(p, n):
+    """Short plain-text follow-up (after no reply). n = 1 or 2."""
+    biz = p.get("business") or "there"
+    hook = ascii_clean(p.get("problem_seen") or "")
+    hook = trim_hook(hook, 22).rstrip(".")
+    if n == 1:
+        subject = f"Re: Quick automation idea for {biz}"
+        body = (f"Hi {biz} team,\n\n"
+                f"Just following up on my note about {hook}.\n\n"
+                f"Short version: order updates + cart follow-up automation, delivered in 5 days, "
+                f"Rs 15,000-25,000 one-time.\n"
+                f"If this is not a priority right now, no problem - reply no and I won't follow up again.\n\n"
+                f"Avneesh Singh\nThe Build Lab\njoinbuildlab.in\nPrayagraj, India")
+    else:
+        subject = f"Re: Quick automation idea for {biz}"
+        body = (f"Hi {biz} team,\n\n"
+                f"Last note from me on this - noticed {hook}.\n\n"
+                f"If you'd like a one-page plan for {biz}, reply 'yes'. If not, reply no "
+                f"and I won't email again.\n\n"
+                f"Avneesh Singh\nThe Build Lab\njoinbuildlab.in\nPrayagraj, India")
+    return subject, body[:2000]
+
+
+def cmd_followup():
+    """Follow-ups for sent prospects with no reply (day 3 and day 7)."""
+    t = today()
+    if t.weekday() == 6:
+        log("sunday - no followups")
+        return 0
+    prospects = load_json(PROSPECTS, [])
+    due = []
+    for p in prospects:
+        if (p.get("status") or "").strip().lower() != "sent":
+            continue
+        fs = (p.get("first_sent") or "").strip()
+        try:
+            d0 = dt.date.fromisoformat(fs[:10])
+        except ValueError:
+            continue
+        n = int(p.get("followups") or 0)
+        if n >= MAX_FOLLOWUPS:
+            continue
+        if n == 0:
+            if (t - d0).days >= FOLLOWUP1_DAYS:
+                due.append((p, 1))
+        else:
+            last = (p.get("last_followup") or "").strip()
+            try:
+                dl = dt.date.fromisoformat(last[:10])
+            except ValueError:
+                dl = d0
+            if (t - dl).days >= FOLLOWUP2_DAYS:
+                due.append((p, 2))
+    due = due[:FOLLOWUP_BATCH]
+    log(f"followups due: {len(due)}")
+    sent = 0
+    for p, n in due:
+        subject, body = build_followup(p, n)
+        ok, detail = _send_via_smtp(p["email"], subject, body)
+        if ok:
+            p["followups"] = n
+            p["last_followup"] = t.isoformat()
+            save_prospects(prospects)
+            sent += 1
+            log(f"followup {n} sent: {p['email']}")
+            time.sleep(THROTTLE_S)
+        else:
+            log(f"followup failed {p['email']}: {detail}")
+            if "no ESP" in detail or "creds" in detail:
+                break
+    if sent:
+        send_owner(f"[BuildLab] Follow-ups sent today: {sent}",
+                   f"Follow-up emails (day 3 / day 7) bheje gaye: {sent}\n"
+                   f"Un brands ko jo pehle email ka jawab nahi diya.")
+    return 0
+
+
 NEG_WORDS = ["not interested", "no thanks", "no thank", "unsubscribe", "remove me",
              "stop emailing", "do not contact", "don't contact", "dont contact", "not now"]
 HUMAN_WORDS = ["price", "pricing", "cost", "quote", "discount", "cheap", "budget",
@@ -585,6 +679,7 @@ def cmd_check_replies():
         log(f"messages in last 2 days: {len(ids)}")
         found = []
         owner_msgs = []
+        bounces = []
         owner = owner_addr().lower()
         prospects = load_json(PROSPECTS, [])
         by_email = {(p.get("email") or "").lower(): p for p in prospects if p.get("email")}
@@ -595,7 +690,12 @@ def cmd_check_replies():
                     continue
                 msg = email.message_from_bytes(part[1])
                 frm = email.utils.parseaddr(msg.get("From", ""))[1].lower()
-                if frm not in by_email and frm != owner:
+                subj = msg.get("Subject") or ""
+                is_bounce = ("mailer-daemon" in frm or "postmaster" in frm
+                             or "delivery status notification" in subj.lower()
+                             or "delivery incomplete" in subj.lower()
+                             or "undelivered" in subj.lower())
+                if frm not in by_email and frm != owner and not is_bounce:
                     continue
                 body = ""
                 if msg.is_multipart():
@@ -604,7 +704,10 @@ def cmd_check_replies():
                             body += pp.get_payload(decode=True).decode("utf-8", "replace")
                 else:
                     body = (msg.get_payload(decode=True) or b"").decode("utf-8", "replace")
-                item = {"from": frm, "subject": msg.get("Subject", ""),
+                if is_bounce:
+                    bounces.append(body)
+                    continue
+                item = {"from": frm, "subject": subj,
                         "text": body.strip()[:1500], "date": msg.get("Date", "")}
                 if frm in by_email:
                     found.append(item)
@@ -621,6 +724,14 @@ def cmd_check_replies():
     handled_path = os.path.join(HERE, "replies-handled.json")
     handled = set(load_json(handled_path, {"keys": []}).get("keys", []))
     changed = False
+    # bounce handling: mailer-daemon -> mark the prospect bounced (skip future sends)
+    for b in bounces:
+        for em in re.findall(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", b or ""):
+            pe = em.lower()
+            if pe in by_email and (by_email[pe].get("status") or "") != "bounced":
+                by_email[pe]["status"] = "bounced"
+                changed = True
+                log(f"BOUNCE detected -> {pe} marked bounced")
     for f in found:
         key = f"{f['from']}|{f.get('date', '')}|{f.get('subject', '')}"
         if key in handled:
@@ -723,6 +834,7 @@ def cmd_mark(email_addr, status):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--draft", action="store_true")
+    ap.add_argument("--followup", action="store_true")
     ap.add_argument("--approve", metavar="DATE")
     ap.add_argument("--send", action="store_true")
     ap.add_argument("--date")
@@ -732,6 +844,8 @@ def main():
     a = ap.parse_args()
     if a.draft:
         return cmd_draft(a.limit)
+    if a.followup:
+        return cmd_followup()
     if a.approve:
         return cmd_approve(a.approve)
     if a.send:
