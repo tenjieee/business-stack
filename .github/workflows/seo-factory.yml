@@ -15,6 +15,7 @@ jobs:
         with:
           ref: main
           token: ${{ secrets.GITHUB_TOKEN }}
+          persist-credentials: false   # push state with AGENT_PAT instead
 
       - name: Setup Python
         uses: actions/setup-python@v5
