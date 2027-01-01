@@ -39,9 +39,18 @@ They are gitignored â€” **never commit them, never print their values.**
 | `GMAIL_USER` / `GMAIL_APP_PASSWORD` | Read replies via IMAP (may be empty until configured) |
 
 **Sending identity (CRITICAL â€” deliverability):**
-- **From:** `Buildlab <buildlab@joinbuildlab.in>` â€” this domain is authenticated
-  in Brevo (DKIM/DMARC verified). **NEVER send from a Gmail address** through
-  Brevo; it is the single biggest spam trigger and it was already hurting us.
+- **Brevo is PERMANENTLY BLOCKED (2027-01-01)** - SMTP disabled by Brevo
+  (403 "account not yet activated"), appeal sent, treat as dead. Do NOT
+  attempt Brevo sends; log "brevo blocked" once and move on.
+- **Transactional (reports, confirmations, replies): Gmail SMTP** -
+  `GMAIL_USER` / `GMAIL_APP_PASSWORD`, From: `Buildlab <tenjiekun@gmail.com>`.
+  500/day limit. **NEVER use this account for cold outreach** - it is the
+  revenue lifeline (Job Select report delivery depends on it).
+- **Cold outreach: PAUSED - inbound-first pivot (2027-01-01).** Growth now
+  comes from block-proof channels only: SEO pages (5/day - the #1 engine),
+  Telegram channel, social queue, and the referral line in every report
+  email. Outreach resumes ONLY when the owner configures a new ESP
+  (Resend / EmailOctopus - needs owner signup + DNS).
 - **Reply-To:** `tenjiekun@gmail.com` (owner reads replies here).
 - Append an **unsubscribe line** to every cold email (spam filters require it):
   `Reply "STOP" and I'll never contact you again.`

@@ -244,6 +244,10 @@ def send_email(to_addr, name, plan, pdf_path, payment_id):
 <p>Report mein: eligible jobs, salary bands, selection chance (with inputs),
 asli interview questions aur 30-day action plan.</p>
 <p>Koi sawaal ho toh seedha reply karo — hum yahin hain.</p>
+<p style="background:#F5F3EE;border:1px dashed #1E4FD8;padding:10px 14px">
+<b>Refer &amp; earn:</b> apne dost ko bhejo jise job change karna hai —
+dost ko <b>₹100 off</b> pehle report par, aur tumhe bhi <b>₹100 off</b>
+agle report par. Dost ka email isi thread mein reply karke bhej do.</p>
 <p>— Team Buildlab<br><a href="https://tenjieee.github.io/business-stack/jobs/index.html">buildlab</a> · buildlab@joinbuildlab.in</p>
 </div>"""
     msg.attach(MIMEText(body, "html"))
