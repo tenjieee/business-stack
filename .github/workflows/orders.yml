@@ -1,0 +1,94 @@
+name: orders
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'build | approve-build | approve-delivery | deliver | adjust | list'
+        required: true
+        default: 'list'
+      slug:
+        description: 'order slug (orders/<slug>)'
+        required: false
+        default: ''
+      notes:
+        description: 'adjustment notes (for adjust)'
+        required: false
+        default: ''
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install opencode
+        run: npm install -g @opencode/cli
+
+      - name: Import OpenCode auth
+        env:
+          OPENCODE_AUTH: ${{ secrets.OPENCODE_AUTH }}
+        run: |
+          if [ -z "$OPENCODE_AUTH" ]; then
+            echo "::error::OPENCODE_AUTH secret missing"
+            exit 1
+          fi
+          printf '%s' "$OPENCODE_AUTH" | base64 -d > "$RUNNER_TEMP/auth.json"
+          opencode auth import "$RUNNER_TEMP/auth.json"
+          rm -f "$RUNNER_TEMP/auth.json"
+          echo "Auth imported."
+
+      - name: Load Gmail creds
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: |
+          {
+            echo "GMAIL_USER=$GMAIL_USER"
+            echo "GMAIL_APP_PASSWORD=$GMAIL_APP_PASSWORD"
+          } >> "$GITHUB_ENV"
+
+      - name: Run order action
+        run: |
+          ACT="${{ github.event.inputs.action }}"
+          SLUG="${{ github.event.inputs.slug }}"
+          NOTES="${{ github.event.inputs.notes }}"
+          case "$ACT" in
+            build) python orders/engine.py --build "$SLUG" ;;
+            approve-build) python orders/engine.py --approve-build "$SLUG" ;;
+            approve-delivery) python orders/engine.py --approve-delivery "$SLUG" ;;
+            deliver) python orders/engine.py --deliver "$SLUG" ;;
+            adjust) python orders/engine.py --adjust "$SLUG" "$NOTES" ;;
+            *) python orders/engine.py --list ;;
+          esac
+
+      - name: Persist order state
+        if: always()
+        env:
+          AGENT_PAT: ${{ secrets.AGENT_PAT }}
+        run: |
+          git config user.name "buildlab-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add orders/ || true
+          if git diff --cached --quiet; then
+            echo "No order changes."
+          else
+            git commit -m "orders: ${{ github.event.inputs.action }} ${{ github.event.inputs.slug }}"
+            git push "https://x-access-token:${AGENT_PAT}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
+          fi

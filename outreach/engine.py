@@ -111,6 +111,36 @@ def today():
     return dt.date.today()
 
 
+OWNER_DEFAULT = "savneeshkumar446@gmail.com"
+
+
+def owner_addr():
+    return os.environ.get("OWNER_EMAIL", "").strip() or OWNER_DEFAULT
+
+
+def send_owner(subject, body):
+    """Notify Avneesh (personal Gmail) via the transactional Gmail account."""
+    user = os.environ.get("GMAIL_USER", "").strip()
+    pw = os.environ.get("GMAIL_APP_PASSWORD", "").strip()
+    if not user or not pw:
+        log("owner notify skipped: GMAIL creds missing")
+        return False
+    try:
+        msg = MIMEText(body, "plain", "utf-8")
+        msg["Subject"] = subject
+        msg["From"] = f"Buildlab Assistant <{user}>"
+        msg["To"] = owner_addr()
+        with smtplib.SMTP("smtp.gmail.com", 587, timeout=60) as s:
+            s.starttls()
+            s.login(user, pw)
+            s.send_message(msg)
+        log(f"owner notified -> {owner_addr()} | {subject}")
+        return True
+    except Exception as e:  # noqa: BLE001
+        log(f"owner notify failed: {e}")
+        return False
+
+
 def niche_key(prospect):
     n = (prospect.get("niche") or "").lower()
     if "clinic" in n or "dental" in n or "health" in n:
@@ -278,6 +308,17 @@ def cmd_draft(limit=DAILY_BATCH):
         f.write("\n".join(lines))
     log(f"drafts written: {len(drafts)} -> {path_json} + {md_path} (awaiting approval)")
     log("approve with: python outreach/engine.py --approve " + day)
+    # notify owner's personal Gmail that drafts are ready for approval
+    if drafts:
+        lst = "\n".join(f"{i}. {d['business']} <{d['email']}> - {d['subject']}"
+                        for i, d in enumerate(drafts, 1))
+        send_owner(
+            f"[BuildLab] {len(drafts)} cold-email drafts AWAITING APPROVAL - {day}",
+            f"Hi Avneesh,\n\nAaj ke {len(drafts)} cold-email drafts ready hain (approval ke bina kuch nahi jayega):\n\n"
+            f"{lst}\n\n"
+            f"Approve karne ke liye reply karo: APPROVE {day}\n"
+            f"(ya CLI: python outreach/engine.py --approve {day})\n\n"
+            f"Status: SENDING BLOCKED jab tak naya ESP (OUTREACH_SMTP_* secrets) set nahi hota.\n\n- Buildlab outreach bot")
     return 0
 
 
@@ -379,18 +420,100 @@ def cmd_send(date=None):
     state["last_send_attempt"] = day
     save_json(STATE, state)
     log(f"done: {sent_now} sent, {failed} failed; sent today total={sent_today}")
+    if sent_now:
+        send_owner(f"[BuildLab] Cold email sent: {sent_now} today ({day})",
+                   f"sent={sent_now}, failed={failed}, total today={sent_today}\n"
+                   f"Sender route: OUTREACH_SMTP_* (ESP)")
     return 0 if (sent_now or sent_today) else 1
 
 
+NEG_WORDS = ["not interested", "no thanks", "no thank", "unsubscribe", "remove me",
+             "stop emailing", "do not contact", "don't contact", "dont contact", "not now"]
+HUMAN_WORDS = ["price", "pricing", "cost", "quote", "discount", "cheap", "budget",
+               "contract", "agreement", "call", "meeting", "zoom", "phone",
+               "payment", "upi", "invoice", "scope", "negotiat", "terms"]
+POS_WORDS = ["interested", "tell me more", "more info", "details", "share the plan",
+             "send the plan", "sounds good", "let's talk", "how does it work",
+             "yes", "sure", "okay", "ok", "hello", "hi "]
+
+
+def _plain_reply(text):
+    """Drop quoted history from a reply."""
+    lines = []
+    for ln in (text or "").splitlines():
+        s = ln.strip()
+        if s.startswith(">"):
+            break
+        if s.lower().endswith("wrote:"):
+            break
+        lines.append(ln)
+    return "\n".join(lines).strip()
+
+
+def classify_reply(text):
+    t = _plain_reply(text).lower()
+    if any(w in t for w in NEG_WORDS):
+        return "not_interested", False
+    if any(w in t for w in HUMAN_WORDS):
+        return "needs_human", True   # price/contract/call etc -> alert only
+    if any(w in t for w in POS_WORDS):
+        return "interested", False
+    return "need_more_info", False
+
+
+def _short_reply_draft(business):
+    return (
+        f"Hi {business} team,\n\n"
+        "Thanks for replying. Quick summary: we set up automation for D2C brands - "
+        "order updates and cart follow-ups, delivered in 5 days. "
+        "One-time cost Rs 15,000-25,000.\n\n"
+        "If you want, I'll send a one-page plan for your brand - just reply 'plan'.\n\n"
+        "Avneesh Singh\nThe Build Lab\njoinbuildlab.in\nPrayagraj, India"
+    )
+
+
+def _slug_for(business):
+    return re.sub(r"[^a-z0-9]+", "-", (business or "client").lower()).strip("-")[:36]
+
+
+def _create_order(prospect, reply_text):
+    orders_dir = os.path.join(REPO, "orders")
+    slug = f"{today().isoformat()}-{_slug_for(prospect.get('business') or 'client')}"
+    d = os.path.join(orders_dir, slug)
+    os.makedirs(d, exist_ok=True)
+    order = {
+        "slug": slug,
+        "brand": prospect.get("business", ""),
+        "contact_email": prospect.get("email", ""),
+        "website": prospect.get("website", ""),
+        "niche": prospect.get("niche", ""),
+        "problem_seen": prospect.get("problem_seen", ""),
+        "reply_text": (reply_text or "")[:2000],
+        "requirement": "",
+        "status": "awaiting_owner_go",
+        "owner_build_approved": False,
+        "delivery_approved": False,
+        "created": today().isoformat(),
+        "delivered_at": "",
+    }
+    with open(os.path.join(d, "order.json"), "w", encoding="utf-8") as f:
+        json.dump(order, f, indent=2, ensure_ascii=False)
+    with open(os.path.join(d, "brief.md"), "w", encoding="utf-8") as f:
+        f.write(f"# Order brief - {order['brand']}\n\n"
+                f"- Contact: {order['contact_email']}\n- Website: {order['website']}\n"
+                f"- Niche: {order['niche']}\n- Problem seen: {order['problem_seen']}\n"
+                f"- Reply: {(reply_text or '')[:1500]}\n")
+    return slug
+
+
 def cmd_check_replies():
-    """Scan the Gmail inbox (IMAP) for messages in the last 2 days from contacts."""
+    """Scan Gmail (IMAP) for replies from contacted prospects and process them:
+    classify -> update sheet -> alert owner -> create order for interested."""
     user = os.environ.get("GMAIL_USER", "").strip()
     pw = os.environ.get("GMAIL_APP_PASSWORD", "").strip()
     if not user or not pw:
         log("reply check skipped: GMAIL_USER / GMAIL_APP_PASSWORD not set")
         return 0
-    prospects = load_json(PROSPECTS, [])
-    by_email = {(p.get("email") or "").lower(): p for p in prospects if p.get("email")}
     since = (dt.date.today() - dt.timedelta(days=2)).strftime("%d-%b-%Y")
     try:
         m = imaplib.IMAP4_SSL("imap.gmail.com", 993, timeout=60)
@@ -400,6 +523,8 @@ def cmd_check_replies():
         ids = data[0].split()
         log(f"messages in last 2 days: {len(ids)}")
         found = []
+        prospects = load_json(PROSPECTS, [])
+        by_email = {(p.get("email") or "").lower(): p for p in prospects if p.get("email")}
         for mid in ids:
             typ, msg_data = m.fetch(mid, "(RFC822)")
             for part in msg_data:
@@ -416,15 +541,62 @@ def cmd_check_replies():
                     else:
                         body = msg.get_payload(decode=True).decode("utf-8", "replace")
                     found.append({"from": frm, "subject": msg.get("Subject", ""),
-                                  "text": body.strip()[:1000], "date": msg.get("Date", "")})
+                                  "text": body.strip()[:1500], "date": msg.get("Date", "")})
         m.logout()
-        save_json(os.path.join(HERE, "replies.json"), found)
-        log(f"replies found: {len(found)}")
-        for f in found:
-            log(f"  REPLY from {f['from']} | {f['subject']} | {f['text'][:120]!r}")
     except Exception as e:  # noqa: BLE001
         log(f"reply check failed: {e}")
         return 1
+
+    save_json(os.path.join(HERE, "replies.json"), found)
+    log(f"replies found: {len(found)}")
+
+    handled_path = os.path.join(HERE, "replies-handled.json")
+    handled = set(load_json(handled_path, {"keys": []}).get("keys", []))
+    changed = False
+    for f in found:
+        key = f"{f['from']}|{f.get('date', '')}|{f.get('subject', '')}"
+        if key in handled:
+            continue
+        handled.add(key)
+        p = by_email.get(f["from"])
+        if not p:
+            continue
+        verdict, needs_human = classify_reply(f["text"])
+        plain = _plain_reply(f["text"])[:800]
+        p["reply_text"] = plain[:500]
+        p["reply_interest"] = verdict
+        log(f"  REPLY {p.get('business')} <{f['from']}> -> {verdict}")
+        if verdict == "not_interested":
+            p["status"] = "not_interested"
+            send_owner(f"[BuildLab] NOT INTERESTED: {p.get('business')}",
+                       f"{p.get('business')} <{f['from']}> ne mana kar diya.\n"
+                       f"Sheet: status=not_interested. Is address ko dobara email nahi jayega.\n\n"
+                       f"Reply:\n{plain[:500]}")
+        elif needs_human:
+            slug = _create_order(p, f["text"])
+            send_owner(f"[BuildLab] NEEDS HUMAN - {p.get('business')} ({slug})",
+                       f"Brand: {p.get('business')}\nContact: {f['from']}\n"
+                       f"Reply:\n{plain[:800]}\n\n"
+                       f"Ye price/contract/scope/payment/call type ka reply lagta hai - "
+                       f"koi auto-reply nahi bheji. Aap khud handle karo (ya batao kya karna hai).")
+        else:
+            slug = _create_order(p, f["text"])
+            draft = _short_reply_draft(p.get("business") or "there")
+            d = os.path.join(REPO, "orders", slug)
+            with open(os.path.join(d, "reply_draft.txt"), "w", encoding="utf-8") as fh:
+                fh.write(draft)
+            p["status"] = "interested"
+            send_owner(f"[BuildLab] INTERESTED: {p.get('business')} - reply draft + order {slug}",
+                       f"Brand: {p.get('business')}\nContact: {f['from']}\n"
+                       f"Reply text:\n{plain[:800]}\n\n"
+                       f"--- DRAFT REPLY (<=100 words) ---\n{draft}\n---\n\n"
+                       f"Next step: reply 'APPROVE {slug}' -> main order plan+build karunga, "
+                       f"test karke aapko delivery ke liye dikhaunga.")
+        changed = True
+
+    if changed:
+        save_prospects(prospects)
+        save_json(handled_path, {"keys": sorted(handled)})
     return 0
 
 

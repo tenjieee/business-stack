@@ -51,6 +51,21 @@ Workflow: `.github/workflows/outreach.yml` (daily 08:00 IST)
 - Never promise a result not written above.
 - Anything unclear → alert Avneesh instead of guessing.
 
+## Automation chain (built 2027-01-01)
+- Engine: `outreach/engine.py` — `--draft` / `--approve DATE` / `--send` /
+  `--check-replies` / `--mark-email`.
+- Replies workflow: `.github/workflows/outreach-replies.yml` (every 30 min,
+  Gmail IMAP) → classify → update sheet → email owner
+  **savneeshkumar446@gmail.com** → interested reply creates
+  `orders/<date>-<brand>/order.json` (status `awaiting_owner_go`).
+- Orders engine: `orders/engine.py` + `.github/workflows/orders.yml`:
+  `--approve-build SLUG` → `--build SLUG` (free mimo writes plan.md +
+  n8n workflow JSONs, tests them, emails owner "ORDER READY - deliver
+  kar du?") → `--approve-delivery SLUG` → `--deliver SLUG` (Gmail to
+  client with attachments) → `--adjust SLUG "notes"` for changes.
+- Owner approval is ALWAYS required: drafts need `--approve DATE`;
+  nothing is sent without it.
+
 ## Sending identity (from BRAIN.md)
 - Brevo is PERMANENTLY BLOCKED (SMTP disabled 2027-01-01).
 - Gmail SMTP is the transactional revenue lifeline — NEVER use for cold

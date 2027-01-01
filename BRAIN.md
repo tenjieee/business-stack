@@ -59,6 +59,14 @@ They are gitignored â€” **never commit them, never print their values.**
   ESP configured** (Brevo dead, Gmail transactional forbidden for cold
   outreach). Need: OUTREACH_SMTP_HOST/PORT/USER/PASSWORD/FROM secrets
   (Resend or other SMTP relay).
+- **Owner alerts → savneeshkumar446@gmail.com** (personal Gmail) — every
+  draft batch, every reply (interested / not_interested / NEEDS HUMAN),
+  order ready, delivered. Replies scanned every 30 min via
+  `outreach-replies.yml` (IMAP). Interested reply → order scaffold
+  `orders/<slug>/`; owner approves build → `orders/engine.py --build`
+  (free mimo plan + n8n workflow JSONs + tests) → owner delivery approval
+  (`--approve-delivery`, `--deliver`) → Gmail to client with attachments.
+  Adjustments: `--adjust SLUG "notes"` → rebuild.
 - **Reply-To:** `tenjiekun@gmail.com` (owner reads replies here).
 - End every cold email with: `Reply no and I will not contact you again.`
   (owner SOP 2027-01-01) after the signature `Avneesh Singh / The Build
