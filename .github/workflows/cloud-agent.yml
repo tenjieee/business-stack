@@ -88,7 +88,12 @@ jobs:
 
       - name: Run business agent (BRAIN.md)
         run: |
+          # Model pinned: the default free model (opencode/mimo-v2.6-flash-free)
+          # returns "This model is not available in your country" from GitHub's
+          # US runners, which killed the daily agent on 2027-01-01. The
+          # opencode-go provider serves the same model and works from US IPs.
           opencode run --auto --archived \
+            --model opencode-go/mimo-v2.6-flash \
             --file BRAIN.md \
             "Execute the daily checklist in BRAIN.md now. Work through it in \
              order, log every action to REPORT-LOG.md, append anything \
