@@ -110,17 +110,6 @@
     "status": "pending_approval"
   },
   {
-    "email": "ig@dev.nileshrao",
-    "business": "Bluorng",
-    "website": "https://bluorng.com",
-    "niche": "D2C e-commerce",
-    "problem_seen": "Noticed bluorng.com (250+ products, median 5,500.00 INR) has no dedicated product-review widget detected on the storefront and is missing structured Product/AggregateRating schema on product pages — usually a quick win for social proof & UGC review integration + rich-snippet & PDP conversion optimization without increasing ad spend.",
-    "subject": "Quick automation idea for Bluorng",
-    "body": "Hi Bluorng team,\n\nNoticed bluorng.com (250+ products, median 5,500.00 INR) has no dedicated product-review widget detected on the storefront and is missing structured Product/AggregateRating schema on product pages.\n\nWe set this up as a simple automation: order updates and cart follow-ups, delivered in 5 days. One-time cost: Rs 15,000-25,000. We work part-time, async, and test everything before delivery.\n\nIf useful, reply 'yes' and I will send a short one-page plan for Bluorng.\n\nAvneesh Singh\nThe Build Lab\njoinbuildlab.in\nPrayagraj, India\n\nReply no and I will not contact you again.",
-    "words": 89,
-    "status": "pending_approval"
-  },
-  {
     "email": "escalations@bumsonthesaddle.com",
     "business": "Bumsonthesaddle",
     "website": "https://bumsonthesaddle.com",
@@ -162,6 +151,17 @@
     "subject": "Quick automation idea for Chaayos",
     "body": "Hi Chaayos team,\n\nNoticed Chaayos Bazaar (61 products, median 355.00 INR) has no dedicated product-review widget detected on the storefront and is missing structured Product/AggregateRating schema on product pages.\n\nWe set this up as a simple automation: order updates and cart follow-ups, delivered in 5 days. One-time cost: Rs 15,000-25,000. We work part-time, async, and test everything before delivery.\n\nIf useful, reply 'yes' and I will send a short one-page plan for Chaayos.\n\nAvneesh Singh\nThe Build Lab\njoinbuildlab.in\nPrayagraj, India\n\nReply no and I will not contact you again.",
     "words": 90,
+    "status": "pending_approval"
+  },
+  {
+    "email": "customercare@chapter2drip.com",
+    "business": "Chapter2Drip",
+    "website": "https://chapter2drip.com",
+    "niche": "D2C e-commerce",
+    "problem_seen": "Noticed Chapter 2 Clothing (250+ products, median 3,805.08 INR) has no dedicated product-review widget detected on the storefront and is missing structured Product/AggregateRating schema on product pages — usually a quick win for social proof & UGC review integration + rich-snippet & PDP conversion optimization without increasing ad spend.",
+    "subject": "Quick automation idea for Chapter2Drip",
+    "body": "Hi Chapter2Drip team,\n\nNoticed Chapter 2 Clothing (250+ products, median 3,805.08 INR) has no dedicated product-review widget detected on the storefront and is missing structured Product/AggregateRating schema on product pages.\n\nWe set this up as a simple automation: order updates and cart follow-ups, delivered in 5 days. One-time cost: Rs 15,000-25,000. We work part-time, async, and test everything before delivery.\n\nIf useful, reply 'yes' and I will send a short one-page plan for Chapter2Drip.\n\nAvneesh Singh\nThe Build Lab\njoinbuildlab.in\nPrayagraj, India\n\nReply no and I will not contact you again.",
+    "words": 91,
     "status": "pending_approval"
   }
 ]

@@ -13,6 +13,21 @@ Run from repo root:  python outreach/build_prospects.py
 import csv
 import json
 import os
+import re
+
+EMAIL_RE = re.compile(r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$")
+BAD_TLDS = {"nileshrao", "local", "test", "example", "invalid", "localhost"}
+COMMON_TLDS = {"com", "in", "co", "net", "org", "io", "shop", "store", "us", "uk",
+               "info", "biz", "me", "ai", "app", "dev", "xyz", "online", "site"}
+
+
+def email_ok(email):
+    if not EMAIL_RE.match(email):
+        return False
+    tld = email.rsplit(".", 1)[-1].lower()
+    if tld in BAD_TLDS:
+        return False
+    return tld in COMMON_TLDS or email.lower().endswith(".co.in")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
@@ -53,6 +68,8 @@ def main():
         email = (lead.get("email") or "").strip()
         dom = (lead.get("domain") or "").strip().lower()
         if not email or "@" not in email or email.lower() in seen:
+            continue
+        if not EMAIL_RE.match(email) or not email_ok(email):
             continue
         seen.add(email.lower())
         a = by_domain.get(dom, {})
