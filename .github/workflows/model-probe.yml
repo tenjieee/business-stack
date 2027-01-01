@@ -1,0 +1,58 @@
+# One-shot probe: find which model works from the GitHub Actions runner.
+# The default free model (opencode/mimo-v2.6-flash-free) now returns
+# "This model is not available in your country" from US runners, which
+# kills the daily agent. This matrix tests a few candidates with a trivial
+# prompt so we can pin a geo-safe model in cloud-agent.yml.
+name: Model Probe
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        model:
+          - opencode-go/mimo-v2.6-flash
+          - opencode-go/deepseek-v4.1-flash
+          - opencode-go/glm-5.3-flash
+          - opencode-go/qwen3.8-flash
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install OpenCode
+        run: npm install -g @opencode/cli
+
+      - name: Import OpenCode auth
+        env:
+          OPENCODE_AUTH: ${{ secrets.OPENCODE_AUTH }}
+        run: |
+          if [ -z "$OPENCODE_AUTH" ]; then
+            echo "::error::OPENCODE_AUTH missing"
+            exit 1
+          fi
+          printf '%s' "$OPENCODE_AUTH" | base64 -d > "$RUNNER_TEMP/auth.json"
+          opencode auth import "$RUNNER_TEMP/auth.json"
+          rm -f "$RUNNER_TEMP/auth.json"
+
+      - name: Probe model
+        run: |
+          echo "=== PROBING ${{ matrix.model }} ==="
+          if opencode run --archived --model "${{ matrix.model }}" \
+              "Reply with exactly the two letters: OK"; then
+            echo "=== RESULT ${{ matrix.model }} = WORKS ==="
+          else
+            echo "=== RESULT ${{ matrix.model }} = FAILED (exit $?) ==="
+            exit 1
+          fi
