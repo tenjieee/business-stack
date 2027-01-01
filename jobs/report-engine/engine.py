@@ -36,7 +36,7 @@ STATE_PATH = os.path.join(HERE, "state.json")
 OUT_DIR = os.path.join(HERE, "out")
 
 MODEL = "opencode/mimo-v2.6-flash-free"   # owner directive: free model only
-MAX_REPORTS_PER_RUN = 2                    # queue drains across runs (every 30 min)
+MAX_REPORTS_PER_RUN = 5                    # queue drains across runs (every 15 min)
 GEN_ATTEMPTS = 2                           # ride out region-gate flaps
 GEN_TIMEOUT_S = 300
 
