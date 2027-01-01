@@ -10,3 +10,5 @@ automation-library/
 # outreach sheet mirror must be public for the Google Sheet IMPORTDATA
 !outreach/prospects.csv
 outreach/__pycache__/
+
+orders/__pycache__/
