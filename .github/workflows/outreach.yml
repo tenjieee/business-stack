@@ -17,7 +17,7 @@ on:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 55
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -60,7 +60,9 @@ jobs:
           elif [ "$ACT" = "check-replies" ]; then
             python outreach/engine.py --check-replies
           else
+            # owner directive 2027-01-01: no approval gate - draft + send automatically
             python outreach/engine.py --draft
+            python outreach/engine.py --send
           fi
 
       - name: Persist drafts + state (AGENT_PAT)

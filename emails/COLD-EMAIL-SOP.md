@@ -20,12 +20,18 @@ Workflow: `.github/workflows/outreach.yml` (daily 08:00 IST)
    - Agency first project: **$300–500, about one week**.
    - End every email: `Avneesh Singh / The Build Lab / joinbuildlab.in /
      Prayagraj, India` + `Reply no and I will not contact you again.`
-4. Show Avneesh the 15 emails → **wait for approval. NEVER send without it.**
-   Approve: `python outreach/engine.py --approve YYYY-MM-DD`
-5. After approval send **1 email every 2 minutes**, max **20/day**,
-   **never on Sunday**; mark `status=sent`, `first_sent=today`.
+4. **AUTONOMOUS SEND (owner directive 2027-01-01, latest): no approval
+   gate.** Drafts go out the same day automatically, from the Gmail account
+   (owner: "spam ke gmail ka he use karna mails likhne ke liye brands ko").
+   Owner gets an FYI email, not an approval request. Do NOT disturb owner
+   for routine sending.
+5. Send **1 email every 2 minutes**, max **20/day**, **never on Sunday**;
+   mark `status=sent`, `first_sent=today`.
 6. Every 30 minutes check Gmail for replies from the last 2 days
-   (`--check-replies`).
+   (`--check-replies`) — also picks up owner approvals ("APPROVE <slug>").
+7. Urgent alert to owner (`orders/engine.py --guard`) ONLY when too many
+   paid orders are pending (≥3) or ≥2 ready for delivery approval, or any
+   failure streak needs a human. Otherwise stay silent.
 
 ## When a reply arrives (PAYMENT-FIRST — owner directive 2027-01-01)
 - `not_interested` → mark not_interested, never email again, one-line note.

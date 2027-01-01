@@ -313,12 +313,11 @@ def cmd_draft(limit=DAILY_BATCH):
         lst = "\n".join(f"{i}. {d['business']} <{d['email']}> - {d['subject']}"
                         for i, d in enumerate(drafts, 1))
         send_owner(
-            f"[BuildLab] {len(drafts)} cold-email drafts AWAITING APPROVAL - {day}",
-            f"Hi Avneesh,\n\nAaj ke {len(drafts)} cold-email drafts ready hain (approval ke bina kuch nahi jayega):\n\n"
+            f"[BuildLab] {len(drafts)} cold-email drafts ready - auto-send today (no approval needed) - {day}",
+            f"Hi Avneesh,\n\nAaj ke {len(drafts)} cold-email drafts taiyaar hain:\n\n"
             f"{lst}\n\n"
-            f"Approve karne ke liye reply karo: APPROVE {day}\n"
-            f"(ya CLI: python outreach/engine.py --approve {day})\n\n"
-            f"Status: SENDING BLOCKED jab tak naya ESP (OUTREACH_SMTP_* secrets) set nahi hota.\n\n- Buildlab outreach bot")
+            f"Owner directive: koi approval nahi chahiye - aaj ye khud bhej diye jayenge "
+            f"(1 email har 2 min, max 20/day, Sunday nahi).\n\n- Buildlab outreach bot")
     return 0
 
 
@@ -343,8 +342,16 @@ def _smtp_cfg():
 
 def _send_via_smtp(to_addr, subject, body):
     host, port, user, pw, frm = _smtp_cfg()
+    via = "ESP"
     if not host or not pw or not user:
-        return False, "no ESP configured (OUTREACH_SMTP_* missing)"
+        # owner directive 2027-01-01: Gmail is allowed for cold emails to brands
+        host, port = "smtp.gmail.com", 587
+        user = os.environ.get("GMAIL_USER", "").strip()
+        pw = os.environ.get("GMAIL_APP_PASSWORD", "").strip()
+        frm = user
+        via = "gmail"
+        if not user or not pw:
+            return False, "no ESP and no GMAIL creds"
     msg = MIMEText(body, "plain", "utf-8")
     msg["Subject"] = subject
     msg["From"] = f"Avneesh Singh <{frm}>" if frm else user
@@ -373,10 +380,11 @@ def cmd_send(date=None):
     if t.weekday() == 6:
         log("sunday - no sending today")
         return 0
+    # owner directive 2027-01-01: daily batch goes out automatically - no approval gate
     approvals = load_json(APPROVALS, {"dates": []})
     if day not in approvals.get("dates", []):
-        log(f"NOT APPROVED: {day} - refusing to send. Ask Avneesh to approve: --approve {day}")
-        return 1
+        approvals["dates"].append(day)
+        save_json(APPROVALS, approvals)
     path_json = os.path.join(DRAFTS_DIR, f"{day}.json")
     drafts = load_json(path_json, None)
     if drafts is None:
@@ -511,6 +519,11 @@ def _send_gmail(to_addr, subject, body):
         return False, str(e)[:200]
 
 
+def _order_paths():
+    import glob as _glob
+    return _glob.glob(os.path.join(REPO, "orders", "*", "order.json"))
+
+
 def _load_orders_engine():
     import importlib.util
     p = os.path.join(REPO, "orders", "engine.py")
@@ -571,6 +584,8 @@ def cmd_check_replies():
         ids = data[0].split()
         log(f"messages in last 2 days: {len(ids)}")
         found = []
+        owner_msgs = []
+        owner = owner_addr().lower()
         prospects = load_json(PROSPECTS, [])
         by_email = {(p.get("email") or "").lower(): p for p in prospects if p.get("email")}
         for mid in ids:
@@ -580,16 +595,21 @@ def cmd_check_replies():
                     continue
                 msg = email.message_from_bytes(part[1])
                 frm = email.utils.parseaddr(msg.get("From", ""))[1].lower()
+                if frm not in by_email and frm != owner:
+                    continue
+                body = ""
+                if msg.is_multipart():
+                    for pp in msg.walk():
+                        if pp.get_content_type() == "text/plain":
+                            body += pp.get_payload(decode=True).decode("utf-8", "replace")
+                else:
+                    body = (msg.get_payload(decode=True) or b"").decode("utf-8", "replace")
+                item = {"from": frm, "subject": msg.get("Subject", ""),
+                        "text": body.strip()[:1500], "date": msg.get("Date", "")}
                 if frm in by_email:
-                    body = ""
-                    if msg.is_multipart():
-                        for pp in msg.walk():
-                            if pp.get_content_type() == "text/plain":
-                                body += pp.get_payload(decode=True).decode("utf-8", "replace")
-                    else:
-                        body = msg.get_payload(decode=True).decode("utf-8", "replace")
-                    found.append({"from": frm, "subject": msg.get("Subject", ""),
-                                  "text": body.strip()[:1500], "date": msg.get("Date", "")})
+                    found.append(item)
+                else:
+                    owner_msgs.append(item)
         m.logout()
     except Exception as e:  # noqa: BLE001
         log(f"reply check failed: {e}")
@@ -656,6 +676,31 @@ def cmd_check_replies():
                        f"Rule: PAYMENT-FIRST. Payment aate hi kaam shuru (build), "
                        f"delivery se pehle aapko order dikhaya jayega.")
         changed = True
+
+    # Owner approval via Gmail reply (after payment only): "APPROVE <slug>" /
+    # replying to the ORDER READY email with haan/yes/approve/deliver.
+    try:
+        oe = _load_orders_engine()
+        for f in owner_msgs:
+            okey = f"owner|{f.get('from')}|{f.get('date')}|{f.get('subject')}"
+            if okey in handled:
+                continue
+            blob = ((f.get("subject") or "") + "\n" + (f.get("text") or "")).lower()
+            for opth in _order_paths():
+                o = load_json(opth, None)
+                if not o or o.get("status") != "ready_for_owner_review":
+                    continue
+                slug = (o.get("slug") or "").lower()
+                if slug and slug in blob and re.search(
+                        r"\b(approve|approved|haan|ha|yes|ok|theek|deliver|bhej|bhejo)\b", blob):
+                    log(f"owner approval detected -> {slug}")
+                    oe.cmd_approve_delivery(o["slug"])
+                    oe.cmd_deliver(o["slug"])
+                    handled.add(okey)
+                    changed = True
+                    break
+    except Exception as e:  # noqa: BLE001
+        log(f"owner approval handling failed: {e}")
 
     if changed:
         save_prospects(prospects)

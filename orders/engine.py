@@ -463,6 +463,29 @@ def cmd_auto():
     return 0
 
 
+def cmd_guard():
+    """Urgent alert when too many paid customers are waiting or delivery approvals pile up."""
+    waiting = []
+    for o in all_orders():
+        st = o.get("status")
+        if st in ("paid", "ready_for_owner_review", "awaiting_payment", "approved_for_delivery"):
+            waiting.append(o)
+    pending_paid = [o for o in waiting if _paid(o) and o.get("status") != "delivered"]
+    ready = [o for o in waiting if o.get("status") == "ready_for_owner_review"]
+    if len(pending_paid) >= 3 or len(ready) >= 2:
+        lst = "\n".join(f"- {o.get('brand')} | {o.get('status')} | {o.get('slug')}" for o in waiting)
+        send_owner(
+            "[BuildLab] URGENT - customers zyada hain, orders pending - aapko aana padega",
+            f"{len(pending_paid)} paid orders pending hain (delivery approval ya build ka wait).\n"
+            f"Ready for your delivery approval: {len(ready)}\n\n{lst}\n\n"
+            f"Aap 'APPROVE <slug>' reply karo to delivery ho jayegi.\n"
+            f"Ya threshold se zyada ho gaye to dekh lena - AI free limit ka bhi dhyan rakhna padega.")
+        log(f"GUARD URGENT sent: paid pending={len(pending_paid)}, ready={len(ready)}")
+    else:
+        log(f"guard ok: paid pending={len(pending_paid)}, ready={len(ready)}")
+    return 0
+
+
 def cmd_list():
     for o in all_orders():
         log(f"{o.get('slug')} | {o.get('brand')} | {o.get('status')} | {o.get('contact_email')}")
@@ -481,7 +504,10 @@ def main():
     ap.add_argument("--mark-paid", metavar="SLUG")
     ap.add_argument("--check-payments", action="store_true")
     ap.add_argument("--auto", action="store_true")
+    ap.add_argument("--guard", action="store_true")
     a = ap.parse_args()
+    if a.guard:
+        return cmd_guard()
     if a.list:
         return cmd_list()
     if a.payment_link:

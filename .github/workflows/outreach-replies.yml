@@ -42,6 +42,9 @@ jobs:
       - name: Check payments (Razorpay paid -> build)
         run: python orders/engine.py --check-payments
 
+      - name: Guard - urgent alert if too many paid orders pending
+        run: python orders/engine.py --guard
+
       - name: Persist replies + orders
         if: always()
         env:

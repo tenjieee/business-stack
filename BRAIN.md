@@ -44,8 +44,10 @@ They are gitignored â€” **never commit them, never print their values.**
   attempt Brevo sends; log "brevo blocked" once and move on.
 - **Transactional (reports, confirmations, replies): Gmail SMTP** -
   `GMAIL_USER` / `GMAIL_APP_PASSWORD`, From: `Buildlab <tenjiekun@gmail.com>`.
-  500/day limit. **NEVER use this account for cold outreach** - it is the
-  revenue lifeline (Job Select report delivery depends on it).
+  500/day limit. ~~NEVER use this account for cold outreach~~ — **owner
+  directive 2027-01-01 (later): Gmail khud use karo brands ko mail bhejne ke
+  liye** ("spam ke gmail ka he use karna mails likhne ke liye brands ko").
+  Cold outreach: seedha isi Gmail se, plain text, auto-send, no approval.
 - **Cold outreach: ACTIVE SOP (owner directive 2027-01-01)** — full spec in
   `emails/COLD-EMAIL-SOP.md`, engine `outreach/engine.py`, workflow
   `.github/workflows/outreach.yml` (daily 08:00 IST drafts, 15 max).
@@ -59,6 +61,13 @@ They are gitignored â€” **never commit them, never print their values.**
   ESP configured** (Brevo dead, Gmail transactional forbidden for cold
   outreach). Need: OUTREACH_SMTP_HOST/PORT/USER/PASSWORD/FROM secrets
   (Resend or other SMTP relay).
+- **AUTONOMOUS MODE (owner directive 2027-01-01, latest):** daily drafts go
+  out **without approval** (auto-send via Gmail; 15/day, 2-min gap, max
+  20/day, no Sunday). **Approval is asked ONLY after a customer has paid** —
+  build plan email to owner ("ye demand thi, ye plan hai") → owner replies
+  APPROVE <slug> on Gmail → delivery. Urgent alert to owner if too many paid
+  orders pending (`orders/engine.py --guard`, threshold ≥3 or ≥2 ready).
+  Owner should not be disturbed otherwise.
 - **PAYMENT-FIRST (owner directive 2027-01-01):** interested reply → auto
   Razorpay payment link (D2C Rs 15,000 / clinic $250 / agency $300) +
   payment-asking reply (auto-sent from Gmail transactional as reply to their
