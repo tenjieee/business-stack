@@ -247,7 +247,8 @@ asli interview questions aur 30-day action plan.</p>
 <p style="background:#F5F3EE;border:1px dashed #1E4FD8;padding:10px 14px">
 <b>Refer &amp; earn:</b> apne dost ko bhejo jise job change karna hai —
 dost ko <b>₹100 off</b> pehle report par, aur tumhe bhi <b>₹100 off</b>
-agle report par. Dost ka email isi thread mein reply karke bhej do.</p>
+agle report par. Dost ka email isi thread mein reply karke bhej do, ya
+<a href="https://wa.me/?text=Mujhe%20Job%20Select%20report%20chahiye%20%E2%80%94%20yahan%20se%20le%3A%20https%3A%2F%2Ftenjieee.github.io%2Fbusiness-stack%2Fjobs%2Findex.html">WhatsApp par seedha share</a> karo.</p>
 <p>— Team Buildlab<br><a href="https://tenjieee.github.io/business-stack/jobs/index.html">buildlab</a> · buildlab@joinbuildlab.in</p>
 </div>"""
     msg.attach(MIMEText(body, "html"))

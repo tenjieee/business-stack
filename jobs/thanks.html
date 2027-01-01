@@ -128,6 +128,10 @@
 
     <p class="note">Form mein wahi email daalo jispar report chahiye. Payment ID pehle se bhar chuka hai — sirf baaki details dalni hain.</p>
 
+    <div class="fallback" style="display:block;margin-top:14px">
+      <a id="share" href="#" target="_blank" rel="noopener">Dost ko bhejo jo job dhoondh raha hai — WhatsApp par share karo →</a>
+    </div>
+
     <p class="code">BUILD LAB · JOB SELECT · ORDER SHEET</p>
   </div>
 
@@ -162,6 +166,16 @@
   // Both CTA and fallback link point to prefilled form (works even if JS partially fails)
   btn.href = url;
   fblink.href = url;
+
+  // WhatsApp share — free referral loop (BRAIN.md marketing item 7)
+  var share = document.getElementById('share');
+  if (share) {
+    var msg = 'Maine apni Job Select report mangwai (private/govt jobs ka plan) — '
+      + 'tujhe bhi chahiye toh yahan se le: '
+      + 'https://tenjieee.github.io/business-stack/jobs/index.html '
+      + '(mere link se ₹100 off dono ko milega)';
+    share.href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+  }
 })();
 </script>
 </body>

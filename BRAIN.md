@@ -339,6 +339,17 @@ runs marketing and delivery.** Full spec: jobs/ORDER-FLOW.md.
   3. **X/Twitter:** 1-2 posts if X API keys exist, else queue in
      jobs/social-queue/.
   4. **Daily free sample:** 1 random qualification → sample report → social.
+  5. **Quora: 2 answers/day** — high-intent questions ("how to get private
+     job after B.Tech", "SSC CGL salary after selection", "govt job vs
+     private job after BTech"). Genuinely helpful answer first, Job Select
+     link only where it fits naturally. Free, huge India traffic. Log
+     questions answered in JOBS-LOG.md.
+  6. **Reddit: 1-2 helpful comments/day** — r/Indian_Academia, r/india,
+     r/jobs, r/developersIndia, r/india_careers. Help first, link only if
+     on-topic. NEVER drop links in every comment — reddit bans hard.
+  7. **WhatsApp share kit** — one-tap `wa.me` share link on jobs/thanks.html
+     and in every report email footer: "Share with a friend who's job
+     hunting". Zero cost, highest conversion referral channel in India.
 - **Log daily** in JOBS-LOG.md: pages live, visitors, members, orders,
   revenue, conversion.
 - **Kill rule:** 30 days with 0 orders AND 0 organic visitors → pause,
