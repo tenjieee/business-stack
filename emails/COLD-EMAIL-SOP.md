@@ -44,8 +44,13 @@ Workflow: `.github/workflows/outreach.yml` (daily 08:00 IST)
   write NO reply; alert Avneesh as **NEEDS HUMAN**.
 - `orders/engine.py --check-payments` (every 30 min) polls the Razorpay
   link: paid → status `paid` → owner alert → `orders.yml --auto` builds
-  (plan + workflow JSONs + tests) → owner alert "ORDER READY — deliver
-  kar du?" → delivery approval → client email.
+  (plan + workflow JSONs + tests) →
+  **HIGH-TICKET rule (owner directive 2027-01-01):** order value ≥ ₹10,000
+  (D2C ₹15,000 / clinic $250 / agency $300) → owner approval needed
+  ("ORDER READY (HIGH-TICKET) — deliver kar du?") → reply
+  `APPROVE DELIVERY <slug>` → client email.
+  Order value < ₹10,000 (low ticket) → **auto-deliver** without asking
+  (owner gets FYI email only). Threshold env: `HIGH_TICKET_INR` (default 10000).
 
 ## When Avneesh says a deal is confirmed
 - Draft invoice (client, business, scope, delivery date, amount, payment
@@ -57,7 +62,9 @@ Workflow: `.github/workflows/outreach.yml` (daily 08:00 IST)
 
 ## Hard rules (never break)
 - Never invent prices, results, client numbers, timelines or guarantees.
-- Never send an email without Avneesh's approval.
+- Never send an email without approval — EXCEPT outreach, which is
+  autonomous by owner directive (auto-send daily, opt-out line always).
+- High-ticket deliveries (≥ ₹10,000) always need the owner's approval.
 - Never accept a deal, agree to a discount, or sign anything.
 - Never ask anyone for passwords, bank details or card numbers.
 - Never promise a result not written above.
@@ -75,13 +82,12 @@ Workflow: `.github/workflows/outreach.yml` (daily 08:00 IST)
   n8n workflow JSONs, tests them, emails owner "ORDER READY - deliver
   kar du?") → `--approve-delivery SLUG` → `--deliver SLUG` (Gmail to
   client with attachments) → `--adjust SLUG "notes"` for changes.
-- Owner approval is ALWAYS required: drafts need `--approve DATE`;
-  nothing is sent without it.
+- AUTONOMOUS MODE (owner directive): outreach drafts auto-send daily (no
+  approval). Delivery approval is needed ONLY for high-ticket orders
+  (≥ ₹10,000); low-ticket orders auto-deliver (owner FYI only).
 
-## Sending identity (from BRAIN.md)
+## Sending identity
 - Brevo is PERMANENTLY BLOCKED (SMTP disabled 2027-01-01).
-- Gmail SMTP is the transactional revenue lifeline — NEVER use for cold
-  outreach.
-- Cold outreach sending needs a NEW ESP (e.g. Resend / SMTP relay) in
-  GitHub secrets: `OUTREACH_SMTP_HOST/PORT/USER/PASSWORD/FROM`.
-  Until then the engine drafts + awaits approval but **sending is blocked**.
+- Owner directive 2027-01-01 (later): the Gmail account is used for cold
+  outreach too (auto-send via Gmail SMTP 587). `OUTREACH_SMTP_*` is optional
+  ESP override if ever set.

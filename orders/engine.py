@@ -256,6 +256,28 @@ Each node: parameters (object), id (string), name (string), type (string), typeV
 Valid JSON only inside the fenced blocks."""
 
 
+# High-ticket rule (owner directive 2027-01-01): orders worth >= this (INR)
+# need the owner's delivery approval; anything below may auto-deliver.
+HIGH_TICKET_INR = float(os.environ.get("HIGH_TICKET_INR", "10000"))
+
+
+def _order_inr_value(o):
+    """Approx order value in INR from payment link (or the niche offer config)."""
+    pl = o.get("payment_link") or {}
+    amt = pl.get("amount")
+    cur = (pl.get("currency") or "INR").upper()
+    if amt is None:
+        cfg = offer_for(o)[1]
+        amt, cur = cfg["amount"], cfg["currency"]
+    if cur == "USD":
+        return (float(amt) / 100.0) * 85.0     # approx FX
+    return float(amt) / 100.0
+
+
+def is_high_ticket(o):
+    return _order_inr_value(o) >= HIGH_TICKET_INR
+
+
 def _paid(o):
     return (o.get("payment_status") == "paid") or (o.get("status") == "paid")
 
@@ -306,14 +328,34 @@ def cmd_build(slug):
              f"workflow JSONs valid: {len(saved)} ({', '.join(saved) or 'none'}), invalid: {invalid}"]
     with open(os.path.join(d, "tests.md"), "w", encoding="utf-8") as f:
         f.write("# Tests\n\n" + "\n".join("- " + t for t in tests) + "\n")
-    send_owner(
-        f"[BuildLab] ORDER READY - {o.get('brand')} ({slug}) - deliver kar du?",
-        f"Brand: {o.get('brand')}\nContact: {o.get('contact_email')}\n"
-        f"Requirement: {o.get('requirement') or 'D2C order updates + cart follow-up'}\n\n"
-        f"Tests:\n" + "\n".join(tests) + "\n\n"
-        f"Files: {', '.join(o['deliverable_files'])}\n\n"
-        f"Haan -> reply: APPROVE DELIVERY {slug}\n"
-        f"Nahi (adjustment chahiye) -> reply: ADJUST {slug} <kya change karna hai>")
+    if is_high_ticket(o):
+        # HIGH-TICKET: never auto-deliver - ask the owner first
+        send_owner(
+            f"[BuildLab] ORDER READY (HIGH-TICKET) - {o.get('brand')} ({slug}) - deliver kar du?",
+            f"Brand: {o.get('brand')}\nContact: {o.get('contact_email')}\n"
+            f"Value: approx Rs {_order_inr_value(o):.0f} (high ticket - aapki permission chahiye)\n"
+            f"Requirement: {o.get('requirement') or 'D2C order updates + cart follow-up'}\n\n"
+            f"Tests:\n" + "\n".join(tests) + "\n\n"
+            f"Files: {', '.join(o['deliverable_files'])}\n\n"
+            f"Haan -> reply: APPROVE DELIVERY {slug}\n"
+            f"Nahi (adjustment chahiye) -> reply: ADJUST {slug} <kya change karna hai>")
+        log(f"built HIGH-TICKET {slug} -> awaiting owner delivery approval")
+    else:
+        # low-ticket: auto-deliver, owner gets an FYI only
+        send_owner(
+            f"[BuildLab] Low-ticket order built - auto-delivering - {o.get('brand')} ({slug})",
+            f"Brand: {o.get('brand')}\nContact: {o.get('contact_email')}\n"
+            f"Value: approx Rs {_order_inr_value(o):.0f} (< Rs {HIGH_TICKET_INR:.0f} = low ticket)\n"
+            f"Auto-deliver ho raha hai (aapki permission ki zarurat nahi).\n"
+            f"Tests:\n" + "\n".join(tests))
+        o["delivery_approved"] = True
+        o["status"] = "approved_for_delivery"
+        save_order(slug, o)
+        log(f"built LOW-TICKET {slug} -> auto-delivering")
+        try:
+            cmd_deliver(slug)
+        except Exception as e:  # noqa: BLE001
+            log(f"auto-deliver failed: {e}")
     log(f"built {slug}: files={o['deliverable_files']} tests ok")
     return 0
 
