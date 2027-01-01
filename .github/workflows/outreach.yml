@@ -1,0 +1,88 @@
+name: outreach
+
+on:
+  schedule:
+    - cron: '30 2 * * *'   # 08:00 IST daily - prepare up to 15 drafts for approval
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'draft | send | check-replies'
+        required: false
+        default: 'draft'
+      date:
+        description: 'date for send (YYYY-MM-DD), optional'
+        required: false
+        default: ''
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+          persist-credentials: false   # push with AGENT_PAT
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Load outreach creds (optional - ESP not configured yet)
+        env:
+          OUTREACH_SMTP_HOST: ${{ secrets.OUTREACH_SMTP_HOST }}
+          OUTREACH_SMTP_PORT: ${{ secrets.OUTREACH_SMTP_PORT }}
+          OUTREACH_SMTP_USER: ${{ secrets.OUTREACH_SMTP_USER }}
+          OUTREACH_SMTP_PASSWORD: ${{ secrets.OUTREACH_SMTP_PASSWORD }}
+          OUTREACH_FROM: ${{ secrets.OUTREACH_FROM }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: |
+          {
+            echo "OUTREACH_SMTP_HOST=$OUTREACH_SMTP_HOST"
+            echo "OUTREACH_SMTP_PORT=$OUTREACH_SMTP_PORT"
+            echo "OUTREACH_SMTP_USER=$OUTREACH_SMTP_USER"
+            echo "OUTREACH_SMTP_PASSWORD=$OUTREACH_SMTP_PASSWORD"
+            echo "OUTREACH_FROM=$OUTREACH_FROM"
+            echo "GMAIL_USER=$GMAIL_USER"
+            echo "GMAIL_APP_PASSWORD=$GMAIL_APP_PASSWORD"
+          } >> "$GITHUB_ENV"
+
+      - name: Run outreach
+        run: |
+          ACT="${{ github.event.inputs.action }}"
+          ACT="${ACT:-draft}"
+          if [ "$ACT" = "send" ]; then
+            python outreach/engine.py --send ${{ github.event.inputs.date }}
+          elif [ "$ACT" = "check-replies" ]; then
+            python outreach/engine.py --check-replies
+          else
+            python outreach/engine.py --draft
+          fi
+
+      - name: Persist drafts + state (AGENT_PAT)
+        if: always()
+        env:
+          AGENT_PAT: ${{ secrets.AGENT_PAT }}
+        run: |
+          git config user.name "buildlab-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add outreach/ || true
+          if git diff --cached --quiet; then
+            echo "No outreach changes."
+          else
+            git commit -m "outreach: daily drafts/state"
+            git push "https://x-access-token:${AGENT_PAT}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
+          fi
+
+      - name: Upload drafts artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: outreach-drafts
+          path: outreach/drafts/
+          if-no-files-found: ignore
+          retention-days: 30

@@ -46,14 +46,23 @@ They are gitignored â€” **never commit them, never print their values.**
   `GMAIL_USER` / `GMAIL_APP_PASSWORD`, From: `Buildlab <tenjiekun@gmail.com>`.
   500/day limit. **NEVER use this account for cold outreach** - it is the
   revenue lifeline (Job Select report delivery depends on it).
-- **Cold outreach: PAUSED - inbound-first pivot (2027-01-01).** Growth now
-  comes from block-proof channels only: SEO pages (5/day - the #1 engine),
-  Telegram channel, social queue, and the referral line in every report
-  email. Outreach resumes ONLY when the owner configures a new ESP
-  (Resend / EmailOctopus - needs owner signup + DNS).
+- **Cold outreach: ACTIVE SOP (owner directive 2027-01-01)** — full spec in
+  `emails/COLD-EMAIL-SOP.md`, engine `outreach/engine.py`, workflow
+  `.github/workflows/outreach.yml` (daily 08:00 IST drafts, 15 max).
+  Data: `outreach/prospects.json` (170 audited D2C leads from
+  leads/pool.json + leads/audits.json). Flow: drafts → **owner approval
+  (--approve DATE)** → send 1/2min, max 20/day, never Sunday →
+  status=sent, first_sent=today. Offers (ONLY these): clinic pilot $250/5
+  days (appointment reminders, follow-ups, staff approval before sending);
+  D2C setup Rs 15,000-25,000/5 days (order updates, cart follow-up);
+  agency first project $300-500/~1 week. **Status: SENDING BLOCKED — no
+  ESP configured** (Brevo dead, Gmail transactional forbidden for cold
+  outreach). Need: OUTREACH_SMTP_HOST/PORT/USER/PASSWORD/FROM secrets
+  (Resend or other SMTP relay).
 - **Reply-To:** `tenjiekun@gmail.com` (owner reads replies here).
-- Append an **unsubscribe line** to every cold email (spam filters require it):
-  `Reply "STOP" and I'll never contact you again.`
+- End every cold email with: `Reply no and I will not contact you again.`
+  (owner SOP 2027-01-01) after the signature `Avneesh Singh / The Build
+  Lab / joinbuildlab.in / Prayagraj, India`.
 - You are the **only** outreach engine. Do not assume another system sent
   today's batch â€” check `outreach-state.json` for what actually went out.
 

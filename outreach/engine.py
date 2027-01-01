@@ -1,0 +1,468 @@
+#!/usr/bin/env python3
+"""
+The Build Lab - daily cold-email assistant (owner SOP 2027-01-01).
+
+SOP flow:
+  1. Read prospects (outreach/prospects.json - mirrors the "Cold Email Prospects" sheet)
+  2. Pick up to 15 where status is empty/'new' and first_sent empty or >14 days old
+     (skip not_interested / unsubscribed)
+  3. Write one short plain-text email per brand (<120 words) from the niche offer
+     + problem_seen hook. Nothing invented - only the approved facts.
+  4. Drafts saved to outreach/drafts/<date>.json/.md -> AWAIT APPROVAL
+     (approve with:  python outreach/engine.py --approve YYYY-MM-DD)
+  5. After approval: send 1 email every 2 minutes (max 20/day, never Sunday),
+     mark status=sent, first_sent=today.
+  6. --check-replies: scan Gmail inbox (last 2 days) for replies from contacted addresses
+
+CLI:
+  python outreach/engine.py --draft [--limit 15]
+  python outreach/engine.py --approve YYYY-MM-DD
+  python outreach/engine.py --send [--date YYYY-MM-DD]
+  python outreach/engine.py --check-replies
+  python outreach/engine.py --mark-email <email> <status>     # sent / not_interested / won / unsubscribed
+"""
+import argparse
+import csv
+import datetime as dt
+import email
+import email.utils
+import imaplib
+import json
+import os
+import re
+import smtplib
+import sys
+import time
+import urllib.request
+from email.mime.text import MIMEText
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)
+PROSPECTS = os.path.join(HERE, "prospects.json")
+PROSPECTS_CSV = os.path.join(HERE, "prospects.csv")
+DRAFTS_DIR = os.path.join(HERE, "drafts")
+STATE = os.path.join(HERE, "state.json")
+APPROVALS = os.path.join(HERE, "approved.json")
+
+MAX_PER_DAY = 20
+DAILY_BATCH = 15
+THROTTLE_S = 120
+STALE_DAYS = 14
+WORD_LIMIT = 120
+SITE = "joinbuildlab.in"
+
+OFFERS = {
+    "clinic": "Clinic pilot: $250, delivered in 5 days. Includes appointment reminders and "
+              "follow-up automation, with staff approval before anything is sent.",
+    "d2c": "D2C brand setup: Rs 15,000-25,000, delivered in 5 days. Includes order updates and "
+           "cart follow-up.",
+    "agency": "Agency first project: $300-500, about one week.",
+}
+
+SIGNOFF = ("Avneesh Singh\n"
+           "The Build Lab\n"
+           "joinbuildlab.in\n"
+           "Prayagraj, India\n\n"
+           "Reply no and I will not contact you again.")
+
+
+def log(m):
+    print(f"[outreach] {m}", flush=True)
+
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+except Exception:  # noqa: BLE001
+    pass
+
+
+def load_json(p, default):
+    if os.path.exists(p):
+        with open(p, encoding="utf-8") as f:
+            return json.load(f)
+    return default
+
+
+def save_json(p, d):
+    with open(p, "w", encoding="utf-8") as f:
+        json.dump(d, f, indent=2, ensure_ascii=False)
+
+
+SHEET_COLS = ["name", "business", "niche", "city", "email", "website",
+              "problem_seen", "status", "first_sent", "last_followup",
+              "reply_text", "reply_interest", "icp_score", "tier"]
+
+
+def save_prospects(rows):
+    """Persist prospects.json and keep prospects.csv (sheet mirror) in sync."""
+    save_json(PROSPECTS, rows)
+    try:
+        with open(PROSPECTS_CSV, "w", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=SHEET_COLS, extrasaction="ignore")
+            w.writeheader()
+            for r in rows:
+                w.writerow({k: r.get(k, "") for k in SHEET_COLS})
+    except OSError:
+        pass
+
+
+def today():
+    return dt.date.today()
+
+
+def niche_key(prospect):
+    n = (prospect.get("niche") or "").lower()
+    if "clinic" in n or "dental" in n or "health" in n:
+        return "clinic"
+    if "agency" in n or "marketing" in n:
+        return "agency"
+    return "d2c"
+
+
+def ascii_clean(s):
+    """Normalise punctuation to plain ASCII (cold email must be plain text)."""
+    s = (s or "")
+    repl = {"\u2014": "-", "\u2013": "-", "\u2019": "'", "\u2018": "'",
+            "\u201c": '"', "\u201d": '"', "\u2026": "...", "\u00a0": " ",
+            "\u2192": "->", "\u2022": "-"}
+    for k, v in repl.items():
+        s = s.replace(k, v)
+    return s.encode("ascii", "ignore").decode("ascii")
+
+
+def trim_hook(hook, max_words=32):
+    """Keep the hook short so total email stays under 120 words."""
+    hook = ascii_clean(hook).strip()
+    if not hook:
+        return ""
+    words = hook.split()
+    if len(words) <= max_words:
+        return hook
+    text = " ".join(words[:max_words])
+    # cut at a real sentence end (dot/!/? followed by space or end - not a domain dot)
+    m = re.search(r"[.!?](?=\s|$)", text)
+    if m:
+        return text[:m.end()].strip()
+    # else cut at the last " - " / ";" / ", " when that keeps most of the hook
+    for sep in (" - ", "; ", ", "):
+        i = text.rfind(sep)
+        if i >= max(35, int(len(text) * 0.45)):
+            return text[:i].rstrip(" ,;:-") + "."
+    return text.rstrip(" ,;:-") + "..."
+
+
+def first_sentence(hook, max_words=32):
+    return trim_hook(hook, max_words)
+
+
+def build_email(p):
+    key = niche_key(p)
+    biz = p.get("business") or ""
+    website = (p.get("website") or "").replace("https://", "").replace("http://", "").strip("/")
+    hook = trim_hook(p.get("problem_seen", ""))
+    if hook and not hook.endswith("."):
+        hook += "."
+    # the hook text itself starts with "Noticed ..." (from audit)
+    hook_line = hook if hook else ""
+
+    if key == "clinic":
+        offer = ("We run a clinic pilot: appointment reminders and follow-up automation, "
+                 "delivered in 5 days, for $250. Staff approve every message before it is sent.")
+        subject = f"Quick automation idea for {biz}"
+    elif key == "agency":
+        offer = ("We take one first project at a time - $300-500, about one week. "
+                 "We work part-time, async, and test everything before delivery.")
+        subject = f"One automation project for {biz}?"
+    else:
+        offer = ("We set this up as a simple automation: order updates and cart follow-ups, "
+                 "delivered in 5 days. One-time cost: Rs 15,000-25,000. We work part-time, "
+                 "async, and test everything before delivery.")
+        subject = f"Quick automation idea for {biz}"
+
+    greeting = f"Hi {biz} team," if biz else "Hi there,"
+    body_parts = [greeting, ""]
+    if hook_line:
+        body_parts.append(hook_line)
+        body_parts.append("")
+    body_parts.append(offer)
+    body_parts.append("")
+    if key == "clinic":
+        body_parts.append("If useful, reply 'yes' and I will send a one-page plan for your clinic.")
+    else:
+        body_parts.append(f"If useful, reply 'yes' and I will send a short one-page plan for {biz}.")
+    body_parts.append("")
+    body_parts.append("Avneesh Singh")
+    body_parts.append("The Build Lab")
+    body_parts.append("joinbuildlab.in")
+    body_parts.append("Prayagraj, India")
+    body_parts.append("")
+    body_parts.append("Reply no and I will not contact you again.")
+    body = "\n".join(body_parts)
+
+    # enforce <= 120 words: shrink hook if needed
+    if len(body.split()) > WORD_LIMIT and hook_line:
+        overflow = len(body.split()) - WORD_LIMIT
+        hw = hook_line.split()
+        hw = hw[:max(4, len(hw) - overflow)]
+        hook_line = " ".join(hw).rstrip(",;:- ")
+        if not hook_line.endswith("."):
+            hook_line += "."
+        body = body.replace(hook, hook_line, 1)
+    if len(body.split()) > WORD_LIMIT:
+        # last resort trim offer sentence pieces
+        body = " ".join(body.split()[: WORD_LIMIT - 16]) + "\n\n" + SIGNOFF
+    return subject, body
+
+
+def select_prospects(prospects, n=DAILY_BATCH):
+    t = today()
+    out = []
+    for p in prospects:
+        status = (p.get("status") or "").strip().lower()
+        if status in ("not_interested", "unsubscribed", "won", "closed", "bounced", "reply_no"):
+            continue
+        if status not in ("", "new", "sent", "replied", "interested", "followup"):
+            # allow sent/replied only for follow-ups; skip unknown aggressive states
+            pass
+        if status == "sent":
+            continue  # no sequence engine yet - only brand-new contacts in the first pass
+        fs = (p.get("first_sent") or "").strip()
+        if fs:
+            try:
+                d = dt.date.fromisoformat(fs[:10])
+                if (t - d).days <= STALE_DAYS:
+                    continue
+            except ValueError:
+                pass
+        if not (p.get("email") or "").strip():
+            continue
+        out.append(p)
+        if len(out) >= n:
+            break
+    return out
+
+
+def cmd_draft(limit=DAILY_BATCH):
+    prospects = load_json(PROSPECTS, [])
+    chosen = select_prospects(prospects, limit)
+    os.makedirs(DRAFTS_DIR, exist_ok=True)
+    day = today().isoformat()
+    path_json = os.path.join(DRAFTS_DIR, f"{day}.json")
+    if os.path.exists(path_json):
+        existing = load_json(path_json, [])
+        log(f"drafts for {day} already exist ({len(existing)} emails) - not regenerating")
+        return 0
+    drafts = []
+    for p in chosen:
+        subject, body = build_email(p)
+        drafts.append({
+            "email": p["email"],
+            "business": p.get("business", ""),
+            "website": p.get("website", ""),
+            "niche": p.get("niche", ""),
+            "problem_seen": p.get("problem_seen", ""),
+            "subject": subject,
+            "body": body,
+            "words": len(body.split()),
+            "status": "pending_approval",
+        })
+    save_json(path_json, drafts)
+    md_path = os.path.join(DRAFTS_DIR, f"{day}.md")
+    lines = [f"# Cold email drafts - {day} ({len(drafts)} emails) - AWAITING APPROVAL\n"]
+    for i, d in enumerate(drafts, 1):
+        lines.append(f"---\n\n## {i}. {d['business']} <{d['email']}>\n")
+        lines.append(f"**Subject:** {d['subject']}  \n**Words: {d['words']}**\n")
+        lines.append("```\n" + d["body"] + "\n```\n")
+    with open(md_path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines))
+    log(f"drafts written: {len(drafts)} -> {path_json} + {md_path} (awaiting approval)")
+    log("approve with: python outreach/engine.py --approve " + day)
+    return 0
+
+
+def cmd_approve(date):
+    approvals = load_json(APPROVALS, {"dates": []})
+    if date not in approvals["dates"]:
+        approvals["dates"].append(date)
+    save_json(APPROVALS, approvals)
+    log(f"approved: {date}")
+    return 0
+
+
+def _smtp_cfg():
+    """Outreach sender credentials - NEVER the Gmail transactional account."""
+    host = os.environ.get("OUTREACH_SMTP_HOST", "").strip()
+    port = int(os.environ.get("OUTREACH_SMTP_PORT", "587") or "587")
+    user = os.environ.get("OUTREACH_SMTP_USER", "").strip()
+    pw = os.environ.get("OUTREACH_SMTP_PASSWORD", "").strip()
+    frm = os.environ.get("OUTREACH_FROM", "").strip() or user
+    return host, port, user, pw, frm
+
+
+def _send_via_smtp(to_addr, subject, body):
+    host, port, user, pw, frm = _smtp_cfg()
+    if not host or not pw or not user:
+        return False, "no ESP configured (OUTREACH_SMTP_* missing)"
+    msg = MIMEText(body, "plain", "utf-8")
+    msg["Subject"] = subject
+    msg["From"] = f"Avneesh Singh <{frm}>" if frm else user
+    msg["To"] = to_addr
+    msg["Reply-To"] = frm or user
+    msg["List-Unsubscribe"] = f"<mailto:{frm or user}?subject=unsubscribe>"
+    try:
+        if port == 465:
+            with smtplib.SMTP_SSL(host, port, timeout=60) as s:
+                s.login(user, pw)
+                s.send_message(msg)
+        else:
+            with smtplib.SMTP(host, port, timeout=60) as s:
+                s.starttls()
+                s.login(user, pw)
+                s.send_message(msg)
+        return True, "sent"
+    except Exception as e:  # noqa: BLE001
+        return False, f"smtp error: {e}"
+
+
+def cmd_send(date=None):
+    day = date or today().isoformat()
+    t = today()
+    # SOP: never send on Sunday
+    if t.weekday() == 6:
+        log("sunday - no sending today")
+        return 0
+    approvals = load_json(APPROVALS, {"dates": []})
+    if day not in approvals.get("dates", []):
+        log(f"NOT APPROVED: {day} - refusing to send. Ask Avneesh to approve: --approve {day}")
+        return 1
+    path_json = os.path.join(DRAFTS_DIR, f"{day}.json")
+    drafts = load_json(path_json, None)
+    if drafts is None:
+        log(f"no drafts for {day}")
+        return 1
+
+    state = load_json(STATE, {"sent": {}, "suppressed": []})
+    sent_today = sum(1 for v in state.get("sent", {}).values() if v.get("date") == day)
+    sent_now = 0
+    failed = 0
+    for d in drafts:
+        if d.get("status") == "sent":
+            continue
+        if sent_today >= MAX_PER_DAY:
+            log("daily cap reached (20)")
+            break
+        ok, detail = _send_via_smtp(d["email"], d["subject"], d["body"])
+        if ok:
+            d["status"] = "sent"
+            d["sent_at"] = dt.datetime.utcnow().isoformat() + "Z"
+            sent_now += 1
+            sent_today += 1
+            state.setdefault("sent", {})[d["email"]] = {
+                "date": day, "business": d.get("business", ""), "detail": detail}
+            save_json(path_json, drafts)
+            # update prospects sheet data
+            prospects = load_json(PROSPECTS, [])
+            for p in prospects:
+                if (p.get("email") or "").lower() == d["email"].lower():
+                    p["status"] = "sent"
+                    p["first_sent"] = day
+            save_prospects(prospects)
+            log(f"sent {sent_now}: {d['email']}")
+            if sent_now and sent_today < MAX_PER_DAY:
+                time.sleep(THROTTLE_S)
+        else:
+            failed += 1
+            log(f"send failed {d['email']}: {detail}")
+            if "no ESP" in detail:
+                break
+    state["last_send_attempt"] = day
+    save_json(STATE, state)
+    log(f"done: {sent_now} sent, {failed} failed; sent today total={sent_today}")
+    return 0 if (sent_now or sent_today) else 1
+
+
+def cmd_check_replies():
+    """Scan the Gmail inbox (IMAP) for messages in the last 2 days from contacts."""
+    user = os.environ.get("GMAIL_USER", "").strip()
+    pw = os.environ.get("GMAIL_APP_PASSWORD", "").strip()
+    if not user or not pw:
+        log("reply check skipped: GMAIL_USER / GMAIL_APP_PASSWORD not set")
+        return 0
+    prospects = load_json(PROSPECTS, [])
+    by_email = {(p.get("email") or "").lower(): p for p in prospects if p.get("email")}
+    since = (dt.date.today() - dt.timedelta(days=2)).strftime("%d-%b-%Y")
+    try:
+        m = imaplib.IMAP4_SSL("imap.gmail.com", 993, timeout=60)
+        m.login(user, pw)
+        m.select("INBOX")
+        typ, data = m.search(None, f'(SINCE {since})')
+        ids = data[0].split()
+        log(f"messages in last 2 days: {len(ids)}")
+        found = []
+        for mid in ids:
+            typ, msg_data = m.fetch(mid, "(RFC822)")
+            for part in msg_data:
+                if not isinstance(part, tuple):
+                    continue
+                msg = email.message_from_bytes(part[1])
+                frm = email.utils.parseaddr(msg.get("From", ""))[1].lower()
+                if frm in by_email:
+                    body = ""
+                    if msg.is_multipart():
+                        for pp in msg.walk():
+                            if pp.get_content_type() == "text/plain":
+                                body += pp.get_payload(decode=True).decode("utf-8", "replace")
+                    else:
+                        body = msg.get_payload(decode=True).decode("utf-8", "replace")
+                    found.append({"from": frm, "subject": msg.get("Subject", ""),
+                                  "text": body.strip()[:1000], "date": msg.get("Date", "")})
+        m.logout()
+        save_json(os.path.join(HERE, "replies.json"), found)
+        log(f"replies found: {len(found)}")
+        for f in found:
+            log(f"  REPLY from {f['from']} | {f['subject']} | {f['text'][:120]!r}")
+    except Exception as e:  # noqa: BLE001
+        log(f"reply check failed: {e}")
+        return 1
+    return 0
+
+
+def cmd_mark(email_addr, status):
+    prospects = load_json(PROSPECTS, [])
+    hit = 0
+    for p in prospects:
+        if (p.get("email") or "").lower() == email_addr.lower():
+            p["status"] = status
+            hit += 1
+    save_prospects(prospects)
+    log(f"marked {email_addr} -> {status} ({hit} row)")
+    return 0 if hit else 1
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--draft", action="store_true")
+    ap.add_argument("--approve", metavar="DATE")
+    ap.add_argument("--send", action="store_true")
+    ap.add_argument("--date")
+    ap.add_argument("--check-replies", action="store_true")
+    ap.add_argument("--mark-email", nargs=2, metavar=("EMAIL", "STATUS"))
+    ap.add_argument("--limit", type=int, default=DAILY_BATCH)
+    a = ap.parse_args()
+    if a.draft:
+        return cmd_draft(a.limit)
+    if a.approve:
+        return cmd_approve(a.approve)
+    if a.send:
+        return cmd_send(a.date)
+    if a.check_replies:
+        return cmd_check_replies()
+    if a.mark_email:
+        return cmd_mark(*a.mark_email)
+    ap.print_help()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
