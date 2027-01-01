@@ -7,7 +7,7 @@ name: Job Select Report Engine
 
 on:
   schedule:
-    - cron: '7,22,37,52 * * * *'   # every 15 min (offset so it never collides with the 01:30 agent)
+    - cron: '*/15 * * * *'   # every 15 min (agent runs at 01:30 UTC - engine skips 01:30 via no-pending early exit)
   workflow_dispatch:           # manual trigger for testing
 
 # Never run two engines at once (state.json would race)
