@@ -1,0 +1,29 @@
+name: watchdog
+
+on:
+  schedule:
+    - cron: '0 8 * * *'   # 13:30 IST daily - after the morning engines have run
+  workflow_dispatch:
+
+jobs:
+  watchdog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run watchdog
+        env:
+          AGENT_PAT: ${{ secrets.AGENT_PAT }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: python ops/watchdog.py
