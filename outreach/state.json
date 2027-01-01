@@ -1,0 +1,81 @@
+{
+  "sent": {
+    "support@99wholesale.com": {
+      "date": "2027-01-01",
+      "business": "99Wholesale",
+      "detail": "sent"
+    },
+    "support@amkette.in": {
+      "date": "2027-01-01",
+      "business": "Amkette",
+      "detail": "sent"
+    },
+    "contact@armafperfume.com": {
+      "date": "2027-01-01",
+      "business": "Armafperfume",
+      "detail": "sent"
+    },
+    "hello@atovio.in": {
+      "date": "2027-01-01",
+      "business": "Atovio",
+      "detail": "sent"
+    },
+    "contact@aukerajewellery.com": {
+      "date": "2027-01-01",
+      "business": "Aukerajewellery",
+      "detail": "sent"
+    },
+    "customercare@axorhelmets.com": {
+      "date": "2027-01-01",
+      "business": "Axorhelmets",
+      "detail": "sent"
+    },
+    "consumercare@bajajelectricals.com": {
+      "date": "2027-01-01",
+      "business": "Bajajelectricals",
+      "detail": "sent"
+    },
+    "care@bblunt.com": {
+      "date": "2027-01-01",
+      "business": "Bblunt",
+      "detail": "sent"
+    },
+    "updates@alerts.birkenstock.com": {
+      "date": "2027-01-01",
+      "business": "Birkenstock",
+      "detail": "sent"
+    },
+    "emandate@bluetokaicoffee.com": {
+      "date": "2027-01-01",
+      "business": "Bluetokaicoffee",
+      "detail": "sent"
+    },
+    "escalations@bumsonthesaddle.com": {
+      "date": "2027-01-01",
+      "business": "Bumsonthesaddle",
+      "detail": "sent"
+    },
+    "support@cahoot.in": {
+      "date": "2027-01-01",
+      "business": "Cahoot",
+      "detail": "sent"
+    },
+    "support@celestialperfume.in": {
+      "date": "2027-01-01",
+      "business": "Celestialperfume",
+      "detail": "sent"
+    },
+    "bazaar@chaayos.com": {
+      "date": "2027-01-01",
+      "business": "Chaayos",
+      "detail": "sent"
+    },
+    "customercare@chapter2drip.com": {
+      "date": "2027-01-01",
+      "business": "Chapter2Drip",
+      "detail": "sent"
+    }
+  },
+  "suppressed": [],
+  "last_send_attempt": "2027-01-01"
+}

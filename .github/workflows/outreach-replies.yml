@@ -57,5 +57,6 @@ jobs:
             echo "No reply changes."
           else
             git commit -m "outreach: replies processed + orders"
+            git pull --rebase "https://x-access-token:${AGENT_PAT}@github.com/${GITHUB_REPOSITORY}.git" main || git rebase --abort || true
             git push "https://x-access-token:${AGENT_PAT}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
           fi

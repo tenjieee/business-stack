@@ -106,7 +106,7 @@ jobs:
           echo "::error::free mimo unreachable from runner after 3 attempts"
           exit 1
 
-      - name: Run business agent (BRAIN.md)
+      - name: Run business agent (autonomous CEO loop)
         run: |
           # Free model pinned per owner: opencode/mimo-v2.6-flash-free.
           # Verified direct from the US runner on 2027-01-01 (no proxy needed).
@@ -117,11 +117,17 @@ jobs:
           for i in 1 2 3; do
             if opencode run --auto --archived \
                 --model opencode/mimo-v2.6-flash-free \
+                --file CEO-PLAYBOOK.md \
                 --file BRAIN.md \
-                "Execute the daily checklist in BRAIN.md now. Work through it in \
-                 order, log every action to REPORT-LOG.md, append anything \
-                 unfinished to PENDING-QUEUE.md, and finish with a 5-line summary. \
-                 Conserve resources: no exploration beyond what the checklist needs." \
+                "You are the autonomous CEO of The Build Lab. Read CEO-PLAYBOOK.md first \
+                 (BRAIN.md has the business facts). Then run today's CEO loop yourself: \
+                 LOOK (update METRICS.md with the numbers), THINK, RESEARCH (use web \
+                 search/fetch to study demand, competitors, pricing), ACT (make 1-3 \
+                 highest-leverage changes in the repo), LEARN (update EXPERIMENTS.md - \
+                 kill losers past their deadline and start new tests; update LEARNINGS.md, \
+                 RESEARCH.md, REPORT-LOG.md, DECISIONS.md). Decide and act yourself - no \
+                 owner approval needed. Zero spend, free tools only, respect \
+                 ops/mimo_budget (leave room for engines). Finish with a 5-line summary." \
                 > "$RUNNER_TEMP/agent.log" 2>&1; then
               echo "agent run OK (attempt $i)"
               cat "$RUNNER_TEMP/agent.log"

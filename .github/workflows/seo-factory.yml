@@ -57,6 +57,7 @@ jobs:
             echo "No changes."
           else
             git commit -m "seo: new organic pages + sitemap"
+            git pull --rebase "https://x-access-token:${AGENT_PAT}@github.com/${GITHUB_REPOSITORY}.git" main || git rebase --abort || true
             git push "https://x-access-token:${AGENT_PAT}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
           fi
 

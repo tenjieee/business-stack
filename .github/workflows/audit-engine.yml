@@ -79,6 +79,7 @@ jobs:
             echo "No state changes."
           else
             git commit -m "audit: mark processed responses"
+            git pull --rebase "https://x-access-token:${AGENT_PAT}@github.com/${GITHUB_REPOSITORY}.git" main || git rebase --abort || true
             git push "https://x-access-token:${AGENT_PAT}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
           fi
           # keep PDFs/md/jsons out of the repo (artifacts only)
