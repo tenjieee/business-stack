@@ -265,6 +265,34 @@ agle report par. Dost ka email isi thread mein reply karke bhej do, ya
     log(f"email sent to {to_addr}")
 
 
+def notify_owner(name, plan, payment_id, to_addr):
+    """Instant Telegram alert to the owner on every sale. Non-critical:
+    missing creds or API failure only logs, never fails the pipeline."""
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not token or not chat_id:
+        log("telegram alert skipped: TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID not set")
+        return
+    amount = "1299" if "Combo" in plan else ("999" if "Govt" in plan else "599")
+    text = (
+        f"\U0001f4b0 NEW SALE - Job Select\n"
+        f"Plan: {plan}\nAmount: Rs {amount}\n"
+        f"Customer: {name} <{to_addr}>\nOrder: {payment_id or 'N/A'}"
+    )
+    try:
+        urllib.request.urlopen(
+            urllib.request.Request(
+                f"https://api.telegram.org/bot{token}/sendMessage",
+                data=json.dumps({"chat_id": chat_id, "text": text}).encode(),
+                headers={"Content-Type": "application/json"},
+            ),
+            timeout=30,
+        )
+        log("telegram alert sent to owner")
+    except Exception as e:  # noqa: BLE001 - alerting must never break delivery
+        log(f"telegram alert failed (non-critical): {e}")
+
+
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     state = load_state()
@@ -294,6 +322,7 @@ def main():
             md = generate_report(row)
             pdf = make_pdf(md, plan, pay, out_base)
             send_email(email, name, plan, pdf, pay)
+            notify_owner(name, plan, pay, email)
             state["processed"].append(key)
             save_state(state)   # save after EACH success so retries don't duplicate
             sent += 1
