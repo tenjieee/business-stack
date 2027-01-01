@@ -1,0 +1,109 @@
+{
+  "date": "2027-01-01",
+  "entries": [
+    {
+      "url": "https://tenjieee.github.io/business-stack/jobs/seo/sbi-po-salary-in-hand-and-perks.html",
+      "created": "2027-01-01",
+      "platforms": {
+        "x": {
+          "status": "awaiting-account",
+          "detail": "X creds missing",
+          "chars": 222
+        },
+        "linkedin": {
+          "status": "awaiting-account",
+          "detail": "LinkedIn token missing",
+          "chars": 485
+        },
+        "reddit": {
+          "status": "awaiting-account",
+          "detail": "Reddit creds missing",
+          "chars": 465
+        },
+        "threads": {
+          "status": "awaiting-account",
+          "detail": "Threads token missing",
+          "chars": 334
+        }
+      }
+    },
+    {
+      "url": "https://tenjieee.github.io/business-stack/jobs/seo/upsc-cse-exam-pattern-and-syllabus-2027.html",
+      "created": "2027-01-01",
+      "platforms": {
+        "x": {
+          "status": "awaiting-account",
+          "detail": "X creds missing",
+          "chars": 245
+        },
+        "linkedin": {
+          "status": "awaiting-account",
+          "detail": "LinkedIn token missing",
+          "chars": 455
+        },
+        "reddit": {
+          "status": "awaiting-account",
+          "detail": "Reddit creds missing",
+          "chars": 457
+        },
+        "threads": {
+          "status": "awaiting-account",
+          "detail": "Threads token missing",
+          "chars": 290
+        }
+      }
+    },
+    {
+      "url": "https://tenjieee.github.io/business-stack/jobs/seo/ibps-clerk-salary-in-hand-2027.html",
+      "created": "2027-01-01",
+      "platforms": {
+        "x": {
+          "status": "awaiting-account",
+          "detail": "X creds missing",
+          "chars": 235
+        },
+        "linkedin": {
+          "status": "awaiting-account",
+          "detail": "LinkedIn token missing",
+          "chars": 494
+        },
+        "reddit": {
+          "status": "awaiting-account",
+          "detail": "Reddit creds missing",
+          "chars": 481
+        },
+        "threads": {
+          "status": "awaiting-account",
+          "detail": "Threads token missing",
+          "chars": 258
+        }
+      }
+    },
+    {
+      "url": "https://tenjieee.github.io/business-stack/jobs/seo/ssc-cgl-2027-salary-in-hand-after-selection.html",
+      "created": "2027-01-01",
+      "platforms": {
+        "x": {
+          "status": "awaiting-account",
+          "detail": "X creds missing",
+          "chars": 227
+        },
+        "linkedin": {
+          "status": "awaiting-account",
+          "detail": "LinkedIn token missing",
+          "chars": 477
+        },
+        "reddit": {
+          "status": "awaiting-account",
+          "detail": "Reddit creds missing",
+          "chars": 421
+        },
+        "threads": {
+          "status": "awaiting-account",
+          "detail": "Threads token missing",
+          "chars": 266
+        }
+      }
+    }
+  ]
+}
