@@ -110,13 +110,35 @@ jobs:
         run: |
           # Free model pinned per owner: opencode/mimo-v2.6-flash-free.
           # Verified direct from the US runner on 2027-01-01 (no proxy needed).
-          opencode run --auto --archived \
-            --model opencode/mimo-v2.6-flash-free \
-            --file BRAIN.md \
-            "Execute the daily checklist in BRAIN.md now. Work through it in \
-             order, log every action to REPORT-LOG.md, append anything \
-             unfinished to PENDING-QUEUE.md, and finish with a 5-line summary. \
-             Conserve resources: no exploration beyond what the checklist needs."
+          # The region gate ("not available in your country") flaps even AFTER
+          # preflight passes (2027-01-01 02:26 UTC scheduled run died this way),
+          # so retry the MAIN run too. Region-gate failures die in seconds
+          # before the agent does any work, so a retry cannot double-send.
+          for i in 1 2 3; do
+            if opencode run --auto --archived \
+                --model opencode/mimo-v2.6-flash-free \
+                --file BRAIN.md \
+                "Execute the daily checklist in BRAIN.md now. Work through it in \
+                 order, log every action to REPORT-LOG.md, append anything \
+                 unfinished to PENDING-QUEUE.md, and finish with a 5-line summary. \
+                 Conserve resources: no exploration beyond what the checklist needs." \
+                > "$RUNNER_TEMP/agent.log" 2>&1; then
+              echo "agent run OK (attempt $i)"
+              cat "$RUNNER_TEMP/agent.log"
+              exit 0
+            fi
+            echo "--- agent attempt $i failed ---"
+            cat "$RUNNER_TEMP/agent.log"
+            if grep -qi "not available in your country" "$RUNNER_TEMP/agent.log"; then
+              echo "region gate hit - will retry"
+            else
+              echo "::error::agent failed for a non-region reason - not retrying blindly"
+              exit 1
+            fi
+            [ "$i" -lt 3 ] && sleep 45
+          done
+          echo "::error::agent blocked by region gate after 3 attempts"
+          exit 1
 
       # Persist agent state (reports, outreach-state, pending queue) so the
       # next session has continuity. Without this, follow-up state resets daily.
