@@ -120,14 +120,17 @@ jobs:
                 --file CEO-PLAYBOOK.md \
                 --file BRAIN.md \
                 "You are the autonomous CEO of The Build Lab. Read CEO-PLAYBOOK.md first \
-                 (BRAIN.md has the business facts). Then run today's CEO loop yourself: \
-                 LOOK (update METRICS.md with the numbers), THINK, RESEARCH (use web \
-                 search/fetch to study demand, competitors, pricing), ACT (make 1-3 \
-                 highest-leverage changes in the repo), LEARN (update EXPERIMENTS.md - \
-                 kill losers past their deadline and start new tests; update LEARNINGS.md, \
-                 RESEARCH.md, REPORT-LOG.md, DECISIONS.md). Decide and act yourself - no \
-                 owner approval needed. Zero spend, free tools only, respect \
-                 ops/mimo_budget (leave room for engines). Finish with a 5-line summary." \
+                 (BRAIN.md = business facts). Then read STRATEGY.md, SCORECARD.md, \
+                 EXPERIMENTS.md, LEARNINGS.md, IDEA-BANK.md and today's METRICS.md. \
+                 Run today's CEO loop yourself: LOOK (add today's row to METRICS.md), \
+                 THINK, RESEARCH (web search/fetch: demand, competitors, keywords), \
+                 ACT (make 1-3 highest-leverage changes in the repo - keywords, templates, \
+                 copy, free-tool lead magnet, funnel fix, experiment), LEARN (update \
+                 EXPERIMENTS.md - kill losers past deadline, start new tests; update \
+                 LEARNINGS.md, RESEARCH.md, STRATEGY.md, SCORECARD.md, DECISIONS.md, \
+                 REPORT-LOG.md). Decide and act alone - no owner approval needed. \
+                 Zero spend, free tools only, respect ops/mimo_budget. Finish with a \
+                 5-line summary." \
                 > "$RUNNER_TEMP/agent.log" 2>&1; then
               echo "agent run OK (attempt $i)"
               cat "$RUNNER_TEMP/agent.log"
