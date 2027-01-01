@@ -113,9 +113,52 @@ def run_mimo(prompt):
         cwd=REPO, encoding="utf-8", errors="replace",
     )
     out = (proc.stdout or "").strip()
-    if proc.returncode != 0 or len(out) < 300:
+    # Free tier sometimes exits rc=1 after printing a complete answer;
+    # caller validates the JSON structure, so accept long output either way.
+    if len(out) < 300:
         raise RuntimeError(f"mimo rc={proc.returncode} len={len(out)}")
+    if proc.returncode != 0:
+        log(f"mimo rc={proc.returncode} but {len(out)} chars - validating anyway")
     return out
+
+
+def extract_json(raw):
+    """Pull the first parseable JSON object out of loose model output."""
+    raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw.strip(), flags=re.M)
+    # try full span first
+    candidates = []
+    start, end = raw.find("{"), raw.rfind("}")
+    if start >= 0 and end > start:
+        candidates.append(raw[start:end + 1])
+    # then each '{' as a start point (handles chatter after/before)
+    for m in re.finditer(r"\{", raw):
+        candidates.append(raw[m.start():])
+    for cand in candidates:
+        # shrink from the end until it parses
+        depth = 0
+        in_str = False
+        esc = False
+        for i, ch in enumerate(cand):
+            if in_str:
+                if esc:
+                    esc = False
+                elif ch == "\\":
+                    esc = True
+                elif ch == '"':
+                    in_str = False
+                continue
+            if ch == '"':
+                in_str = True
+            elif ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+                if depth == 0:
+                    try:
+                        return json.loads(cand[:i + 1])
+                    except json.JSONDecodeError:
+                        break
+    raise ValueError("no parseable JSON in model output")
 
 
 def build_prompt(kw):
@@ -144,9 +187,9 @@ Rules:
 
 def generate(kw):
     raw = run_mimo(build_prompt(kw))
-    raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw.strip(), flags=re.M)
-    start, end = raw.find("{"), raw.rfind("}")
-    data = json.loads(raw[start:end + 1])
+    data = extract_json(raw)
+    if not isinstance(data, dict) or not data.get("title"):
+        raise ValueError("json missing required fields")
     # basic sanitization
     data["title"] = str(data.get("title", kw))[:70]
     data["description"] = str(data.get("description", ""))[:160]
