@@ -143,7 +143,11 @@ jobs:
                  replace it or BUILD A NEW AUTOMATION following SELF-BUILD.md (design -> \
                  build -> test -> deploy -> measure); log in AUTOMATIONS.md + DECISIONS.md. \
                  Decide and act alone - no owner approval needed. Zero spend, free tools \
-                 only, respect ops/mimo_budget. Finish with a 5-line summary + one line: \
+                 only, respect ops/mimo_budget. PRIME DIRECTIVE: your only goal is real \
+                 money - keep going until payment is received; every session do at least \
+                 one thing that can produce a sale in 7 days; if stuck, use the \
+                 NEVER-IDLE BACKLOG in CEO-PLAYBOOK.md (never idle, never quit). \
+                 Finish with a 5-line summary + one line: \
                  'Tomorrow I will ___ because ___.'" \
                 > "$RUNNER_TEMP/agent.log" 2>&1; then
               echo "agent run OK (attempt $i)"
