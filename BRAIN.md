@@ -356,6 +356,37 @@ runs marketing and delivery.** Full spec: jobs/ORDER-FLOW.md.
   write a pivot proposal (keyword topic or price) to DECISIONS.md for the
   owner. Do not keep burning effort silently.
 
+---
+
+## PRODUCT 4: AUTOMATION AUDIT (₹7,500 high-ticket — built 2027-01-01)
+
+Second revenue stream, zero marginal cost (free mimo + Gmail SMTP +
+Chrome PDF). Owner does NOTHING; pipeline is fully automatic.
+
+- **Price:** ₹7,500 one-time. Payment link (live):
+  https://rzp.io/rzp/ytEYlDB (plink_UIykMS1iU6aKk3)
+- **Landing:** `automation/index.html` (LIVE 200) →
+  https://tenjieee.github.io/business-stack/automation/index.html
+- **Flow (same pattern as Job Select):**
+  1. Razorpay callback → `automation/thanks.html?payment_id=...`
+  2. thanks.html → prefilled Google Form (`Automation Audit - Business
+     Details`, form ID `1FAIpQLSc6JDZGctnq2gXnjdDzCNVQPHmnR0IitfJPNLRXODA7zvVp3Q`,
+     entry IDs: name `1298579073`, email `1671351129`, industry
+     `1953776394`, team `1316826375`, process `703024959`, tools
+     `94750767`, payment `1373350091`).
+  3. Form → Sheet `1BU0ksm-vgLWkVASTQpt2hM9dpxnI0Az1HLpUyq3cV0o` →
+     published CSV (in `automation/audit-engine.py` CSV_URL).
+  4. `automation-engine` workflow (cron `20 3,11 * * *`) →
+     `automation/audit-engine.py`: AI blueprint (900-1300 words) + PDF +
+     3 ready n8n workflow JSONs → Gmail SMTP to customer, BCC owner,
+     Telegram sale alert (if creds set). State: `automation/audit-state.json`.
+- **Delivery:** 48h promise (cron sweeps 2×/day). Late = full refund.
+- **Marketing:** add link to SEO pages/social queue/Quora-Reddit answers
+  about business automation ("Excel se kaise bachaaye", "WhatsApp
+  follow-up automate kaise karein"). Same free channels as Job Select.
+- **Kill rule:** same as Product 3 (30 days, 0 sales + 0 visitors → pivot
+  note in DECISIONS.md).
+
 ## DAILY CHECKLIST (run in this order, every session)
 
 ### 0. Calculate today's budget (FIRST â€” 30 seconds)
