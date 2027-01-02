@@ -1,0 +1,109 @@
+{
+  "date": "2027-01-02",
+  "entries": [
+    {
+      "url": "https://tenjieee.github.io/business-stack/jobs/seo/salary-in-hand-calculator.html",
+      "created": "2027-01-02",
+      "platforms": {
+        "x": {
+          "status": "awaiting-account",
+          "detail": "X creds missing",
+          "chars": 225
+        },
+        "linkedin": {
+          "status": "awaiting-account",
+          "detail": "LinkedIn token missing",
+          "chars": 489
+        },
+        "reddit": {
+          "status": "awaiting-account",
+          "detail": "Reddit creds missing",
+          "chars": 477
+        },
+        "threads": {
+          "status": "awaiting-account",
+          "detail": "Threads token missing",
+          "chars": 302
+        }
+      }
+    },
+    {
+      "url": "https://tenjieee.github.io/business-stack/jobs/seo/govt-job-vs-private-job-after-btech-salary-comparison.html",
+      "created": "2027-01-02",
+      "platforms": {
+        "x": {
+          "status": "awaiting-account",
+          "detail": "X creds missing",
+          "chars": 238
+        },
+        "linkedin": {
+          "status": "awaiting-account",
+          "detail": "LinkedIn token missing",
+          "chars": 494
+        },
+        "reddit": {
+          "status": "awaiting-account",
+          "detail": "Reddit creds missing",
+          "chars": 488
+        },
+        "threads": {
+          "status": "awaiting-account",
+          "detail": "Threads token missing",
+          "chars": 310
+        }
+      }
+    },
+    {
+      "url": "https://tenjieee.github.io/business-stack/automation/index.html",
+      "created": "2027-01-02",
+      "platforms": {
+        "x": {
+          "status": "awaiting-account",
+          "detail": "X creds missing",
+          "chars": 198
+        },
+        "linkedin": {
+          "status": "awaiting-account",
+          "detail": "LinkedIn token missing",
+          "chars": 474
+        },
+        "reddit": {
+          "status": "awaiting-account",
+          "detail": "Reddit creds missing",
+          "chars": 498
+        },
+        "threads": {
+          "status": "awaiting-account",
+          "detail": "Threads token missing",
+          "chars": 285
+        }
+      }
+    },
+    {
+      "url": "https://tenjieee.github.io/business-stack/jobs/index.html",
+      "created": "2027-01-02",
+      "platforms": {
+        "x": {
+          "status": "awaiting-account",
+          "detail": "X creds missing",
+          "chars": 213
+        },
+        "linkedin": {
+          "status": "awaiting-account",
+          "detail": "LinkedIn token missing",
+          "chars": 484
+        },
+        "reddit": {
+          "status": "awaiting-account",
+          "detail": "Reddit creds missing",
+          "chars": 465
+        },
+        "threads": {
+          "status": "awaiting-account",
+          "detail": "Threads token missing",
+          "chars": 254
+        }
+      }
+    }
+  ]
+}
