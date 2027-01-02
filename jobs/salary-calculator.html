@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salary in Hand Calculator (7th CPC) — Estimate Your Monthly In-Hand Salary</title>
+<meta name="description" content="Free salary in hand calculator for central govt jobs: pick your Pay Level, city class and DA/HRA to see gross, deductions (NPS, tax) and monthly in-hand estimate. 7th CPC pay matrix.">
+<link rel="canonical" href="https://tenjieee.github.io/business-stack/jobs/salary-calculator.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#F5F3EE;--paper-2:#EDEAE2;--ink:#17171A;--ink-soft:#4A4A50;--line:#C9C4B8;--red:#C1272D;--blue:#1E4FD8;--white:#FFFDF9;--disp:"IBM Plex Sans Condensed",sans-serif;--body:"IBM Plex Sans",sans-serif;--mono:"IBM Plex Mono",monospace}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:0 22px}
+  .formbar{border-bottom:2px solid var(--ink);background:var(--white)}
+  .formbar .wrap{display:flex;justify-content:space-between;gap:12px;padding:12px 22px;flex-wrap:wrap}
+  .brand{font-family:var(--disp);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .brand span{color:var(--red)}
+  .formmeta{font-family:var(--mono);font-size:.72rem;color:var(--ink-soft)}
+  header{padding:40px 0 26px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:600;margin-bottom:14px}
+  h1{font-family:var(--disp);font-weight:700;font-size:clamp(1.7rem,4.5vw,2.5rem);line-height:1.1;text-transform:uppercase}
+  .lede{margin-top:14px;font-size:1.03rem;color:var(--ink-soft);max-width:62ch}
+  .lede b{color:var(--ink)}
+  section{padding:30px 0;border-bottom:1px solid var(--line)}
+  h2{font-family:var(--disp);font-weight:700;font-size:1.35rem;text-transform:uppercase;margin-bottom:12px}
+  .calc{display:grid;grid-template-columns:1fr 1fr;gap:18px;background:var(--white);border:1px solid var(--line);padding:20px}
+  label{display:block;font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-soft);margin-bottom:6px}
+  select,input[type=number]{width:100%;padding:10px 12px;border:1.5px solid var(--ink);background:var(--paper);font-family:var(--body);font-size:.98rem;border-radius:0}
+  .field{margin-bottom:14px}
+  .out{background:var(--ink);color:var(--paper);padding:22px}
+  .out .k{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;opacity:.75}
+  .out .big{font-family:var(--disp);font-weight:700;font-size:2.3rem;line-height:1.1;margin:4px 0 2px;color:#fff}
+  .out .row{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.82rem;padding:7px 0;border-top:1px solid rgba(255,255,255,.18)}
+  .out .row b{font-weight:600}
+  .note{font-family:var(--mono);font-size:.72rem;color:var(--ink-soft);margin-top:12px}
+  table{border-collapse:collapse;width:100%;background:var(--white);border:1px solid var(--line);font-size:.9rem;margin-top:8px}
+  th{background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;text-align:left;padding:9px 12px}
+  td{padding:9px 12px;border-top:1px solid var(--line)}
+  tr:nth-child(even) td{background:var(--paper-2)}
+  .cta{display:inline-block;margin-top:16px;background:var(--ink);color:var(--paper);font-family:var(--disp);font-weight:700;font-size:1rem;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;padding:14px 24px;border:1.5px solid var(--ink);box-shadow:5px 5px 0 rgba(193,39,45,.85)}
+  .cta:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 rgba(193,39,45,.85)}
+  .bridge{background:var(--white);border-left:3px solid var(--red);padding:14px 18px;margin-top:16px;font-size:.95rem}
+  a.inline{color:var(--blue)}
+  footer{padding:28px 0 44px;font-family:var(--mono);font-size:.74rem;color:var(--ink-soft)}
+  footer a{color:var(--blue)}
+  @media(max-width:700px){.calc{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="formbar"><div class="wrap"><div class="brand">BUILD<span>LAB</span> / JOB SELECT</div><div class="formmeta">FREE TOOL · 7TH CPC PAY MATRIX</div></div></div>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Free tool · salary in hand calculator</div>
+  <h1>Salary in Hand Calculator (7th CPC)</h1>
+  <p class="lede">Apna Pay Level, city class aur current DA select kariye — gross salary, deductions (NPS, professional tax, income tax) aur <b>monthly in-hand estimate</b> turant dekhiye. Wahi calculation jo aapke pay slip par hoti hai, bina coaching ke.</p>
+</header>
+
+<section>
+  <h2>Calculate your in-hand salary</h2>
+  <div class="calc">
+    <div>
+      <div class="field">
+        <label for="level">Pay Level (7th CPC)</label>
+        <select id="level">
+          <option value="1">Level 1 — ₹18,000 basic (Constable, Group D, Clerk-equivalent)</option>
+          <option value="2">Level 2 — ₹19,900 basic (SSC CHSL, IBPS Clerk)</option>
+          <option value="3">Level 3 — ₹21,700 basic</option>
+          <option value="4" selected>Level 4 — ₹25,500 basic (SSC CGL Tax Assistant)</option>
+          <option value="5">Level 5 — ₹29,200 basic (Auditor, Accountant)</option>
+          <option value="6">Level 6 — ₹35,400 basic (Sub-Inspector)</option>
+          <option value="7">Level 7 — ₹44,900 basic (Inspector)</option>
+          <option value="8">Level 8 — ₹47,600 basic (ASO, Group B Gazetted)</option>
+          <option value="9">Level 9 — ₹53,100 basic</option>
+          <option value="10">Level 10 — ₹56,100 basic</option>
+          <option value="11">Level 11 — ₹67,700 basic</option>
+          <option value="12">Level 12 — ₹78,800 basic</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="city">City class (decides HRA + transport allowance)</label>
+        <select id="city">
+          <option value="x" selected>X — metro (Delhi, Mumbai, Bengaluru…)</option>
+          <option value="y">Y — big city (population 5 lakh+)</option>
+          <option value="z">Z — small town</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="da">DA % of basic (current dearness allowance — verify latest order)</label>
+        <input type="number" id="da" value="55" min="0" max="200" step="1">
+      </div>
+      <div class="field">
+        <label for="hra">HRA % of basic (7th CPC rate for your city)</label>
+        <input type="number" id="hra" value="27" min="0" max="40" step="1">
+      </div>
+      <div class="field">
+        <label for="pta">Transport allowance (₹/month, before DA)</label>
+        <input type="number" id="pta" value="3600" min="0" max="50000" step="100">
+      </div>
+      <div class="field">
+        <label for="ptax">Professional tax (₹/month, state-dependent)</label>
+        <input type="number" id="ptax" value="200" min="0" max="3000" step="50">
+      </div>
+    </div>
+    <div class="out">
+      <div class="k">Estimated monthly in-hand</div>
+      <div class="big" id="inhand">—</div>
+      <div class="row"><span>Basic pay</span><b id="o-basic">—</b></div>
+      <div class="row"><span>+ DA</span><b id="o-da">—</b></div>
+      <div class="row"><span>+ HRA</span><b id="o-hra">—</b></div>
+      <div class="row"><span>+ Transport allowance</span><b id="o-ta">—</b></div>
+      <div class="row"><span>= Gross monthly</span><b id="o-gross">—</b></div>
+      <div class="row"><span>− NPS (10% of basic+DA)</span><b id="o-nps">—</b></div>
+      <div class="row"><span>− Professional tax</span><b id="o-pt">—</b></div>
+      <div class="row"><span>− Income tax (new regime, monthly avg)</span><b id="o-tax">—</b></div>
+      <div class="row"><span>Annual in-hand (approx.)</span><b id="o-year">—</b></div>
+      <div class="note">Indicative estimate only — actual pay slip depends on department, city, current DA/HRA notification and your tax situation. Not a guaranteed figure.</div>
+    </div>
+  </div>
+  <div class="bridge"><b>Har post ka alag pay level hai — aur alag salary.</b> SSC CGL, banking, railway aur state jobs mein aapki profile ke liye kaunse posts eligible hain, unka expected in-hand range kya hai — ye sab ek report mein: <a class="inline" href="https://tenjieee.github.io/business-stack/jobs/index.html">Job Select personalized report</a> (₹599 se).
+  <a class="cta" href="https://tenjieee.github.io/business-stack/jobs/index.html">GET YOUR JOB SELECT REPORT →</a></div>
+</section>
+
+<section>
+  <h2>Reference: common posts and their pay levels</h2>
+  <table>
+    <tr><th>Post</th><th>Pay Level (basic)</th><th>Typical in-hand range</th></tr>
+    <tr><td>SSC CHSL / IBPS Clerk</td><td>Level 2 (₹19,900)</td><td>₹27,000 – ₹35,000</td></tr>
+    <tr><td>SSC CGL — Tax Assistant</td><td>Level 4 (₹25,500)</td><td>₹27,000 – ₹31,000</td></tr>
+    <tr><td>SSC CGL — Auditor / Accountant</td><td>Level 5 (₹29,200)</td><td>₹33,000 – ₹38,000</td></tr>
+    <tr><td>SSC CGL — Sub-Inspector (CBI)</td><td>Level 6 (₹35,400)</td><td>₹42,000 – ₹47,000</td></tr>
+    <tr><td>SSC CGL — Inspector</td><td>Level 7 (₹44,900)</td><td>₹52,000 – ₹58,000</td></tr>
+    <tr><td>SSC CGL — Assistant Section Officer</td><td>Level 8 (₹47,600)</td><td>₹60,000 – ₹65,000</td></tr>
+  </table>
+  <p class="note">Ranges are indicative for X/Y class cities at current DA, after NPS and tax — use the calculator above for your own numbers.</p>
+</section>
+
+<section>
+  <h2>How your in-hand salary is actually calculated</h2>
+  <p class="body" style="color:#2A2A30;margin-bottom:10px">Salary in hand = Basic pay + Dearness Allowance (DA) + House Rent Allowance (HRA) + Transport Allowance, minus deductions. DA is revised every January and July. HRA depends on your city class (X, Y or Z). The two big deductions are NPS — 10% of basic plus DA, which goes to your retirement corpus — and income tax under the applicable slab. Professional tax is deducted by some states. That is why the gross number on the notification and the number credited to your bank account differ by ₹5,000–₹15,000.</p>
+  <p class="body" style="color:#2A2A30">Two things grow your salary every year without a promotion: a 3% annual increment on basic pay every January, and the twice-yearly DA revision. Over 10 years this compounds noticeably — another reason to compare jobs on 10-year value, not just starting salary.</p>
+  <div class="bridge"><b>Related reading:</b> <a class="inline" href="https://tenjieee.github.io/business-stack/jobs/seo/ssc-cgl-2027-salary-in-hand-after-selection.html">SSC CGL 2027 salary in hand (post-wise)</a> · <a class="inline" href="https://tenjieee.github.io/business-stack/jobs/seo/ibps-clerk-salary-in-hand-2027.html">IBPS Clerk salary in hand 2027</a> · <a class="inline" href="https://tenjieee.github.io/business-stack/jobs/seo/govt-job-vs-private-job-after-btech-salary-comparison.html">Govt job vs private job after BTech</a></div>
+</section>
+
+<footer>BUILD LAB · JOB SELECT · <a href="https://tenjieee.github.io/business-stack/jobs/index.html">Main page</a> · <a href="https://tenjieee.github.io/business-stack/automation/index.html">Automation Audit</a></footer>
+</div>
+
+<script>
+(function(){
+  var BASIC={1:18000,2:19900,3:21700,4:25500,5:29200,6:35400,7:44900,8:47600,9:53100,10:56100,11:67700,12:78800};
+  var HRA_DEFAULT={x:27,y:18,z:9};
+  var TA_DEFAULT={x:3600,y:3600,z:1800};
+  function inr(n){return "\u20B9"+Math.round(n).toLocaleString("en-IN");}
+  function num(id){var v=parseFloat(document.getElementById(id).value);return isNaN(v)?0:v;}
+  // New-regime income tax (indicative), annual: standard deduction 75,000
+  function annualTax(annualTaxable){
+    if(annualTaxable<=700000) return 0; // 87A rebate
+    var slabs=[[400000,0],[400000,.05],[400000,.10],[400000,.15],[400000,.20],[400000,.25],[Infinity,.30]];
+    var t=0,left=annualTaxable;
+    for(var i=0;i<slabs.length;i++){
+      var w=slabs[i][0],r=slabs[i][1];
+      if(left<=0)break;
+      var use=Math.min(left,w);t+=use*r;left-=use;
+    }
+    return t;
+  }
+  function calc(){
+    var level=num("level"),basic=BASIC[level]||25500;
+    var city=document.getElementById("city").value;
+    var daPct=num("da"),hraPct=num("hra"),ta=num("pta"),ptax=num("ptax");
+    var da=basic*daPct/100, hra=basic*hraPct/100;
+    var gross=basic+da+hra+ta;
+    var nps=(basic+da)*0.10;
+    var annualTaxable=Math.max(0,gross*12-nps*12-ptax*12-75000);
+    var tax=annualTax(annualTaxable)/12;
+    var net=gross-nps-ptax-tax;
+    document.getElementById("inhand").textContent=inr(net)+" / month";
+    document.getElementById("o-basic").textContent=inr(basic);
+    document.getElementById("o-da").textContent=inr(da)+" ("+daPct+"%)";
+    document.getElementById("o-hra").textContent=inr(hra)+" ("+hraPct+"%)";
+    document.getElementById("o-ta").textContent=inr(ta);
+    document.getElementById("o-gross").textContent=inr(gross);
+    document.getElementById("o-nps").textContent=inr(nps);
+    document.getElementById("o-pt").textContent=inr(ptax);
+    document.getElementById("o-tax").textContent=inr(tax);
+    document.getElementById("o-year").textContent=inr(net*12);
+  }
+  document.getElementById("city").addEventListener("change",function(){
+    var c=this.value;
+    document.getElementById("hra").value=HRA_DEFAULT[c];
+    document.getElementById("pta").value=TA_DEFAULT[c];
+    calc();
+  });
+  ["level","da","hra","pta","ptax"].forEach(function(id){
+    document.getElementById(id).addEventListener("input",calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>

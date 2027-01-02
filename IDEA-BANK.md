@@ -3,9 +3,9 @@
 Format: **IDEA — what · why it makes money · effort · blocked?**
 
 ## Lead magnets (free tools that pull traffic → product CTA)
-1. **Salary in Hand Calculator (7th CPC)** — page: basic pay/pay level select →
-   in-hand estimate + link to Job Select for that post's full report.
-   Why: every salary SEO page visitors want this. Effort: 1 HTML+JS page.
+1. ~~**Salary in Hand Calculator (7th CPC)**~~ — **BUILT 2027-01-02**
+   (`jobs/salary-calculator.html`, EXP-004, linked from 2 salary SEO pages +
+   sitemap). Next: watch clicks → first sale.
 2. **"Which Govt Jobs Am I Eligible For?" quiz** — age + qualification + category
    → list of exams eligible → CTA Job Select. Effort: small JS page.
 3. **Exam Calendar 2027** — monthly list of upcoming exam dates → email capture
@@ -50,3 +50,14 @@ Format: **IDEA — what · why it makes money · effort · blocked?**
 24. **Daily METRICS row** — CEO does it.
 25. **Bounce filter** — auto-marked bounced (done).
 26. **mimo budget guard** — done (ops/mimo_budget).
+
+## Added 2027-01-02
+27. **Eligibility quiz** ("Which Govt Jobs Am I Eligible For?") — same pattern
+   as #1, next lead magnet after calculator proves itself (EXP-004 decide01-23).
+28. **Payment↔form matcher** — alert when a Razorpay capture has no matching
+   Job Select/audit form response within 24h (we may owe a report; also catches
+   real sales our funnel misses). Free, uses existing Razorpay key.
+29. **Ticketing-bot filter in reply classifier** — auto-acks from freshdesk/
+   zendesk should never count as replies (LEARNINGS 2027-01-02).
+30. **Keyword harvester → done** (EXP-005 / AUTOMATIONS #13). Next candidate:
+   autocomplete harvest for the D2C/automation niche (hooks for cold email).

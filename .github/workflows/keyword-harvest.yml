@@ -1,0 +1,53 @@
+name: keyword-harvest
+
+on:
+  schedule:
+    - cron: '45 0 * * *'   # 06:15 IST daily - feed tomorrow's SEO factory queue
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'run | dry-run'
+        required: false
+        default: 'run'
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # Zero-mimo automation: free public Google autocomplete endpoint only.
+      - name: Harvest fresh keywords from Google autocomplete
+        run: |
+          if [ "${{ github.event.inputs.action }}" = "dry-run" ]; then
+            python seo/keyword_harvest.py --dry-run
+          else
+            python seo/keyword_harvest.py
+          fi
+
+      - name: Persist queue + state (AGENT_PAT + rebase before push)
+        if: always()
+        env:
+          AGENT_PAT: ${{ secrets.AGENT_PAT }}
+        run: |
+          git config user.name "buildlab-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add seo/keywords.json seo/harvest-state.json || true
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "harvest: fresh autocomplete keywords for SEO queue"
+            git pull --rebase "https://x-access-token:${AGENT_PAT}@github.com/${GITHUB_REPOSITORY}.git" main || git rebase --abort || true
+            git push "https://x-access-token:${AGENT_PAT}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
+          fi

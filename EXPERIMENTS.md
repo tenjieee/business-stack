@@ -36,3 +36,32 @@ start the next one. Rules + kill defaults are in `CEO-PLAYBOOK.md`.
 - **Kill/decide date:** 2027-01-18
 - **Status:** running
 - **Result:** —
+
+## EXP-004 — Salary in Hand Calculator lead magnet (free tool page)
+- **Hypothesis:** Google autocomplete's #1 suggestion for "salary in hand" is
+  "salary in hand calculator" — a free calculator page ranks and converts
+  Job Select buyers (they came for a salary number, we sell the full report).
+- **Change:** built `jobs/salary-calculator.html` (7th CPC pay levels, DA/HRA,
+  NPS + new-regime tax → in-hand estimate), linked from 2 salary SEO pages +
+  sitemap. CTA → Job Select ₹599+.
+- **Started:** 2027-01-02
+- **Metric:** organic visits to the calculator → click-through to
+  `jobs/index.html` → first sale from it (proxy: any inquiry mentioning it).
+- **Kill/decide date:** 2027-01-23 (21-day SEO window)
+- **Status:** running
+- **Result:** —
+
+## EXP-005 — Keyword harvester automation (autocomplete → SEO queue)
+- **Hypothesis:** harvesting what people actually autocomplete beats our
+  guessed keyword list; keeps the 3-pages/day factory fed past the ~2-week
+  static queue.
+- **Change:** new `seo/keyword_harvest.py` + `.github/workflows/keyword-harvest.yml`
+  (cron 06:15 IST, zero mimo, prepends ≤12 fresh keywords/day to
+  `seo/keywords.json`, dedup + junk filter).
+- **Started:** 2027-01-02 (built + tested: py_compile, yaml, dry-run, live run
+  added 12 → queue 49)
+- **Metric:** queue depth stays >20 pages; ≥5 new keywords/day accepted by
+  seo-factory; traffic/sales from harvested pages vs guessed pages.
+- **Kill/decide date:** 2027-01-16 (if it adds junk or starves, kill)
+- **Status:** running (deploy: needs workflow file on main via session persist)
+- **Result:** —

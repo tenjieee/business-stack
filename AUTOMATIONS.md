@@ -19,8 +19,14 @@ or kill?
 | 10 | mimo budget guard | `ops/mimo_budget.py` | every mimo call | shared daily cap 15 calls across engines | ✅ live |
 | 11 | GitHub Pages deploy | built-in | on push | publishes pages | ✅ live |
 | 12 | Wake n8n (manual) | `.github/workflows/wake-n8n.yml` | manual only | n8n codespace (asleep) | ⏸ dormant — not needed |
+| 13 | Keyword harvester | `.github/workflows/keyword-harvest.yml` + `seo/keyword_harvest.py` | 06:15 daily | Google autocomplete (free, no key) → fresh long-tail keywords prepended to `seo/keywords.json` | 🆕 built + tested 2027-01-02, zero mimo; kill/decide 2027-01-16 |
 
 ## Performance review log (CEO fills)
+- 2027-01-02: outreach 15 sent / 0 human replies (2 ticketing auto-acks) —
+  reply stage is the bottleneck, EXP-001 continues; SEO factory healthy (5
+  pages, queue now 49 with harvester); social still blocked on accounts;
+  report/audit engines green; **new #13 keyword harvester** deployed (test
+  passed); flag: outreach persist step failed 01-01 — watching AGENT_PAT.
 - 2027-01-01 (seed): outreach 15 sent / 0 reply (day 1 — no verdict yet);
   SEO 5 pages (indexing window); social blocked; report + audit engines tested OK.
 

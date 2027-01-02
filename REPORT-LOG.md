@@ -1,5 +1,20 @@
 # REPORT-LOG
 
+## 2027-01-02 (session)
+- **0) Budget:** REPLY 350 / OUTREACH 550 / RESEARCH 180 / REPORT 120 (reply stage is the bottleneck). Logged to DECISIONS.md.
+- **1) Replies:** Gmail IMAP checked — 50 unread, **0 human replies**. New mail since Jan 1 = Freshdesk ticket auto-acks (BBlunt "Ticket Received → Resolved", Bumsonthesaddle) + GitHub failure notices. Nothing to action; no warm leads, no opt-outs.
+- **2) Money:** Razorpay swept. **Found a ₹599 capture on 2027-01-01 (pay_UIvt7wyJO3FkCl, UPI)** — investigated: same contact number as every prior test payment on the account, no email, no payment-link id, no Job Select form response → **owner test, not revenue** (evidence in DECISIONS 2027-01-02 #1). Still ₹0 real revenue. First real payment remains THE goal.
+- **3) THINK:** money is stuck at **Reply** (0/15, all landing in ticketing bots) with Traffic as the long lever (5 SEO pages, indexing window). Cheapest biggest move today = give searchers what they actually type + feed the page factory.
+- **4) RESEARCH:** websearch tool was down → used free Google autocomplete fetch (real typed queries). Findings logged in RESEARCH.md: "salary in hand calculator" = #1 suggestion for "salary in hand"; SSC CGL queries are post-wise + "after 5 years"; "best government exams after graduation" validates the quiz idea; D2C hooks = "abandoned cart email not sending", "where is my order".
+- **5) ACT (3 highest-leverage, ₹0):**
+  1. **Built `jobs/salary-calculator.html`** — free 7th CPC in-hand salary calculator (pay level, city, DA/HRA, NPS + new-regime tax), honest estimate disclaimer, CTA → Job Select. Linked from SSC CGL + IBPS salary SEO pages + sitemap (EXP-004, decide 2027-01-23).
+  2. **Built the keyword harvester automation** (`seo/keyword_harvest.py` + `.github/workflows/keyword-harvest.yml`, 06:15 IST, zero mimo, zero spend) — static queue would starve the 3-pages/day factory in ~10 days. Tested: py_compile ✅, yaml ✅, dry-run ✅, live run added 12 fresh → queue 49 (EXP-005 / AUTOMATIONS #13, kill 2027-01-16).
+  3. **Added 10 autocomplete-verified keywords** to the front of `seo/keywords.json` (post-wise salary, after-5-years, eligibility, "which govt job after BTech CSE").
+- **6) Self-engineering review:** registry read — engines 1,2,3,6,7,10 healthy; #4 social blocked (accounts, parked); **new #13 keyword harvester** fills the real gap (keyword supply). Flag: outreach.yml's persist step failed on the Jan-1 dispatch run and the repo has only one human commit — if today's persist fails too, AGENT_PAT is broken → URGENT owner item (credential only owner can rotate).
+- **5-line summary:** 0 real revenue still; ₹599 Jan-1 capture proven to be an owner test, not a sale. Reply stage is the leak (0/15, ticketing bots) — enrichment + follow-ups (due Jan 4) stay the lever. Built the calculator lead magnet searchers are literally asking Google for, and the keyword harvester that keeps 3 pages/day alive past next week. 10 fresh keywords queued for tomorrow's factory run. All changes ride this session's persist step for deploy.
+
+**Tomorrow I will check whether the calculator and harvested keywords earned their first impressions, and sharpen the cold-email hook toward founder contacts, because Reply is where the money is stuck.**
+
 ## 2027-01-01 (session)
 - **0) Budget:** REPLY 400 / OUTREACH 600 / RESEARCH 80 / REPORT 120 (aggressive-phase override). Logged to DECISIONS.md.
 - **1) Replies:** IMAP inbox checked (Gmail creds now configured — yesterday's blocker cleared). 39 messages since 30-Dec: **0 human replies**. 4 auto-acks from the 31-Dec batch (Glossier, OUAI, Brooklinen, Fly By Jing — helpdesk bots, famous-brand segment, no action; segment already ruled out). No warm leads, no opt-outs to process.
