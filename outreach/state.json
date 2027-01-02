@@ -74,8 +74,83 @@
       "date": "2027-01-01",
       "business": "Chapter2Drip",
       "detail": "sent"
+    },
+    "customercare@clarks.in": {
+      "date": "2027-01-02",
+      "business": "Clarks",
+      "detail": "sent"
+    },
+    "cfonline.customersupport@comfortfactory.in": {
+      "date": "2027-01-02",
+      "business": "Comfortfactory",
+      "detail": "sent"
+    },
+    "projectcosmos2024@gmail.com": {
+      "date": "2027-01-02",
+      "business": "Cosmoslayers",
+      "detail": "sent"
+    },
+    "partners@cottonworld.net": {
+      "date": "2027-01-02",
+      "business": "Cottonworld",
+      "detail": "sent"
+    },
+    "care@crepdogcrew.com": {
+      "date": "2027-01-02",
+      "business": "Crepdogcrew",
+      "detail": "sent"
+    },
+    "info.daivikindia@gmail.com": {
+      "date": "2027-01-02",
+      "business": "Daivik",
+      "detail": "sent"
+    },
+    "recruitment@damilano.com": {
+      "date": "2027-01-02",
+      "business": "Damilano",
+      "detail": "sent"
+    },
+    "customercare@dashanddot.com": {
+      "date": "2027-01-02",
+      "business": "Dashanddot",
+      "detail": "sent"
+    },
+    "delhiwatchco@outlook.com": {
+      "date": "2027-01-02",
+      "business": "Delhiwatchcompany",
+      "detail": "sent"
+    },
+    "support@divinehindu.in": {
+      "date": "2027-01-02",
+      "business": "Divinehindu",
+      "detail": "sent"
+    },
+    "support@drsheths.com": {
+      "date": "2027-01-02",
+      "business": "Drsheths",
+      "detail": "sent"
+    },
+    "customercare@nureca.com": {
+      "date": "2027-01-02",
+      "business": "Drtrust",
+      "detail": "sent"
+    },
+    "hello@durexindiawos.com": {
+      "date": "2027-01-02",
+      "business": "Durexindia",
+      "detail": "sent"
+    },
+    "ks-customercare.in@franke.com": {
+      "date": "2027-01-02",
+      "business": "Faberindia",
+      "detail": "sent"
+    },
+    "care@faridagupta.com": {
+      "date": "2027-01-02",
+      "business": "Faridagupta",
+      "detail": "sent"
     }
   },
   "suppressed": [],
-  "last_send_attempt": "2027-01-01"
+  "last_send_attempt": "2027-01-02"
 }
